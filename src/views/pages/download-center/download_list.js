@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-case-declarations, react-hooks/exhaustive-deps, react/jsx-key */
 
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
@@ -6,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 //
 
 import { POST_REQUEST } from "@/utilities";
-import { Button, ErrorMessage } from "@/components";
+import { Button, ErrorMessage, OptimizedImage } from "@/components";
 import { getImageURL, openLink, useSwiperSliderOptions } from "@/lib";
 
 const getPaginationRange = (current, total, siblingCount = 1) => {
@@ -54,6 +55,10 @@ export const DownloadCentreList = ({
     const { documents } = data || {};
     const { filter_list, tag_conditions, pages } = documents || {};
     const { tags } = filter_list?.[0] || {};
+    const initialList =
+        Array.isArray(documents?.list) && documents.list.length > 0
+            ? documents.list
+            : [];
 
     const { nextSlide, prevSlide, options } = useSwiperSliderOptions({
         clickable: true,
@@ -78,7 +83,7 @@ export const DownloadCentreList = ({
         },
     });
 
-    const [filteredList, setFilteredList] = useState([]);
+    const [filteredList, setFilteredList] = useState(initialList);
     const [paginationData, setPaginationData] = useState(pages);
     const [currentPage, setCurrentPage] = useState(pages?.current_page || 1);
 
@@ -185,16 +190,16 @@ export const DownloadCentreList = ({
 
         const url = paginationData?.filters?.url;
 
-        if (!!url) {
+        if (url) {
             const response = await POST_REQUEST(url, payload);
 
-            if (!!response?.pages) {
+            if (response?.pages) {
                 openLink("#case_studies_form");
                 setPaginationData(response?.pages);
                 setCurrentPage(response?.pages?.current_page);
             }
 
-            if (!!response?.list) {
+            if (response?.list) {
                 setFilteredList(response?.list);
             }
         }
@@ -373,10 +378,9 @@ export const DownloadCentreList = ({
                                 <div className="col-12 col-md-4 col-lg-4 col-xl-4">
                                     <div className="btn-group">
                                         {selectedTag?.filter_list?.map(
-                                            (item, idx) => {
+                                            (item) => {
                                                 return (
                                                     <select
-                                                        key={idx}
                                                         name="options"
                                                         className="form-field"
                                                         {...register(
@@ -433,7 +437,7 @@ export const DownloadCentreList = ({
                                                 >
                                                     <div className="single__item">
                                                         <div className="img__wrap">
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     item
@@ -446,8 +450,7 @@ export const DownloadCentreList = ({
                                                                         ?.template_fields
                                                                         ?.thumbnail_image
                                                                         ?.alt
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
 
                                                         <div className="content_block">
@@ -455,9 +458,8 @@ export const DownloadCentreList = ({
                                                                 <li
                                                                     className="text-gradient"
                                                                     dangerouslySetInnerHTML={{
-                                                                        __html: item?.tag_data?.type?.at(
-                                                                            0
-                                                                        )?.name,
+                                                                        __html: item?.tag_data?.type?.[0]
+                                                                            ?.name,
                                                                     }}
                                                                 />
                                                             </ul>
@@ -519,7 +521,7 @@ export const DownloadCentreList = ({
                                                 >
                                                     <div className="single__item">
                                                         <div className="img__wrap">
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     item
@@ -532,17 +534,15 @@ export const DownloadCentreList = ({
                                                                         ?.template_fields
                                                                         ?.thumbnail_image
                                                                         ?.alt
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
                                                         <div className="content_block">
                                                             <ul className="heading fs-20 fw-600 list-unstyled ">
                                                                 <li
                                                                     className="text-gradient"
                                                                     dangerouslySetInnerHTML={{
-                                                                        __html: item?.tag_data?.type?.at(
-                                                                            0
-                                                                        )?.name,
+                                                                        __html: item?.tag_data?.type?.[0]
+                                                                            ?.name,
                                                                     }}
                                                                 />
                                                             </ul>

@@ -1,14 +1,11 @@
 "use client";
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Pagination } from "swiper/modules";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export const WhitepaperPageFeaturedSection = ({
-    data = {},
-    slug = "featured_whitepaper",
-}) => {
+export const WhitepaperPageFeaturedSection = ({ data = {}, slug="featured_whitepaper" }) => {
     const { title, description, whitepapers } = data;
 
     const { options } = useSwiperSliderOptions({
@@ -67,7 +64,7 @@ export const WhitepaperPageFeaturedSection = ({
                         <SwiperSlide key={index}>
                             <div className="featured_inner_section">
                                 <div className="featured_image">
-                                    <img
+                                    <OptimizedImage
                                         src={getImageURL(
                                             item?.template_fields?.feature_image
                                                 ?.src
@@ -75,8 +72,7 @@ export const WhitepaperPageFeaturedSection = ({
                                         alt={
                                             item?.template_fields?.feature_image
                                                 ?.alt
-                                        }
-                                    />
+                                        }/>
                                     <div className="featured_inner_content pos-absolute">
                                         <div className="row align-items-end">
                                             <div className="col-12 col-lg-8 col-xl-8">
@@ -116,7 +112,7 @@ export const WhitepaperPageFeaturedSection = ({
                                             <div className="col-12 col-lg-4 col-xl-4 text-sm-right">
                                                 <div className="btn-group">
                                                     <Button
-                                                        href={item?.slug}
+                                                        href={`/${item?.slug}`}
                                                         label={
                                                             item
                                                                 ?.template_fields

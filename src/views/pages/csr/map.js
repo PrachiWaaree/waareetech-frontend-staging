@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { useState } from "react";
 import { getImageURL } from "@/lib";
@@ -39,7 +41,7 @@ const LocationPinSVG = () => (
     </svg>
 );
 
-export const CsrPageMapSection = ({ data = {}, slug = "csr_map" }) => {
+export const CsrPageMapSection = ({ data = {}, slug="csr_map" }) => {
     const {
         description,
         title,
@@ -119,10 +121,9 @@ export const CsrPageMapSection = ({ data = {}, slug = "csr_map" }) => {
                                         {tab.label}
                                     </div>
                                     <div className="our-reach-arrow-icon d-flex">
-                                        <img
+                                        <OptimizedImage
                                             src={getImageURL(arrow_icon?.src)}
-                                            alt={arrow_icon?.alt || ""}
-                                        />
+                                            alt={arrow_icon?.alt || ""}/>
                                     </div>
                                 </li>
                             ))}
@@ -133,10 +134,9 @@ export const CsrPageMapSection = ({ data = {}, slug = "csr_map" }) => {
                             <div className="map_location_pin">
                                 <div className="our_reach_list_map">
                                     {currentMap?.src ? (
-                                        <img
+                                        <OptimizedImage
                                             src={getImageURL(currentMap?.src)}
-                                            alt={currentMap?.alt || ""}
-                                        />
+                                            alt={currentMap?.alt || ""}/>
                                     ) : (
                                         <div
                                             style={{
@@ -186,7 +186,7 @@ export const CsrPageMapSection = ({ data = {}, slug = "csr_map" }) => {
                                                             )}
                                                         </div>
                                                         <div className="location_pin">
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     location_pin?.src
@@ -204,8 +204,7 @@ export const CsrPageMapSection = ({ data = {}, slug = "csr_map" }) => {
                                                                     location_pin
                                                                         ?.dimensions
                                                                         ?.height
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
                                                     </div>
                                                     <div className="location_map">

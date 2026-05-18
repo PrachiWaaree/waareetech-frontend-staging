@@ -1,6 +1,7 @@
 "use client";
+/* eslint-disable no-case-declarations */
 
-import { Button, ErrorMessage } from "@/components";
+import { Button, ErrorMessage, OptimizedImage } from "@/components";
 import { getImageURL, openLink } from "@/lib";
 import { POST_REQUEST } from "@/utilities";
 import { useState } from "react";
@@ -111,16 +112,16 @@ export const MediaPageDigitalSection = ({
 
         const url = paginationData?.filters?.url;
 
-        if (!!url) {
+        if (url) {
             const response = await POST_REQUEST(url, payload);
 
-            if (!!response?.pages) {
+            if (response?.pages) {
                 openLink("#case_studies_form");
                 setPaginationData(response?.pages);
                 setCurrentPage(response?.pages?.current_page);
             }
 
-            if (!!response?.list) {
+            if (response?.list) {
                 setFilteredList(response?.list);
             }
         }
@@ -256,7 +257,7 @@ export const MediaPageDigitalSection = ({
                                                         <div className="row">
                                                             <div className="col-12 col-md-6 col-lg-6 col-xl-6">
                                                                 <div className="img__wrap">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         className="img-fluid"
                                                                         src={getImageURL(
                                                                             item
@@ -264,7 +265,7 @@ export const MediaPageDigitalSection = ({
                                                                                 ?.featured_image
                                                                                 ?.src
                                                                         )}
-                                                                    />
+                        alt=""/>
                                                                 </div>
                                                             </div>
                                                             <div className="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -366,7 +367,7 @@ export const MediaPageDigitalSection = ({
                                                     >
                                                         <div className="single__item">
                                                             <div className="img__wrap">
-                                                                <img
+                                                                <OptimizedImage
                                                                     className="img-fluid"
                                                                     src={getImageURL(
                                                                         item
@@ -380,8 +381,7 @@ export const MediaPageDigitalSection = ({
                                                                             ?.template_fields
                                                                             ?.image
                                                                             ?.alt
-                                                                    }
-                                                                />
+                                                                    }/>
                                                             </div>
                                                             <div className="content_block">
                                                                 <div className="top__block">

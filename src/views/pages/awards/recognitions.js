@@ -1,10 +1,11 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 //
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const AwardsPageRecognitions = ({ data = {}, slug = "recognitions"}) => {
+export const AwardsPageRecognitions = ({ data = {}, slug="recognitions" }) => {
     const { description, title, icon_slider } = data;
 
     const { sliderButtons, nextSlide, prevSlide, options } =
@@ -31,7 +32,7 @@ export const AwardsPageRecognitions = ({ data = {}, slug = "recognitions"}) => {
 
     return (
         <>
-            <section className="recognition__section"id={slug}>
+            <section className="recognition__section" id={slug}>
                 <div className="circle lg__circle"></div>
                 <div className="circle sm__circle"></div>
                 <div className="section_overlay"></div>
@@ -58,7 +59,8 @@ export const AwardsPageRecognitions = ({ data = {}, slug = "recognitions"}) => {
                             {icon_slider?.map((item, index) => (
                                 <SwiperSlide className="d-flex" key={index}>
                                     <div className="client__logo">
-                                        <img
+                                        <img loading="lazy"
+                                         
                                             className="img-fluid"
                                             src={getImageURL(item?.icon?.src)}
                                             alt={item?.icon?.alt || ""}

@@ -2,7 +2,7 @@
 import { Fragment, useState, useRef, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
-import { ErrorMessage } from "@/components";
+import { ErrorMessage, OptimizedImage } from "@/components";
 
 export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
     const { center_icon, location_type = [] } = data;
@@ -118,7 +118,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                         <div className="outer_border" />
                                                         <div className="inner_border" />
                                                         {center_icon?.src && (
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     center_icon?.src
@@ -126,8 +126,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                 alt={
                                                                     center_icon?.alt ||
                                                                     ""
-                                                                }
-                                                            />
+                                                                }/>
                                                         )}
                                                     </div>
                                                 )}
@@ -170,7 +169,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                 <div className="domestic_location d-flex">
                                                     <div className="domestic_img">
                                                         {address.image?.src && (
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     address
@@ -183,8 +182,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                         ?.alt ||
                                                                     address.location_area ||
                                                                     ""
-                                                                }
-                                                            />
+                                                                }/>
                                                         )}
                                                     </div>
                                                     <div className="domestic_details v_seperator">
@@ -235,7 +233,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                     {address
                                                                                         ?.call
                                                                                         ?.src && (
-                                                                                        <img
+                                                                                        <OptimizedImage
                                                                                             className="img-fluid"
                                                                                             src={getImageURL(
                                                                                                 address
@@ -247,8 +245,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                                     ?.call
                                                                                                     ?.alt ||
                                                                                                 ""
-                                                                                            }
-                                                                                        />
+                                                                                            }/>
                                                                                     )}
                                                                                 </div>
                                                                                 <div className="content__wrap">
@@ -271,7 +268,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                     {address
                                                                                         .email_icon
                                                                                         ?.src && (
-                                                                                        <img
+                                                                                        <OptimizedImage
                                                                                             className="img-fluid"
                                                                                             src={getImageURL(
                                                                                                 address
@@ -283,8 +280,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                                     .email_icon
                                                                                                     ?.alt ||
                                                                                                 ""
-                                                                                            }
-                                                                                        />
+                                                                                            }/>
                                                                                     )}
                                                                                 </div>
                                                                                 <div className="content__wrap">
@@ -304,7 +300,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                     {address
                                                                                         ?.location_icon
                                                                                         ?.src && (
-                                                                                        <img
+                                                                                        <OptimizedImage
                                                                                             className="img-fluid"
                                                                                             src={getImageURL(
                                                                                                 address
@@ -316,8 +312,7 @@ export const OfficePageLocation = ({ data = {}, slug = "location" }) => {
                                                                                                     ?.location_icon
                                                                                                     ?.alt ||
                                                                                                 ""
-                                                                                            }
-                                                                                        />
+                                                                                            }/>
                                                                                     )}
                                                                                 </div>
                                                                                 <div className="content__wrap">

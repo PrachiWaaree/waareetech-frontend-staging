@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { Button } from "@/components";
 //
@@ -95,7 +96,7 @@ export const AwardsPageCertifications = ({
                                                                     item={item}
                                                                 />
                                                             </SwiperSlide>
-                                                        )
+                                                        ),
                                                     )}
                                                 </Swiper>
                                             </div>
@@ -107,7 +108,7 @@ export const AwardsPageCertifications = ({
                                                             key={index}
                                                             item={item}
                                                         />
-                                                    )
+                                                    ),
                                                 )}
                                             </div>
                                         )
@@ -139,6 +140,7 @@ const RenderCertificate = ({ item }) => {
             {item.icon && item.icon.src && (
                 <div className="icon__wrap">
                     <img
+                        loading="lazy"
                         className="img-fluid"
                         src={getImageURL(item?.icon?.src)}
                         alt={item?.icon?.alt}
@@ -155,19 +157,16 @@ const RenderCertificate = ({ item }) => {
                     ></h4>
                 )}
             </div>
-            {item.button &&
-                item.button.title &&
-                (console.log("button", item.button),
-                (
-                    <Button
-                        label={item?.button?.title}
-                        href={
-                            item?.button?.url_type === "external"
-                                ? item?.button?.url
-                                : item?.button?.external_url
-                        }
-                    />
-                ))}
+            {item.button && item.button.title && (
+                <Button
+                    label={item?.button?.title}
+                    href={
+                        item?.button?.url_type === "external"
+                            ? item?.button?.url
+                            : item?.button?.external_url
+                    }
+                />
+            )}
         </div>
     );
 };

@@ -1,12 +1,13 @@
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgInitiatives = ({ data = {}, slug = "esg_initiatives" }) => {
+export const EsgInitiatives = ({ data = {} }) => {
     const { heading, description, bg_image, image } = data;
 
     return (
-        <section className="our_initiatives_section" id={slug}>
+        <section className="our_initiatives_section">
             <div className="our_initiatives_bg">
-                <img src={getImageURL(bg_image?.src)} alt={bg_image?.alt} />
+                <OptimizedImage src={getImageURL(bg_image?.src)} alt={bg_image?.alt}/>
             </div>
 
             <div className="custom-container">
@@ -32,10 +33,9 @@ export const EsgInitiatives = ({ data = {}, slug = "esg_initiatives" }) => {
 
                     <div className="col-12 col-xl-6 col-sm-6 col-lg-6">
                         <div className="our_initiatives_right">
-                            <img
+                            <OptimizedImage
                                 src={getImageURL(image?.src)}
-                                alt={image?.alt}
-                            />
+                                alt={image?.alt}/>
                         </div>
                     </div>
                 </div>

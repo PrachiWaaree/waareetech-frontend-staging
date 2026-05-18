@@ -1,4 +1,5 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Autoplay } from "swiper/modules";
@@ -98,11 +99,10 @@ export const GlobalBrandsSection = ({ data = {}, slug = "global_brands" }) => {
                             <SwiperSlide key={index}>
                                 <div className="brand__item">
                                     <div className="brand__item_img theme-gradient-home">
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(item?.src)}
-                                            alt={item?.alt}
-                                        />
+                                            alt={item?.alt}/>
                                     </div>
                                 </div>
                             </SwiperSlide>
@@ -118,11 +118,10 @@ export const GlobalBrandsSection = ({ data = {}, slug = "global_brands" }) => {
                             <SwiperSlide key={index}>
                                 <div className="brand__item">
                                     <div className="brand__item_img theme-gradient-home">
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(item?.src)}
-                                            alt={item?.alt}
-                                        />
+                                            alt={item?.alt}/>
                                     </div>
                                 </div>
                             </SwiperSlide>

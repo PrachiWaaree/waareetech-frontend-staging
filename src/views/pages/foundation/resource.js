@@ -1,8 +1,9 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 //
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { useCommonContext } from "@/contexts";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
@@ -11,8 +12,6 @@ export const FoundationPageResource = ({
     slug = "foundation_resource",
 }) => {
     const { title, button, resources, cta, parent_class } = data;
-
-    console.log(data);
 
     const { is480, is768, is992, is1200, isDesktop } = useCommonContext();
 
@@ -114,7 +113,7 @@ export const FoundationPageResource = ({
                                         <svg
                                             width={87}
                                             height={87}
-                                            viewBox="0 0 87 87"
+                                            viewBox="0 0 89 87"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
                                             opacity={
@@ -156,7 +155,7 @@ export const FoundationPageResource = ({
                                         <svg
                                             width={87}
                                             height={87}
-                                            viewBox="0 0 87 87"
+                                            viewBox="0 0 89 87"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
                                             opacity={
@@ -198,30 +197,13 @@ const RenderBlog = ({ item = {} }) => {
         <div className="item__wrap">
             <div className="single__item">
                 <div className="img__wrap">
-                    {/* Map the image component */}
-                    {template_fields?.thumbnail_image?.src ||
-                    template_fields?.feature_image?.src ? (
-                        <img
-                            className="img-fluid"
-                            src={getImageURL(
-                                template_fields?.thumbnail_image?.src ||
-                                    template_fields?.feature_image?.src
-                            )}
-                            alt={
-                                template_fields?.thumbnail_image?.alt ||
-                                template_fields?.feature_image?.alt ||
-                                ""
-                            }
-                        />
-                    ) : (
-                        <img
-                            className="img-fluid"
-                            src={getImageURL(
-                                "/upload/media/resources_1_1748408224.png"
-                            )}
-                            alt=""
-                        />
-                    )}
+                    <OptimizedImage
+                        className="img-fluid"
+                        src={getImageURL(
+                            template_fields?.thumbnail_image?.src ||
+                                "/upload/media/resources_1_1748408224.png",
+                        )}
+                        alt={template_fields?.thumbnail_image?.alt}/>
                 </div>
 
                 <div className="content_block">
@@ -255,7 +237,7 @@ const RenderBlog = ({ item = {} }) => {
                                     template_fields?.subtitle?.length > 40
                                         ? `${template_fields?.subtitle?.substring(
                                               0,
-                                              40
+                                              40,
                                           )}...`
                                         : template_fields?.subtitle,
                             }}
@@ -263,7 +245,7 @@ const RenderBlog = ({ item = {} }) => {
                     </div>
 
                     <div className="btn-group">
-                        <Button label="Read more" href={slug} />
+                        <Button label="Read more" href={`/${slug}`} />
                     </div>
                 </div>
             </div>

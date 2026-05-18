@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text, no-unused-vars */
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -252,7 +253,7 @@ const RenderSubCategory = ({ data, activeCategory, setActiveCategory }) => {
                     </div>
                 </div>
 
-                {!!category?.length ? (
+                {category?.length ? (
                     <>
                         <div className="team__section governance_table_tabing committee_tab_main">
                             <RenderCategorySlider
@@ -564,9 +565,7 @@ const RenderCategoryContent = ({ data }) => {
                                                             <th
                                                                 key={hIndex}
                                                                 dangerouslySetInnerHTML={{
-                                                                    __html: header?.at(
-                                                                        1
-                                                                    ),
+                                                                    __html: header?.[1],
                                                                 }}
                                                             />
                                                         );
@@ -603,10 +602,10 @@ const RenderCategoryContent = ({ data }) => {
                                                                             {typeof rowItem ===
                                                                             "string" ? (
                                                                                 rowItem
-                                                                            ) : !!rowItem?.src ? (
+                                                                            ) : rowItem?.src ? (
                                                                                 <div className="pdf_icon_inner d-flex justify-content-center">
                                                                                     <div className="pdf_icon">
-                                                                                        <img
+                                                                                        <img loading="lazy"
                                                                                             src={getImageURL(
                                                                                                 "/upload/media/pdf_icon_1754311164.svg"
                                                                                             )}

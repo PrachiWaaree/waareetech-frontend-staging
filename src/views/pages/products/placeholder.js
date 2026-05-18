@@ -1,9 +1,11 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { useCommonContext } from "@/contexts";
 import { getImageURL } from "@/lib";
 
-export const ProductPagePlaceholder = ({ data = {}, slug = "graph" }) => {
+export const ProductPagePlaceholder = ({ data = {}, slug="graph" }) => {
     const { bg_image, name } = data;
     const { is480 } = useCommonContext();
 
@@ -19,11 +21,10 @@ export const ProductPagePlaceholder = ({ data = {}, slug = "graph" }) => {
                                     dangerouslySetInnerHTML={{ __html: name }}
                                 />
 
-                                <img
+                                <OptimizedImage
                                     className="img-fluid"
                                     src={getImageURL(bg_image?.src)}
-                                    alt={bg_image?.alt}
-                                />
+                                    alt={bg_image?.alt}/>
                             </div>
                         </div>
                     </div>

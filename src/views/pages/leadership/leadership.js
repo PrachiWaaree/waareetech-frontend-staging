@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components";
-import { getImageURL, openLink } from "@/lib";
+import { openLink } from "@/lib";
 
 export const LeadershipPagePurpose = ({ data, slug = "purpose" }) => {
     if (!data || typeof data !== "object" || Object.keys(data).length === 0) {

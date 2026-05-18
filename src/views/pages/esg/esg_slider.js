@@ -1,11 +1,12 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 //
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const EsgPageIconSlider = ({ data = {}, slug = "esg-slider" }) => {
+export const EsgPageIconSlider = ({ data = {} }) => {
     const { heading, icon_slider = [] } = data;
 
     const { options } = useSwiperSliderOptions({
@@ -47,7 +48,7 @@ export const EsgPageIconSlider = ({ data = {}, slug = "esg-slider" }) => {
 
     return (
         <>
-            <section className="elevating_stadards_sec" id={slug}>
+            <section className="elevating_stadards_sec">
                 <div className="custom-container">
                     <div className="elevating_stadards_inner d-flex">
                         <div className="elevating_stadards_left">
@@ -69,10 +70,9 @@ export const EsgPageIconSlider = ({ data = {}, slug = "esg-slider" }) => {
                                     return (
                                         <SwiperSlide key={idx}>
                                             <div className="vc_logos">
-                                                <img
+                                                <OptimizedImage
                                                     src={getImageURL(icon?.src)}
-                                                    alt={icon?.alt || ""}
-                                                />
+                                                    alt={icon?.alt || ""}/>
                                             </div>
                                         </SwiperSlide>
                                     );

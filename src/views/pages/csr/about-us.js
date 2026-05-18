@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const CsrAboutUs = ({ data = {}, slug = "csr_about_us" }) => {
+export const CsrAboutUs = ({ data = {}, slug="csr_about_us" }) => {
     const { heading, description, button } = data;
 
     return (
@@ -12,13 +12,12 @@ export const CsrAboutUs = ({ data = {}, slug = "csr_about_us" }) => {
                 <div className="row justify-content-center">
                     <div className="col-12 col-md-10 col-lg-7">
                         <div className="img__wrapper">
-                            <img
+                            <OptimizedImage
                                 className="img-fluid"
                                 src={getImageURL(
                                     "https://waaree-rtl.devsproject.com/upload/media/who_we_are_1749702722.webp"
                                 )}
-                                alt=""
-                            />
+                                alt=""/>
                         </div>
                     </div>
                     <div className="col-12 col-md-12 col-lg-5">

@@ -1,44 +1,26 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components";
-import {
-    getAbsoluteURL,
-    getImageURL,
-    openLink,
-    SHARE_LINKS,
-    updateMediaUrls,
-} from "@/lib";
-import { cleanSEOTags, stripHtml } from "@/utilities";
+import { getImageURL, openLink, SHARE_LINKS, updateMediaUrls } from "@/lib";
 import { BlogForm } from "./blog-form";
 import { useRouter } from "next/navigation";
 
 const RenderTitleWithTag = ({ title, tag = "h2" }) => {
     switch (tag) {
         case "h1":
-            return (
-                <h1 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h1 dangerouslySetInnerHTML={{ __html: title }} />;
         case "h2":
-            return (
-                <h2 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h2 dangerouslySetInnerHTML={{ __html: title }} />;
         case "h3":
-            return (
-                <h3 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h3 dangerouslySetInnerHTML={{ __html: title }} />;
         case "h4":
-            return (
-                <h4 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h4 dangerouslySetInnerHTML={{ __html: title }} />;
         case "h5":
-            return (
-                <h5 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h5 dangerouslySetInnerHTML={{ __html: title }} />;
         default:
-            return (
-                <h2 dangerouslySetInnerHTML={{ __html: cleanSEOTags(title) }} />
-            );
+            return <h2 dangerouslySetInnerHTML={{ __html: title }} />;
     }
 };
 
@@ -80,10 +62,7 @@ export const BlogDetailPageDetailSection = ({
         enable_previous_next = {},
         ["tag-list"]: tagList = [],
         comment_form,
-        faq,
     } = data;
-
-    console.log(data, "data");
 
     const [tocItems, setTocItems] = useState([]);
     const [copySuccess, setCopySuccess] = useState(false);
@@ -99,9 +78,9 @@ export const BlogDetailPageDetailSection = ({
                                   id: `section-${idx}`,
                                   text: item.title,
                               }
-                            : null,
+                            : null
                     )
-                    .filter(Boolean),
+                    .filter(Boolean)
             );
         }
     }, [list]);
@@ -134,51 +113,6 @@ export const BlogDetailPageDetailSection = ({
         router.push(`/${slug.replace(/^\/+/, "")}`);
     };
 
-    // faq schema
-
-    const schema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity:
-            faq?.map((faq) => ({
-                "@type": "Question",
-                name: stripHtml(faq.question),
-                acceptedAnswer: {
-                    "@type": "Answer",
-                    text: stripHtml(faq.answer),
-                },
-            })) || [],
-    };
-
-    useEffect(() => {
-        if (!faq || faq.length === 0) return;
-
-        // Remove existing breadcrumb schema if any
-        const existingSchema = document.querySelector(
-            "script[data-dfaqs-schema]",
-        );
-        if (existingSchema) {
-            existingSchema.remove();
-        }
-
-        // Create and inject new schema into head
-        const script = document.createElement("script");
-        script.type = "application/ld+json";
-        script.setAttribute("data-dfaqs-schema", "true");
-        script.textContent = JSON.stringify(schema);
-        document.head.appendChild(script);
-
-        // Cleanup function
-        return () => {
-            const scriptToRemove = document.querySelector(
-                "script[data-dfaqs-schema]",
-            );
-            if (scriptToRemove) {
-                scriptToRemove.remove();
-            }
-        };
-    }, [faq]);
-
     return (
         <>
             <section className="leadership__section blog_header" id={slug}>
@@ -191,9 +125,7 @@ export const BlogDetailPageDetailSection = ({
                             <div className="section_header text-center">
                                 <h1
                                     className="heading fs-72 fw-300"
-                                    dangerouslySetInnerHTML={{
-                                        __html: cleanSEOTags(title),
-                                    }}
+                                    dangerouslySetInnerHTML={{ __html: title }}
                                 />
                             </div>
                             <div className="content__wrap fs-20 text-center">
@@ -238,52 +170,14 @@ export const BlogDetailPageDetailSection = ({
                                             {section.description && (
                                                 <div
                                                     dangerouslySetInnerHTML={{
-                                                        __html: cleanSEOTags(
-                                                            updateMediaUrls(
-                                                                section.description,
-                                                            ),
+                                                        __html: updateMediaUrls(
+                                                            section.description
                                                         ),
                                                     }}
                                                 />
                                             )}
                                         </div>
                                     ))}
-                                    {faq?.length > 0 && (
-                                        <>
-                                            <h2>FAQs </h2>
-                                            {faq.map((section, idx) => (
-                                                <li key={idx}>
-                                                    <strong>
-                                                        {section.question && (
-                                                            <div
-                                                                dangerouslySetInnerHTML={{
-                                                                    __html: cleanSEOTags(
-                                                                        updateMediaUrls(
-                                                                            idx +
-                                                                                1 +
-                                                                                ". " +
-                                                                                section.question,
-                                                                        ),
-                                                                    ),
-                                                                }}
-                                                            />
-                                                        )}
-                                                    </strong>
-                                                    {section.answer && (
-                                                        <div
-                                                            dangerouslySetInnerHTML={{
-                                                                __html: cleanSEOTags(
-                                                                    updateMediaUrls(
-                                                                        section.answer,
-                                                                    ),
-                                                                ),
-                                                            }}
-                                                        />
-                                                    )}
-                                                </li>
-                                            ))}
-                                        </>
-                                    )}
                                 </div>
 
                                 {!!comment_form && (
@@ -296,18 +190,16 @@ export const BlogDetailPageDetailSection = ({
                                             {previous && (
                                                 <div className="prev_next_blog_left pos-relative">
                                                     <div className="prev_blog_img">
-                                                        <img
-                                                            loading="lazy"
+                                                        <img loading="lazy"
                                                             src={getImageURL(
                                                                 getPrevNextImage(
-                                                                    previous,
-                                                                ).src,
+                                                                    previous
+                                                                ).src
                                                             )}
                                                             alt={
                                                                 getPrevNextImage(
-                                                                    previous,
-                                                                ).alt ||
-                                                                "Blog Image"
+                                                                    previous
+                                                                ).alt
                                                             }
                                                         />{" "}
                                                     </div>
@@ -320,17 +212,14 @@ export const BlogDetailPageDetailSection = ({
                                                         />
 
                                                         <Button
-                                                            role="button"
-                                                            href={getAbsoluteURL(
-                                                                `/${previous?.slug?.replace(
-                                                                    /^\/+/,
-                                                                    "",
-                                                                )}`,
-                                                            )}
+                                                            href={`/${previous?.slug?.replace(
+                                                                /^\/+/,
+                                                                ""
+                                                            )}`}
                                                             onClick={(e) =>
                                                                 handlePrevNextClick(
                                                                     e,
-                                                                    previous?.slug,
+                                                                    previous?.slug
                                                                 )
                                                             }
                                                             openNewTab={false}
@@ -353,18 +242,16 @@ export const BlogDetailPageDetailSection = ({
                                             {next && (
                                                 <div className="prev_next_blog_left pos-relative">
                                                     <div className="prev_blog_img">
-                                                        <img
-                                                            loading="lazy"
+                                                        <img loading="lazy"
                                                             src={getImageURL(
                                                                 getPrevNextImage(
-                                                                    next,
-                                                                ).src,
+                                                                    next
+                                                                ).src
                                                             )}
                                                             alt={
                                                                 getPrevNextImage(
-                                                                    next,
-                                                                ).alt ||
-                                                                "Blog Image"
+                                                                    next
+                                                                ).alt
                                                             }
                                                         />
                                                     </div>
@@ -373,24 +260,19 @@ export const BlogDetailPageDetailSection = ({
                                                         <h3
                                                             className="fs-20 fw-600"
                                                             dangerouslySetInnerHTML={{
-                                                                __html: cleanSEOTags(
-                                                                    next?.name,
-                                                                ),
+                                                                __html: next?.name,
                                                             }}
                                                         />
 
                                                         <Button
-                                                            role="button"
-                                                            href={getAbsoluteURL(
-                                                                `/${next?.slug?.replace(
-                                                                    /^\/+/,
-                                                                    "",
-                                                                )}`,
-                                                            )}
+                                                            href={`/${next?.slug?.replace(
+                                                                /^\/+/,
+                                                                ""
+                                                            )}`}
                                                             onClick={(e) =>
                                                                 handlePrevNextClick(
                                                                     e,
-                                                                    next?.slug,
+                                                                    next?.slug
                                                                 )
                                                             }
                                                             openNewTab={false}
@@ -422,11 +304,11 @@ export const BlogDetailPageDetailSection = ({
                                                         <a
                                                             href={`#${item.id}`}
                                                             onClick={(
-                                                                event,
+                                                                event
                                                             ) => {
                                                                 event.preventDefault();
                                                                 openLink(
-                                                                    `#${item.id}`,
+                                                                    `#${item.id}`
                                                                 );
                                                             }}
                                                         >
@@ -450,16 +332,15 @@ export const BlogDetailPageDetailSection = ({
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.linkedin(
-                                                            getCurrentUrl(),
+                                                            getCurrentUrl()
                                                         );
                                                     }}
                                                     title="Share on LinkedIn"
                                                 >
-                                                    <img
-                                                        loading="lazy"
+                                                    <img loading="lazy"
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/linkedin_1752821494.svg",
+                                                            "/upload/media/linkedin_1752821494.svg"
                                                         )}
                                                         alt="LinkedIn"
                                                     />
@@ -471,16 +352,15 @@ export const BlogDetailPageDetailSection = ({
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.twitter(
-                                                            getCurrentUrl(),
+                                                            getCurrentUrl()
                                                         );
                                                     }}
                                                     title="Share on Twitter"
                                                 >
-                                                    <img
-                                                        loading="lazy"
+                                                    <img loading="lazy"
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/twitter_1752821571.svg",
+                                                            "/upload/media/twitter_1752821571.svg"
                                                         )}
                                                         alt="Twitter"
                                                     />
@@ -492,16 +372,15 @@ export const BlogDetailPageDetailSection = ({
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.facebook(
-                                                            getCurrentUrl(),
+                                                            getCurrentUrl()
                                                         );
                                                     }}
                                                     title="Share on Facebook"
                                                 >
-                                                    <img
-                                                        loading="lazy"
+                                                    <img loading="lazy"
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/facebook_1752821606.svg",
+                                                            "/upload/media/facebook_1752821606.svg"
                                                         )}
                                                         alt="Facebook"
                                                     />

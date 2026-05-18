@@ -1,8 +1,9 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 //
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, openLink, SHARE_LINKS } from "@/lib";
 
 const RenderTitleWithTag = ({ title, tag = "h2" }) => {
@@ -30,16 +31,19 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
         enable_previous_next = {},
     } = data;
 
-    const tocItems = useMemo(() => {
-        if (Array.isArray(list)) {
-            return list.map((item, idx) => ({
-                id: `section-${idx}`,
-                text: item?.title || `Section ${idx + 1}`,
-            }));
-        }
-        return [];
-    }, [list]);
+    const [tocItems, setTocItems] = useState([]);
     const [copySuccess, setCopySuccess] = useState(false);
+
+    useEffect(() => {
+        if (Array.isArray(list)) {
+            setTocItems(
+                list.map((item, idx) => ({
+                    id: `section-${idx}`,
+                    text: item?.title || `Section ${idx + 1}`,
+                })),
+            );
+        }
+    }, [list]);
 
     const getSectionId = (idx) => `section-${idx}`;
 
@@ -144,13 +148,13 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                         {previous && (
                                             <div className="prev_next_blog_left pos-relative">
                                                 <div className="prev_blog_img">
-                                                    <img
+                                                    <OptimizedImage
                                                         src={getImageURL(
                                                             enable_previous_next
                                                                 ?.previous
                                                                 ?.template_fields
                                                                 ?.feature_image
-                                                                ?.src
+                                                                ?.src,
                                                         )}
                                                         alt={
                                                             enable_previous_next
@@ -180,13 +184,13 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                         {next && (
                                             <div className="prev_next_blog_left pos-relative">
                                                 <div className="prev_blog_img">
-                                                    <img
+                                                    <OptimizedImage
                                                         src={getImageURL(
                                                             enable_previous_next
                                                                 ?.next
                                                                 ?.template_fields
                                                                 ?.feature_image
-                                                                ?.src
+                                                                ?.src,
                                                         )}
                                                         alt={
                                                             enable_previous_next
@@ -228,7 +232,7 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                                         onClick={(event) => {
                                                             event.preventDefault();
                                                             openLink(
-                                                                `#${item.id}`
+                                                                `#${item.id}`,
                                                             );
                                                         }}
                                                     >
@@ -251,15 +255,15 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.linkedin(
-                                                            getCurrentUrl()
+                                                            getCurrentUrl(),
                                                         );
                                                     }}
                                                     title="Share on LinkedIn"
                                                 >
-                                                    <img
+                                                    <OptimizedImage
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/linkedin_1752821494.svg"
+                                                            "/upload/media/linkedin_1752821494.svg",
                                                         )}
                                                         alt="LinkedIn"
                                                     />
@@ -271,15 +275,15 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.twitter(
-                                                            getCurrentUrl()
+                                                            getCurrentUrl(),
                                                         );
                                                     }}
                                                     title="Share on Twitter"
                                                 >
-                                                    <img
+                                                    <OptimizedImage
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/twitter_1752821571.svg"
+                                                            "/upload/media/twitter_1752821571.svg",
                                                         )}
                                                         alt="Twitter"
                                                     />
@@ -291,15 +295,15 @@ export const WhitepaperDetailPageDetailSection = ({ data = {} }) => {
                                                     onClick={(e) => {
                                                         e.preventDefault();
                                                         SHARE_LINKS.facebook(
-                                                            getCurrentUrl()
+                                                            getCurrentUrl(),
                                                         );
                                                     }}
                                                     title="Share on Facebook"
                                                 >
-                                                    <img
+                                                    <OptimizedImage
                                                         className="img-fluid"
                                                         src={getImageURL(
-                                                            "/upload/media/facebook_1752821606.svg"
+                                                            "/upload/media/facebook_1752821606.svg",
                                                         )}
                                                         alt="Facebook"
                                                     />

@@ -37,7 +37,7 @@ export const getSchemaValues = ({
 
                 schemaShape = {
                     ...schemaShape,
-                    ...(!!parentKey
+                    ...(parentKey
                         ? {
                               [parentKey]: yup
                                   .object()
@@ -99,11 +99,11 @@ export const getSchemaValues = ({
                                     },
                                 );
                             } else {
-                                if (!!max) {
+                                if (max) {
                                     validation = validation.max(parseInt(max));
                                 }
 
-                                if (!!min) {
+                                if (min) {
                                     validation = validation.min(parseInt(min));
                                 }
                             }
@@ -391,7 +391,7 @@ export const handleFormSubmit = async ({
             payload.page_id = actualPageId;
         }
 
-        if (!!jobId) {
+        if (jobId) {
             payload.jobId = jobId;
         }
 

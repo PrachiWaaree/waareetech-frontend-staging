@@ -39,7 +39,7 @@ export const EpcPageForm = ({ data = {}, slug = "epc_form" }) => {
                 methods: methods,
             });
 
-            if (!!response?.status) {
+            if (response?.status) {
                 methods["clearErrors"]();
                 methods["reset"]();
                 setIsSubmitted(true);

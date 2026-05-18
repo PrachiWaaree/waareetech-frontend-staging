@@ -1,14 +1,12 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
 const hasContent = (str) => !!str && String(str).trim() !== "";
 
-export const LifeAtWaareeEnvironemtSection = ({
-    data = {},
-    slug = "waaree_enviroments",
-}) => {
-    const { title, description, image } = data || {};
+export const LifeAtWaareeEnvironemtSection = ({ data = {} }) => {
+    const { title, description, image, parent_class } = data || {};
 
     const hasAnyData =
         hasContent(title) ||
@@ -21,7 +19,7 @@ export const LifeAtWaareeEnvironemtSection = ({
 
     return (
         <>
-            <section className="work__environment" id={slug}>
+            <section className={`work__environment ${parent_class}`}>
                 <div className="custom-container">
                     <div className="row justify-content-center align-items-center">
                         {(hasContent(title) || hasContent(description)) && (
@@ -50,11 +48,10 @@ export const LifeAtWaareeEnvironemtSection = ({
                         {image && hasContent(image?.src) && (
                             <div className="col-12 col-md-10 col-lg-6 col-xl-6 offset-xl-1">
                                 <div className="img__wrapper">
-                                    <img
+                                    <OptimizedImage
                                         className="img-fluid"
                                         src={getImageURL(image?.src)}
-                                        alt={image?.alt || ""}
-                                    />
+                                        alt={image?.alt || ""}/>
                                 </div>
                             </div>
                         )}

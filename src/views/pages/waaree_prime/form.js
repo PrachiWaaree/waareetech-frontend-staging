@@ -55,12 +55,12 @@ export const PrimapageForm = ({ data = {}, slug = "waaree_prime_form" }) => {
                 methods["reset"]();
                 setIsSubmitted(true);
                 setSuccessMessage(
-                    response.message || "Form submitted successfully!"
+                    response.message || "Form submitted successfully!",
                 );
             } else {
                 setSuccessMessage(
                     response?.message ||
-                        "Failed to submit form. Please try again."
+                        "Failed to submit form. Please try again.",
                 );
                 setErrorMessage(response?.errors?.error);
             }

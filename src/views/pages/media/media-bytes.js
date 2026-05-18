@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 import { useEffect, useState } from "react";
 
@@ -133,7 +135,7 @@ export const MediaPageMediaBytesSection = ({
                                                         <div className="single__item">
                                                             {hasImage ? (
                                                                 <div className="img__wrap">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         className="img-fluid"
                                                                         src={getImageURL(
                                                                             item
@@ -147,8 +149,7 @@ export const MediaPageMediaBytesSection = ({
                                                                                 ?.thumbnail_image
                                                                                 ?.alt ||
                                                                             ""
-                                                                        }
-                                                                    />
+                                                                        }/>
                                                                 </div>
                                                             ) : null}
 

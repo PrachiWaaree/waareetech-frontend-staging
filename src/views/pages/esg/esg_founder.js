@@ -1,29 +1,24 @@
 "use client";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgFounder = ({ data = {}, slug = "founder" }) => {
+export const EsgFounder = ({ data = {} }) => {
     const {
         title,
         description,
-        founder,
         image,
         bg_image,
         icon,
-        ["button"]: button = [] || {},
+        ["button"]: button = [],
     } = data;
 
     return (
         <section
             className="founder__section"
             style={{
-                backgroundImage: `url(${getImageURL(
-                    bg_image?.src ||
-                        "/upload/media/leadership_bg_1754457904.webp"
-                )})`,
+                backgroundImage: `url(${getImageURL(bg_image?.src || "")})`,
             }}
-            id={slug}
         >
             <div className="section_bg" />
             <div className="section_overlay" />
@@ -32,14 +27,10 @@ export const EsgFounder = ({ data = {}, slug = "founder" }) => {
                     <div className="col-12 col-lg-6 col-xl-6 offset-xl-1">
                         <div className="section_header">
                             <div className="icon_wrap">
-                                <img
+                                <OptimizedImage
                                     className="img-fluid"
-                                    src={getImageURL(
-                                        icon?.src ||
-                                            "https://waaree-rtl.devsproject.com/upload/media/quote_icon_1754457894.webp"
-                                    )}
-                                    alt=""
-                                />
+                                    src={getImageURL(icon?.src || "")}
+                                    alt=""/>
                             </div>
                             <h3
                                 className="heading fs-48 fw-300"
@@ -79,22 +70,18 @@ export const EsgFounder = ({ data = {}, slug = "founder" }) => {
                                     href={button?.url || "#"}
                                     label={button?.title || "Read More"}
                                 />
-
-                                {/* href={} */}
-                                {/* </Button> */}
                             </div>
                         )}
                     </div>
                     <div className="col-12 col-lg-6 col-xl">
                         <div className="founder__img">
-                            <img
+                            <OptimizedImage
                                 className="img-fluid"
                                 src={getImageURL(
                                     image?.src ||
-                                        "https://waaree-rtl.devsproject.com/upload/media/hitesh_1754457884.webp"
+                                        "/upload/media/hitesh_1754457884.webp",
                                 )}
-                                alt=""
-                            />
+                                alt=""/>
                         </div>
                     </div>
                 </div>

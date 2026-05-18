@@ -1,14 +1,14 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { Button } from "@/components";
-import { getImageURL, useSwiperSliderOptions } from "@/lib";
+import { useSwiperSliderOptions } from "@/lib";
 
 export const SolarPageExpertSection = ({
     data = {},
     slug = "talk-to-experts",
 }) => {
     const { title, subtitle, ["cta-button"]: button } = data;
-    console.log(data);
 
     const getButtonHref = (btn) => {
         let url = "";

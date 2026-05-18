@@ -1,13 +1,14 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
-import { useState, useEffect, useRef } from "react";
-import { Navigation } from "swiper/modules";
+import { useState } from "react";
+import { Controller, Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 //
-import { getImageURL } from "@/lib/common";
+import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
 export const AboutPageLegacy = ({ data = {}, slug = "legacy" }) => {
-    const { heading, description, timeline = [], background } = data;
+    const { heading, description, timeline = [] } = data;
 
     const [mainSlider, setMainSlider] = useState(null);
     const [timelineSlider, setTimelineSlider] = useState(null);
@@ -77,19 +78,18 @@ export const AboutPageLegacy = ({ data = {}, slug = "legacy" }) => {
             mainSlider.slideTo(currentSlide - 1);
         }
     };
-  const sectionClassName =
-        background === "disable"
-            ? "legacy__section without__legacy"
-            : "legacy__section";
+
     return (
-        <section className={sectionClassName} id={slug}>
+        <section className="legacy__section" id={slug}>
             <div className="custom-container">
                 <div className="row">
                     <div className="col-12 col-lg-11 col-xl-11">
                         <div className="section_header">
                             <h4
                                 className="heading fs-48 fw-300"
-                                dangerouslySetInnerHTML={{ __html: heading }}
+                                dangerouslySetInnerHTML={{
+                                    __html: heading,
+                                }}
                             />
                             <div className="content__wrap">
                                 <p
@@ -163,6 +163,7 @@ export const AboutPageLegacy = ({ data = {}, slug = "legacy" }) => {
                                                     <div className="legacy__block theme-gradient-1">
                                                         <div className="img__wrap">
                                                             <img
+                                                                loading="lazy"
                                                                 className="img-fluid"
                                                                 src={
                                                                     item.image
@@ -180,18 +181,11 @@ export const AboutPageLegacy = ({ data = {}, slug = "legacy" }) => {
                                                                     item.heading ||
                                                                     ""
                                                                 }
-                                                                loading="eager"
                                                                 onError={(
                                                                     e
                                                                 ) => {
                                                                     e.target.style.display =
                                                                         "block";
-                                                                    console.warn(
-                                                                        "Image failed to load:",
-                                                                        item
-                                                                            .image
-                                                                            ?.src
-                                                                    );
                                                                 }}
                                                             />
                                                         </div>
@@ -200,7 +194,7 @@ export const AboutPageLegacy = ({ data = {}, slug = "legacy" }) => {
                                                         <p
                                                             dangerouslySetInnerHTML={{
                                                                 __html:
-                                                                    item.description ||
+                                                                    item?.description ||
                                                                     "",
                                                             }}
                                                         />

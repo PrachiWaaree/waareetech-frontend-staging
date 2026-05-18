@@ -1,8 +1,9 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const FoundationPageAbout = ({ data = {}, slug = "about_waaree" }) => {
+export const FoundationPageAbout = ({ data = {}, slug="about_waaree" }) => {
     const { description, title, bottom_image, right_image, top_image } = data;
 
     return (
@@ -31,27 +32,24 @@ export const FoundationPageAbout = ({ data = {}, slug = "about_waaree" }) => {
                             <div className="foundation_img text-right d-flex align-items-center justify-content-center">
                                 <div className="founation_left_img">
                                     <div className="foundation_top_img">
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(top_image?.src)}
-                                            alt={top_image?.alt || ""}
-                                        />
+                                            alt={top_image?.alt || ""}/>
                                     </div>
                                     <div className="foundation_bottom_img">
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(bottom_image?.src)}
-                                            alt={bottom_image?.alt || ""}
-                                        />
+                                            alt={bottom_image?.alt || ""}/>
                                     </div>
                                 </div>
                                 <div className="founation_right_img">
                                     <div className="foundation_right_center">
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(right_image?.src)}
-                                            alt={right_image?.alt || ""}
-                                        />
+                                            alt={right_image?.alt || ""}/>
                                     </div>
                                 </div>
                             </div>

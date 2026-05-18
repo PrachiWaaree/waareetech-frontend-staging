@@ -1,6 +1,7 @@
 "use client";
-import { useState, useRef, useEffect, useCallback } from "react";
-import { getImageURL, useSwiperSliderOptions } from "@/lib";
+/* eslint-disable no-unused-vars */
+import { useCallback } from "react";
+import { useSwiperSliderOptions } from "@/lib";
 import { Navigation } from "swiper/modules";
 import { Button } from "@/components";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -43,7 +44,7 @@ export const LifeAtWaareeProcess = ({ data = {}, slug = "waaree_process" }) => {
 
     return (
         <>
-            <section className="application_process_sec">
+            <section className="application_process_sec" id={slug}>
                 <div className="custom-container">
                     <div className="section_header text-center">
                         <h2

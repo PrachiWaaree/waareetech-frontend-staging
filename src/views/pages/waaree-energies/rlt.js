@@ -1,4 +1,5 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import gsap from "gsap";
 import { useRef } from "react";
@@ -8,7 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 //
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const WaareeEnergiesPageRtl = ({ data = {}, slug = "waaree_rtl" }) => {
+export const WaareeEnergiesPageRtl = ({ data = {}, slug="waaree_rtl"}) => {
     const { title, ["card-detail"]: cardDeatail } = data;
 
     const { options } = useSwiperSliderOptions({
@@ -110,7 +111,7 @@ export const WaareeEnergiesPageRtl = ({ data = {}, slug = "waaree_rtl" }) => {
                                                 </div>
                                             </div>
                                             <div className="bottom__info">
-                                                <img
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item["background-image"]
@@ -119,8 +120,7 @@ export const WaareeEnergiesPageRtl = ({ data = {}, slug = "waaree_rtl" }) => {
                                                     alt={
                                                         item["background-image"]
                                                             ?.alt
-                                                    }
-                                                />
+                                                    }/>
                                             </div>
                                         </div>
                                     </SwiperSlide>

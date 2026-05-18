@@ -1,24 +1,20 @@
 "use client";
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const ProductFeatureSection = ({
-    data = {},
-    slug = "product_features",
-}) => {
+export const ProductFeatureSection = ({ data = {} }) => {
     const { heading, description, image, button, feature_list } = data;
 
     return (
-        <section className="specifications_section" id={slug}>
+        <section className="specifications_section">
             <div className="custom-container">
                 <div className="row justify-content-end">
                     <div className="col-md-12 col-lg-6 col-xl-6 d-flex">
                         <div className="specifications_left">
                             {image?.src && (
-                                <img
+                                <OptimizedImage
                                     src={getImageURL(image?.src)}
-                                    alt={image?.alt || ""}
-                                />
+                                    alt={image?.alt || ""}/>
                             )}
                         </div>
                     </div>
@@ -47,13 +43,10 @@ export const ProductFeatureSection = ({
                                 <ul>
                                     {Array.isArray(feature_list) &&
                                         feature_list.map((feature, idx) => (
-                                            <li
-                                                className="fs-20 fw-600"
-                                                key={idx}
-                                            >
+                                            <li className="fs-20 fw-600" key={idx}>
                                                 <div className="specifications_data_img">
                                                     {feature?.image?.src && (
-                                                        <img
+                                                        <OptimizedImage
                                                             src={getImageURL(
                                                                 feature.image
                                                                     .src
@@ -61,8 +54,7 @@ export const ProductFeatureSection = ({
                                                             alt={
                                                                 feature?.image
                                                                     ?.alt || ""
-                                                            }
-                                                        />
+                                                            }/>
                                                     )}
                                                 </div>
                                                 <span
@@ -80,16 +72,19 @@ export const ProductFeatureSection = ({
                                         <Button
                                             href={
                                                 button?.url_type === "external"
-                                                    ? getImageURL(
-                                                          button?.external_url ||
-                                                              button?.url
-                                                      )
+                                                    ? button?.external_url ||
+                                                      button?.url
                                                     : button?.url
                                             }
                                             label={button?.title}
                                             target={
                                                 button?.open_new_tab === "yes"
                                                     ? "_blank"
+                                                    : undefined
+                                            }
+                                            rel={
+                                                button?.open_new_tab === "yes"
+                                                    ? "noopener noreferrer"
                                                     : undefined
                                             }
                                         />

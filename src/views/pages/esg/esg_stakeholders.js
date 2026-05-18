@@ -1,12 +1,14 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgStakeholders = ({ data = {}, slug = "esg_stakeholders" }) => {
+export const EsgStakeholders = ({ data = {} }) => {
     const { title, description, image, stakeholders } = data;
 
     return (
-        <section className="stakeholders_section" id={slug}>
+        <section className="stakeholders_section">
             <div
                 className="stakeholders_bg"
                 style={{
@@ -40,12 +42,11 @@ export const EsgStakeholders = ({ data = {}, slug = "esg_stakeholders" }) => {
                             >
                                 <div className="box_up">
                                     <div className="imm_ico_box">
-                                        <img
+                                        <OptimizedImage
                                             src={getImageURL(
-                                                stakeholder?.icon?.src
+                                                stakeholder?.icon?.src,
                                             )}
-                                            alt=""
-                                        />
+                                            alt=""/>
                                     </div>
                                     <span className="fs-20 fw-600 text-center">
                                         {stakeholder?.name}

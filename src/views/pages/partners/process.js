@@ -1,9 +1,9 @@
 "use client";
 
 import { getImageURL } from "@/lib";
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 
-export const PartnerPageProcess = ({ data = {}, slug = "process" }) => {
+export const PartnerPageProcess = ({ data = {} }) => {
     const { title, partnership_process = [], cta } = data;
 
     if (
@@ -31,7 +31,7 @@ export const PartnerPageProcess = ({ data = {}, slug = "process" }) => {
         cta && (cta.open_new_tab === "yes" || cta.open_new_tab === true);
 
     return (
-        <section className="partnership_process_sec" id={slug}>
+        <section className="partnership_process_sec">
             <div className="custom-container">
                 <div className="row justify-content-center">
                     <div className="col-12 col-lg-10 col-xl-10">
@@ -58,10 +58,9 @@ export const PartnerPageProcess = ({ data = {}, slug = "process" }) => {
                                 key={idx}
                             >
                                 <div className="partnership_process_img">
-                                    <img
+                                    <OptimizedImage
                                         src={getImageURL(step?.image?.src)}
-                                        alt={step?.image?.alt || ""}
-                                    />
+                                        alt={step?.image?.alt || ""}/>
                                 </div>
                                 <div className="step-header">{step?.title}</div>
                                 {step?.subtitle && (

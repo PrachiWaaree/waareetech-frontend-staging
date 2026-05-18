@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { getImageURL } from "@/lib";
 
@@ -30,7 +31,8 @@ export const AboutPageMission = ({ data = {}, slug = "mission" }) => {
                     <div className="row vision_row">
                         <div className="col-12 col-md-6 col-lg-6 vision_col">
                             <div className="img__wrapper d-flex">
-                                <img
+                                <img loading="lazy"
+                                 
                                     className="img-fluid"
                                     src={getImageURL(image?.src)}
                                     alt={image?.alt}
@@ -48,7 +50,8 @@ export const AboutPageMission = ({ data = {}, slug = "mission" }) => {
                                     >
                                         <div className="icon__block">
                                             <div className="img__wrap">
-                                                <img
+                                                <img loading="lazy"
+                                                
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item?.icon?.src

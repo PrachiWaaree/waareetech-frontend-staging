@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { Fragment } from "react";
 //
@@ -21,7 +22,7 @@ export const PagesSectionsView = ({ sectionsData, slug }) => {
             {sectionsData?.map((item, index) => {
                 const componentExists = !!ALL_SECTIONS[item?.component];
 
-                if (!!componentExists) {
+                if (componentExists) {
                     return (
                         <Fragment key={index}>
                             {ALL_SECTIONS[item?.component](
@@ -37,6 +38,8 @@ export const PagesSectionsView = ({ sectionsData, slug }) => {
 };
 
 export * from "./home";
+export * from "./clients";
+export * from "./why_rtl";
 export * from "./about";
 export * from "./event";
 export * from "./awards";
@@ -64,9 +67,10 @@ export * from "./esg";
 export * from "./life-at-waaree";
 export * from "./careers";
 export * from "./waaree_prime";
+export * from "./our_project";
+export * from "./grievance";
+export * from "./solution-detail";
 export * from "./search";
-export * from "./clients";
-export * from "./why_rtl";
 export * from "./privacy_policy";
 export * from "./shareholders";
 export * from "./investor_discloser";

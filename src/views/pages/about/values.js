@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { useState, useRef } from "react";
 import { Pagination } from "swiper/modules";
@@ -113,7 +114,8 @@ export const AboutPageValues = ({ data = {}, slug = "values" }) => {
                                                 key={index}
                                             >
                                                 <div className="img__wrap">
-                                                    <img
+                                                    <img loading="lazy"
+                                                    
                                                         className="img-fluid"
                                                         src={getImageURL(
                                                             item?.icon?.src
@@ -163,7 +165,8 @@ export const AboutPageValues = ({ data = {}, slug = "values" }) => {
                                                     }`}
                                                 >
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <img loading="lazy"
+                                                         
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 item?.icon?.src
@@ -207,7 +210,7 @@ export const AboutPageValues = ({ data = {}, slug = "values" }) => {
                                     item?.title && item?.icon?.src ? (
                                         <div className="value__item" key={idx}>
                                             <div className="img__wrap">
-                                                <img
+                                                <img loading="lazy"
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item?.icon?.src

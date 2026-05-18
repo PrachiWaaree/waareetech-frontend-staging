@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import {
@@ -27,8 +28,6 @@ export const ApplyForm = ({ openForm, setOpenForm, job, selectedJob }) => {
     const onSubmit = async (formData) => {
         setIsSubmitting(true);
 
-        console.log("Form Data to be submitted:", formData);
-
         try {
             const response = await handleFormSubmit({
                 data: formData,
@@ -48,18 +47,18 @@ export const ApplyForm = ({ openForm, setOpenForm, job, selectedJob }) => {
                 methods?.reset();
                 setIsSubmitted(true);
                 setSuccessMessage(
-                    response.message || "Application submitted successfully!"
+                    response.message || "Application submitted successfully!",
                 );
             } else {
                 setSuccessMessage(
                     response?.message ||
-                        "Failed to submit application. Please try again."
+                        "Failed to submit application. Please try again.",
                 );
             }
         } catch (error) {
             console.error("Error during form submission:", error);
             setSuccessMessage(
-                "There was an error submitting your application. Please try again."
+                "There was an error submitting your application. Please try again.",
             );
         } finally {
             setIsSubmitting(false);

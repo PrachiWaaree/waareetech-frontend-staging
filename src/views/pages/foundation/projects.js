@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable react-hooks/exhaustive-deps */
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 import { useEffect, useState } from "react";
@@ -35,7 +37,7 @@ export const FoundationPageGallery = ({
         const sortedYears = result?.sort((a, b) => b - a);
 
         setYears(sortedYears);
-        setSelectedYear(sortedYears?.at(0)?.toString());
+        setSelectedYear(sortedYears?.[0]?.toString());
     }, []);
 
     return (
@@ -67,7 +69,7 @@ export const FoundationPageGallery = ({
                                     value={selectedYear}
                                     onChange={(e) =>
                                         setSelectedYear(
-                                            e.target.value?.toString()
+                                            e.target.value?.toString(),
                                         )
                                     }
                                     name="options"
@@ -87,51 +89,39 @@ export const FoundationPageGallery = ({
                                 <div className="left_gallery">
                                     {!!filteredProjects?.[0]?.image?.src && (
                                         <div className="left_top_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[0].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[0].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[0].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[0]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[0].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
 
                                     {!!filteredProjects?.[1]?.image?.src && (
                                         <div className="left_bottom_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[1].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[1].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[1].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[1]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[1].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
                                 </div>
@@ -139,51 +129,39 @@ export const FoundationPageGallery = ({
                                 <div className="center_gallery">
                                     {!!filteredProjects?.[2]?.image?.src && (
                                         <div className="ceter_tb_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[2].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[2].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[2].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[2]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[2].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
 
                                     {!!filteredProjects?.[3]?.image?.src && (
                                         <div className="ceter_tb_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[3].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[3].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[3].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[3]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[3].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
                                 </div>
@@ -191,51 +169,39 @@ export const FoundationPageGallery = ({
                                 <div className="right_gallery">
                                     {!!filteredProjects?.[4]?.image?.src && (
                                         <div className="right_top_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[4].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[4].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[4].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[4]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[4].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
 
                                     {!!filteredProjects?.[5]?.image?.src && (
                                         <div className="right_bottom_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[5].image
-                                                        .src
+                                                        .src,
                                                 )}
                                                 alt={
                                                     filteredProjects[5].image
                                                         .alt || ""
-                                                }
-                                            />
-                                            {filteredProjects[5].name && (
-                                                <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
-                                                    <p>
-                                                        {
-                                                            filteredProjects[5]
-                                                                .name
-                                                        }
-                                                    </p>
-                                                </div>
-                                            )}
+                                                }/>
+                                            <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
+                                                <p>
+                                                    {filteredProjects[5].name}
+                                                </p>
+                                            </div>
                                         </div>
                                     )}
                                 </div>
@@ -244,11 +210,10 @@ export const FoundationPageGallery = ({
                     </div>
                 </div>
                 <div className="foundation-bg">
-                    <img
+                    <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(bg_image?.src)}
-                        alt={bg_image?.alt || "Foundation Bg"}
-                    />
+                        alt={bg_image?.alt || "Foundation Bg"}/>
                 </div>
             </section>
         </>

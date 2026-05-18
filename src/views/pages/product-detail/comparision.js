@@ -1,5 +1,6 @@
 "use client";
-import { Button } from "@/components";
+/* eslint-disable no-unused-vars */
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 import { currencyFormat } from "@/utilities";
 import React, { useState } from "react";
@@ -13,16 +14,10 @@ const TABLE_FIELDS = [
     { label: "Depth", key: "depth" },
 ];
 
-export const ProductPageComparision = ({
-    data = {},
-    slug = "product_comparison",
-}) => {
+export const ProductPageComparision = ({ data = {} }) => {
     const { title, description, image, product_comparison_list = [] } = data;
 
-    const productList = Array.isArray(product_comparison_list)
-        ? product_comparison_list
-        : product_comparison_list?.list || [];
-
+    // Default to first two products if available
     const [selectedIndexes, setSelectedIndexes] = useState([0, 1]);
 
     const handleSelect = (colIdx, e) => {
@@ -31,8 +26,11 @@ export const ProductPageComparision = ({
             setSelectedIndexes((prev) => {
                 const updated = [...prev];
                 updated[colIdx] = idx;
+                // Prevent selecting the same product in both columns
                 if (updated[0] === updated[1]) {
-                    const nextIdx = productList.findIndex((_, i) => i !== idx);
+                    const nextIdx = product_comparison_list.findIndex(
+                        (_, i) => i !== idx
+                    );
                     updated[colIdx === 0 ? 1 : 0] =
                         nextIdx !== -1 ? nextIdx : idx;
                 }
@@ -41,10 +39,12 @@ export const ProductPageComparision = ({
         }
     };
 
+    // Get the two selected products for comparison
     const selectedProducts = selectedIndexes.map(
-        (idx) => productList[idx] || {}
+        (idx) => product_comparison_list[idx] || {}
     );
 
+    // Helper to get image for comparison (thumbnail_image or product_image)
     const getProductImage = (product) => {
         if (product?.thumbnail_image?.src) {
             return {
@@ -61,7 +61,9 @@ export const ProductPageComparision = ({
         return { src: "", alt: "" };
     };
 
+    // Helper to get button data
     const getButtonData = (product) => {
+        // Prefer template_fields.button, fallback to shop_buy_link, fallback to quote_cta
         if (product?.template_fields?.button) {
             return product.template_fields.button;
         }
@@ -80,41 +82,29 @@ export const ProductPageComparision = ({
         return null;
     };
 
+    // Helper to get href for button
     const getButtonHref = (button) => {
         if (!button) return "#";
         if (button.url_type === "external") {
-            return button?.url || button?.external_url || "#";
+            return button.url || button.external_url || "#";
         }
-        return button?.url || "#";
+        return button.url || "#";
     };
 
+    // Helper to get if button should open in new tab
     const getButtonTarget = (button) => {
         if (!button) return undefined;
         if (button.open_new_tab === "yes") return "_blank";
         return undefined;
     };
 
-    const getFieldValue = (product, fieldKey) => {
-        if (!product) return "-";
-
-        if (product.template_fields && product.template_fields[fieldKey]) {
-            return product.template_fields[fieldKey];
-        }
-
-        if (product[fieldKey]) {
-            return product[fieldKey];
-        }
-
-        return "-";
-    };
-
     return (
         <>
             {product_comparison_list?.length >= 2 && (
-                <section className="product_comparison" id={slug}>
+                <section className="product_comparison">
                     <div className="custom-container">
                         <div className="row">
-                            <div className="col-md-12 col-lg-4 col-xl-6">
+                            <div className="col-md-12 col-lg-4 col-xl-4">
                                 <div className="section_header">
                                     <h4
                                         className="heading fs-48 fw-300"
@@ -132,13 +122,12 @@ export const ProductPageComparision = ({
                                     </div>
                                 </div>
                                 <div className="product_comparison_left_img">
-                                    <img
+                                    <OptimizedImage
                                         src={getImageURL(image?.src || "")}
-                                        alt={image?.alt || ""}
-                                    />
+                                        alt={image?.alt || ""}/>
                                 </div>
                             </div>
-                            <div className="col-md-12 col-lg-8 col-xl-6">
+                            <div className="col-md-12 col-lg-8 col-xl-8">
                                 <div className="product_comparison_table_main">
                                     <div className="table-responsive">
                                         <table>
@@ -166,7 +155,7 @@ export const ProductPageComparision = ({
                                                                         )
                                                                     }
                                                                 >
-                                                                    {productList?.map(
+                                                                    {product_comparison_list?.map(
                                                                         (
                                                                             product,
                                                                             idx
@@ -188,11 +177,9 @@ export const ProductPageComparision = ({
                                                                                     idx
                                                                                 }
                                                                             >
-                                                                                {product?.name ||
-                                                                                    `Product ${
-                                                                                        idx +
-                                                                                        1
-                                                                                    }`}
+                                                                                {
+                                                                                    product?.name
+                                                                                }
                                                                             </option>
                                                                         )
                                                                     )}
@@ -210,31 +197,24 @@ export const ProductPageComparision = ({
                                                             selectedProducts[
                                                                 colIdx
                                                             ];
-                                                        const img = product
-                                                            ?.template_fields
-                                                            ?.thumbnail_image
-                                                            ?.src
-                                                            ? getImageURL(
-                                                                  product
-                                                                      .template_fields
-                                                                      .thumbnail_image
-                                                                      .src
-                                                              )
-                                                            : "";
+                                                        const img = getImageURL(
+                                                            product
+                                                                ?.template_fields
+                                                                ?.thumbnail_image
+                                                                ?.src
+                                                        );
 
                                                         return (
                                                             <td key={colIdx}>
                                                                 <div className="compare_img">
                                                                     {img ? (
-                                                                        <img
+                                                                        <OptimizedImage
                                                                             src={
                                                                                 img
                                                                             }
                                                                             alt={
-                                                                                product?.name ||
-                                                                                "Product"
-                                                                            }
-                                                                        />
+                                                                                img
+                                                                            }/>
                                                                     ) : (
                                                                         <div
                                                                             style={{
@@ -242,18 +222,8 @@ export const ProductPageComparision = ({
                                                                                 height: 100,
                                                                                 background:
                                                                                     "#eee",
-                                                                                display:
-                                                                                    "flex",
-                                                                                alignItems:
-                                                                                    "center",
-                                                                                justifyContent:
-                                                                                    "center",
-                                                                                color: "#666",
                                                                             }}
-                                                                        >
-                                                                            No
-                                                                            Image
-                                                                        </div>
+                                                                        />
                                                                     )}
                                                                 </div>
                                                             </td>
@@ -261,7 +231,7 @@ export const ProductPageComparision = ({
                                                     })}
                                                 </tr>
                                                 {TABLE_FIELDS?.map((field) => (
-                                                    <tr key={field.key}>
+                                                    <tr key={field?.key}>
                                                         <td>
                                                             <span>
                                                                 {field?.label}
@@ -280,17 +250,7 @@ export const ProductPageComparision = ({
                                                                 if (
                                                                     field?.isPrice
                                                                 ) {
-                                                                    const mrp =
-                                                                        getFieldValue(
-                                                                            product,
-                                                                            "mrp"
-                                                                        );
-                                                                    const price =
-                                                                        getFieldValue(
-                                                                            product,
-                                                                            "price"
-                                                                        );
-
+                                                                    // Show MRP and Price
                                                                     return (
                                                                         <td
                                                                             key={
@@ -300,30 +260,23 @@ export const ProductPageComparision = ({
                                                                             <div className="mrp_part_comparison">
                                                                                 <div className="cut_price">
                                                                                     MRP:{" "}
-                                                                                    {mrp !==
-                                                                                    "-"
-                                                                                        ? currencyFormat(
-                                                                                              mrp
-                                                                                          )
-                                                                                        : "-"}
+                                                                                    {currencyFormat(
+                                                                                        product
+                                                                                            ?.template_fields
+                                                                                            ?.mrp
+                                                                                    )}
                                                                                 </div>
 
                                                                                 <div className="final_price">
-                                                                                    {
-                                                                                        price
-                                                                                    }
+                                                                                    {product
+                                                                                        ?.template_fields
+                                                                                        ?.price ||
+                                                                                        "-"}
                                                                                 </div>
                                                                             </div>
                                                                         </td>
                                                                     );
                                                                 }
-
-                                                                const fieldValue =
-                                                                    getFieldValue(
-                                                                        product,
-                                                                        field?.key
-                                                                    );
-
                                                                 return (
                                                                     <td
                                                                         key={
@@ -331,9 +284,12 @@ export const ProductPageComparision = ({
                                                                         }
                                                                         className="px-6 py-4 text-gray-700"
                                                                     >
-                                                                        {
-                                                                            fieldValue
-                                                                        }
+                                                                        {product
+                                                                            ?.template_fields?.[
+                                                                            field
+                                                                                ?.key
+                                                                        ] ||
+                                                                            "-"}
                                                                     </td>
                                                                 );
                                                             }
@@ -347,13 +303,11 @@ export const ProductPageComparision = ({
                                                             selectedProducts[
                                                                 colIdx
                                                             ];
-
                                                         const button =
                                                             getButtonData(
                                                                 product
                                                             );
 
-                                                        console.log(button);
                                                         if (!button)
                                                             return (
                                                                 <td

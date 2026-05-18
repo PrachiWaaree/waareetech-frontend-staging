@@ -3,7 +3,7 @@
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 //
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
 export const MediaPagePrintMediaSection = ({
@@ -64,7 +64,7 @@ export const MediaPagePrintMediaSection = ({
                                     <div className="featured_image">
                                         {item?.template_fields?.thumbnail_image
                                             ?.src && (
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     item?.template_fields
                                                         ?.thumbnail_image?.src
@@ -73,8 +73,7 @@ export const MediaPagePrintMediaSection = ({
                                                     item?.template_fields
                                                         ?.thumbnail_image
                                                         ?.alt || ""
-                                                }
-                                            />
+                                                }/>
                                         )}
                                         <div className="featured_inner_content pos-absolute">
                                             <div className="row align-items-end">

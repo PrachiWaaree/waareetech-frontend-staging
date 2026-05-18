@@ -1,16 +1,14 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const CaseStudyDetailPageBreadcrumbSection = ({
-    data = {},
-    slug = "case_study_breadcrumb",
-}) => {
+export const CaseStudyDetailPageBreadcrumbSection = ({ data = {} }) => {
     const { title, subtitle, breadcrumbs = [] } = data;
 
     return (
         <>
-            <section className="csd__banner_section" id={slug}>
+            <section className="csd__banner_section">
                 <div className="circle lg__circle" />
                 <div className="circle sm__circle" />
                 <div className="custom-container">
@@ -48,7 +46,7 @@ export const CaseStudyDetailPageBreadcrumbSection = ({
                                                     >
                                                         {image?.src && (
                                                             <div className="icon__wrap">
-                                                                <img
+                                                                <OptimizedImage
                                                                     className="img-fluid"
                                                                     src={getImageURL(
                                                                         image?.src
@@ -56,8 +54,7 @@ export const CaseStudyDetailPageBreadcrumbSection = ({
                                                                     alt={
                                                                         image?.alt ||
                                                                         ""
-                                                                    }
-                                                                />
+                                                                    }/>
                                                             </div>
                                                         )}
                                                         <div className="icon__content fs-20 fw-600">

@@ -1,9 +1,10 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { getImageURL } from "@/lib";
 //
 
-export const AwardsPageAwardCounter = ({ data = {}, slug = "about_awards"  }) => {
+export const AwardsPageAwardCounter = ({ data = {}, slug="about_awards" }) => {
     const { awards } = data;
 
     return (
@@ -14,7 +15,8 @@ export const AwardsPageAwardCounter = ({ data = {}, slug = "about_awards"  }) =>
                         {awards.map((item, index) => (
                             <li className="counter__item" key={index}>
                                 <div className="img__wrap">
-                                    <img
+                                    <img loading="lazy"
+                                    
                                         className="img-fluid"
                                         src={getImageURL(item?.icon?.src)}
                                         alt={item?.icon?.alt}

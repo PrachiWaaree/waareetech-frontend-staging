@@ -3,22 +3,21 @@
 import { useState } from "react";
 //
 import { getImageURL } from "@/lib";
-import { Collapse } from "@/components";
+import { Collapse, OptimizedImage } from "@/components";
 
-export const EsgPageCommitment = ({ data = {}, slug = "esg_accordian" }) => {
+export const EsgPageCommitment = ({ data = {} }) => {
     const { title, description, image, faq_list } = data || {};
 
     const [activeFaq, setActiveFaq] = useState(0);
 
     return (
         <>
-            <section className="commitments_section" id={slug}>
+            <section className="commitments_section">
                 {!!image?.src && (
                     <div className="commitments_bg">
-                        <img
+                        <OptimizedImage
                             src={getImageURL(image?.src)}
-                            alt={image?.alt || ""}
-                        />
+                            alt={image?.alt || ""}/>
                     </div>
                 )}
                 <div className="custom-container">
@@ -99,7 +98,7 @@ export const EsgPageCommitment = ({ data = {}, slug = "esg_accordian" }) => {
                                                                 </div>
 
                                                                 <div className="commitment_right_img">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         src={getImageURL(
                                                                             faq
                                                                                 ?.image
@@ -110,8 +109,7 @@ export const EsgPageCommitment = ({ data = {}, slug = "esg_accordian" }) => {
                                                                                 ?.image
                                                                                 ?.alt ||
                                                                             ""
-                                                                        }
-                                                                    />
+                                                                        }/>
                                                                 </div>
                                                             </div>
                                                         </div>

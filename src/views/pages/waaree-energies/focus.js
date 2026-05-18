@@ -1,11 +1,12 @@
 "use client";
+/* eslint-disable no-unused-vars */
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const WaareeEnergiesPageFocus = ({ data = {}, slug = "focus_area" }) => {
+export const WaareeEnergiesPageFocus = ({ data = {}, slug="focus_area" }) => {
     const {
         title,
         description,
@@ -39,10 +40,7 @@ export const WaareeEnergiesPageFocus = ({ data = {}, slug = "focus_area" }) => {
     });
 
     return (
-        <section
-            className={`focus__area_section ${parent_class || ""}`}
-            id={slug}
-        >
+        <section className={`focus__area_section ${parent_class || ""}`} id={slug}>
             <div className="custom-container">
                 <div className="row justify-content-center">
                     <div className="col-12 col-lg-10 col-xl-10 col-xxl-8">
@@ -74,13 +72,12 @@ export const WaareeEnergiesPageFocus = ({ data = {}, slug = "focus_area" }) => {
                                     >
                                         <div className="single__item">
                                             <div className="img__wrap">
-                                                <img
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item?.icon?.src
                                                     )}
-                                                    alt={item?.icon?.alt}
-                                                />
+                                                    alt={item?.icon?.alt}/>
                                             </div>
                                             <div className="content_head">
                                                 <h3

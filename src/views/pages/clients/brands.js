@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Grid, Navigation, Pagination } from "swiper/modules";
@@ -129,12 +131,11 @@ export const ClientPageBrand = ({ data = {}, slug = "waaree_brands" }) => {
                                                         //     borderRight: `1px solid #00000025`,
                                                         // }}
                                                     >
-                                                        <img
+                                                        <OptimizedImage
                                                             src={getImageURL(
                                                                 img?.src
                                                             )}
-                                                            alt={img?.alt || ""}
-                                                        />
+                                                            alt={img?.alt || ""}/>
                                                     </div>
                                                 </SwiperSlide>
                                             );

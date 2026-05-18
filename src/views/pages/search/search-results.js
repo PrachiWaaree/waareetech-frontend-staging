@@ -1,54 +1,17 @@
 "use client";
+/* eslint-disable no-case-declarations, no-unused-vars, react-hooks/exhaustive-deps */
 
 import * as yup from "yup";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 //
 import { API_ENDPOINTS } from "@/config";
-import { POST_REQUEST } from "@/utilities";
+import { getPaginationRange, POST_REQUEST } from "@/utilities";
 import { getCookie } from "@/utilities/set-lang";
-import { Button, ErrorMessage } from "@/components";
+import { Button, ErrorMessage, OptimizedImage } from "@/components";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { createQueryString, getImageURL, openLink } from "@/lib";
-
-const getPaginationRange = (current, total, siblingCount = 1) => {
-    const totalPageNumbers = siblingCount * 2 + 5;
-
-    if (total <= totalPageNumbers) {
-        return Array.from({ length: total }, (_, i) => i + 1);
-    }
-
-    const leftSibling = Math.max(current - siblingCount, 1);
-    const rightSibling = Math.min(current + siblingCount, total);
-
-    const showLeftEllipsis = leftSibling > 2;
-    const showRightEllipsis = rightSibling < total - 1;
-
-    const range = [];
-
-    range.push(1);
-
-    if (showLeftEllipsis) {
-        range.push("...");
-    }
-
-    for (let i = leftSibling; i <= rightSibling; i++) {
-        if (i !== 1 && i !== total) {
-            range.push(i);
-        }
-    }
-
-    if (showRightEllipsis) {
-        range.push("...");
-    }
-
-    if (total !== 1) {
-        range.push(total);
-    }
-
-    return range;
-};
 
 export const SearchResults = ({ data = {}, slug = "search_results" }) => {
     const searchParams = useSearchParams();
@@ -63,7 +26,7 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
         resolver: yupResolver(
             yup.object().shape({
                 search: yup.string().min(3).required(),
-            })
+            }),
         ),
     });
 
@@ -111,7 +74,7 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
             console.log("ERROR", error);
         }
 
-        if (!!searchTerm) {
+        if (searchTerm) {
             await handleActionClick("fetch_result");
         }
     };
@@ -137,37 +100,15 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
 
     const hasPrevPage = currentPage > 1;
 
-    console.log(searchTerm, apiResponse);
-
     return (
         <>
             <section
                 className="cs__form_section our_case_studies_sec bl__form_section"
                 id={slug}
             >
-                {/* <div className="circle lg__circle" />
-                <div className="circle sm__circle" /> */}
-
                 <div className="custom-container">
                     <div className="row justify-content-center">
                         <div className="col-12 col-lg-11 col-xl-10">
-                            {/* <div
-                                className="section_header text-center"
-                                id="case_studies_form"
-                            >
-                                <h1
-                                    className="heading fs-72 fw-300"
-                                    dangerouslySetInnerHTML={{ __html: title }}
-                                />
-                            </div>
-                            <div className="content__wrap fs-20 text-center">
-                                <p
-                                    dangerouslySetInnerHTML={{
-                                        __html: description,
-                                    }}
-                                />
-                            </div> */}
-
                             <form
                                 className="case_studies_form d-flex"
                                 onSubmit={onSubmit}
@@ -197,7 +138,7 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                     <div className="row justify-content-center">
                         <div className="col-12 col-lg-11 col-xl-10">
                             <div className="cs_list_wrapper d-flex">
-                                {!!apiResponse?.list?.length ? (
+                                {apiResponse?.list?.length ? (
                                     apiResponse?.list?.map((item, index) => {
                                         return (
                                             <div
@@ -206,20 +147,19 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                                             >
                                                 <div className="single__item">
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 item
                                                                     ?.thumbnail_image
                                                                     ?.src ||
-                                                                    "/upload/media/resources_1_1748408224.png"
+                                                                    "/upload/media/resources_1_1748408224.png",
                                                             )}
                                                             alt={
                                                                 item
                                                                     ?.thumbnail_image
                                                                     ?.alt
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
                                                     <div className="content_block">
                                                         <div className="content__wrap">
@@ -299,7 +239,7 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                                                 {getPaginationRange(
                                                     currentPage,
                                                     apiResponse?.pages
-                                                        ?.total_pages
+                                                        ?.total_pages,
                                                 ).map((item, index) => (
                                                     <li key={index}>
                                                         {item === "..." ? (
@@ -316,14 +256,14 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                                                                         : ""
                                                                 }
                                                                 onClick={(
-                                                                    e
+                                                                    e,
                                                                 ) => {
                                                                     e.preventDefault();
                                                                     handleActionClick(
                                                                         "page",
                                                                         {
                                                                             page: item,
-                                                                        }
+                                                                        },
                                                                     );
                                                                 }}
                                                             >

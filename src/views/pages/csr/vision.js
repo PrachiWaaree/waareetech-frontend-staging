@@ -1,9 +1,10 @@
 "use client";
+import { OptimizedImage } from "@/components";
 import { useState } from "react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export const CsrPageVision = ({ data = {}, slug = "csr_vision" }) => {
+export const CsrPageVision = ({ data = {}, slug="csr_vision" }) => {
     const { title = "", vision_slider = [] } = data;
     const [activeTab, setActiveTab] = useState(0);
 
@@ -120,10 +121,10 @@ export const CsrPageVision = ({ data = {}, slug = "csr_vision" }) => {
                                                                         <div className="shape" />
                                                                     </a>
                                                                 </div>
-                                                                {/* {idx <
+                                                                {idx <
                                                                     vision_slider.length -
                                                                         1 &&
-                                                                    renderCircleDecorations()} */}
+                                                                    renderCircleDecorations()}
                                                             </SwiperSlide>
                                                         );
                                                     }
@@ -251,7 +252,7 @@ export const CsrPageVision = ({ data = {}, slug = "csr_vision" }) => {
                                             <div className="epc__slider">
                                                 <div className="legacy__block theme-gradient-1">
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={
                                                                 item.image?.src
@@ -265,8 +266,7 @@ export const CsrPageVision = ({ data = {}, slug = "csr_vision" }) => {
                                                             alt={
                                                                 item.image
                                                                     ?.alt || ""
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
                                                 </div>
                                             </div>

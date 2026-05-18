@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { Button } from "@/components";
 import { useCommonContext } from "@/contexts";
@@ -6,7 +7,7 @@ import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export const CsrPagePolicies = ({ data = {}, slug = "csr_policies" }) => {
+export const CsrPagePolicies = ({ data = {}, slug="csr_policies" }) => {
     const { description, title, policies_card = [] } = data;
     const { is480 } = useCommonContext();
 
@@ -75,10 +76,7 @@ export const CsrPagePolicies = ({ data = {}, slug = "csr_policies" }) => {
                             <div className="row">
                                 <div className="col-12">
                                     <div className="policies_csr_slider_wrapper">
-                                        <Swiper
-                                            {...options}
-                                            className="policies_csr_slider"
-                                        >
+                                        <Swiper {...options} className="policies_csr_slider">
                                             {policies_card?.map(
                                                 (policy, index) => {
                                                     const { name, download } =

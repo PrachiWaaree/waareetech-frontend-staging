@@ -1,16 +1,14 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const CaseStudyDetailPageOverviewSection = ({
-    data = {},
-    slug = "case_study_overview",
-}) => {
+export const CaseStudyDetailPageOverviewSection = ({ data = {} }) => {
     const { heading, image, description, overview_list = [] } = data;
 
     return (
         <>
-            <section className="csd__info_section" id={slug}>
+            <section className="csd__info_section">
                 <div className="section_overlay" />
                 <div className="custom-container">
                     <div className="section__shape">
@@ -19,11 +17,10 @@ export const CaseStudyDetailPageOverviewSection = ({
                     <div className="row justify-content-between align-items-center top__row">
                         <div className="col-12 col-md-8 col-lg-5 col-xl-6">
                             <div className="img__wrap">
-                                <img
+                                <OptimizedImage
                                     className="img-fluid"
                                     src={getImageURL(image?.src)}
-                                    alt={image?.alt}
-                                />
+                                    alt={image?.alt}/>
                             </div>
                         </div>
                         <div className="col-12 col-md-12 offset-lg-1 col-lg-6 offset-xl-1 col-xl-5">

@@ -1,18 +1,14 @@
 "use client";
+/* eslint-disable react-hooks/exhaustive-deps */
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 //
-import { Button, ErrorMessage } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { useCommonContext } from "@/contexts";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
-import { cleanSEOTags } from "@/utilities";
-import { useRouter } from "next/navigation";
 
-export const ProductPageResource = ({
-    data = {},
-    slug = "product_resources",
-}) => {
+export const ProductPageResource = ({ data = {} }) => {
     const {
         title,
         parent_class,
@@ -21,7 +17,6 @@ export const ProductPageResource = ({
         ["reference-by-media"]: referenceMedia,
         ["reference-by-whitepaper"]: referenceWhitepaper,
         ["reference-by-case-study"]: referencecaseStudy,
-        ["reference-by-events"]: referenceEvents,
     } = data;
 
     const { is480, is768, is992, is1200, isDesktop } = useCommonContext();
@@ -55,15 +50,16 @@ export const ProductPageResource = ({
                 return referenceMedia?.list || referenceMedia || [];
             case "whitepaper":
                 return referenceWhitepaper?.list || referenceWhitepaper || [];
-            case "events":
-                return referenceEvents?.list || referenceEvents || [];
+            case "case_study":
+                return referencecaseStudy?.list || referencecaseStudy || [];
             default:
                 return [
-                    referenceBlog?.list?.at(0) || referenceBlog?.at(0),
-                    referenceMedia?.list?.at(0) || referenceMedia?.at(0),
-                    referenceWhitepaper?.list?.at(0) ||
-                        referenceWhitepaper?.at(0),
-                    referenceEvents?.list?.at(0) || referenceEvents?.at(0),
+                    referenceBlog?.list?.[0] || referenceBlog?.[0],
+                    referenceMedia?.list?.[0] || referenceMedia?.[0],
+                    referenceWhitepaper?.list?.[0] ||
+                        referenceWhitepaper?.[0],
+                    referencecaseStudy?.list?.[0] ||
+                        referencecaseStudy?.[0],
                 ];
         }
     };
@@ -93,26 +89,8 @@ export const ProductPageResource = ({
         setFilteredBlogs(getFilteredResources(""));
     }, []);
 
-    const getNoResourceMessage = () => {
-        switch (selected) {
-            case "blog":
-                return <ErrorMessage>No Blog found</ErrorMessage>;
-            case "media":
-                return <ErrorMessage>No Press Release found</ErrorMessage>;
-            case "whitepaper":
-                return <ErrorMessage>No Whitepaper found</ErrorMessage>;
-            case "events":
-                return <ErrorMessage>No event found</ErrorMessage>;
-            default:
-                return "No resources found.";
-        }
-    };
-
     return (
-        <section
-            className={`resource__section ${parent_class || ""}`}
-            id={slug}
-        >
+        <section className={`resource__section ${parent_class || ""}`}>
             <div className="custom-container">
                 <div className="section_header">
                     <div className="row">
@@ -120,7 +98,7 @@ export const ProductPageResource = ({
                             <h4
                                 className="heading fs-48 fw-300"
                                 dangerouslySetInnerHTML={{
-                                    __html: cleanSEOTags(title || "Resources"),
+                                    __html: title || "Resources",
                                 }}
                             />
                         </div>
@@ -135,23 +113,20 @@ export const ProductPageResource = ({
                                     >
                                         <option value="">All Resources</option>
                                         <option value="blog">Blog</option>
-                                        <option value="media">
-                                            Press Release
-                                        </option>
+                                        <option value="media">Media</option>
                                         <option value="whitepaper">
                                             Whitepaper
                                         </option>
-                                        <option value="events">Events</option>
+                                        <option value="case_study">
+                                            Case Study
+                                        </option>
                                     </select>
                                 </form>
 
-                                {button?.url && (
-                                    <Button
-                                        role="button"
-                                        label={button?.title}
-                                        href={button?.url}
-                                    />
-                                )}
+                                <Button
+                                    label={button?.title}
+                                    href={button?.url}
+                                />
                             </div>
                         </div>
                     </div>
@@ -160,81 +135,28 @@ export const ProductPageResource = ({
 
             <div className="custom-container-fluid">
                 <div className="blog__slider">
-                    {filteredBlogs && filteredBlogs.length > 0 ? (
-                        <Swiper
-                            {...options}
-                            onSlideChange={(swiper) => {
-                                const nextBtn =
-                                    document.querySelector(".next-btn-blog");
-                                const prevBtn =
-                                    document.querySelector(".prev-btn-blog");
-
-                                if (nextBtn && prevBtn) {
-                                    if (swiper.isBeginning) {
-                                        prevBtn.classList.add(
-                                            "swiper-button-disabled",
-                                        );
-                                    } else {
-                                        prevBtn.classList.remove(
-                                            "swiper-button-disabled",
-                                        );
-                                    }
-
-                                    if (swiper.isEnd) {
-                                        nextBtn.classList.add(
-                                            "swiper-button-disabled",
-                                        );
-                                    } else {
-                                        nextBtn.classList.remove(
-                                            "swiper-button-disabled",
-                                        );
-                                    }
-                                }
-                            }}
-                            onAfterInit={(swiper) => {
-                                const nextBtn =
-                                    document.querySelector(".next-btn-blog");
-                                const prevBtn =
-                                    document.querySelector(".prev-btn-blog");
-
-                                if (nextBtn && prevBtn) {
-                                    if (swiper.isBeginning) {
-                                        prevBtn.classList.add(
-                                            "swiper-button-disabled",
-                                        );
-                                    }
-                                    if (swiper.isEnd) {
-                                        nextBtn.classList.add(
-                                            "swiper-button-disabled",
-                                        );
-                                    }
-                                }
-                            }}
-                        >
-                            {filteredBlogs?.map((item, index) => (
+                    <Swiper {...options}>
+                        {filteredBlogs?.map((item, index) => {
+                            return (
                                 <SwiperSlide key={index}>
                                     <RenderBlog item={item} index={index} />
                                 </SwiperSlide>
-                            ))}
-                        </Swiper>
-                    ) : (
-                        <div className="text-center py-5">
-                            <span>{getNoResourceMessage()}</span>
-                        </div>
-                    )}
+                            );
+                        })}
+                    </Swiper>
                 </div>
 
                 {filteredBlogs?.length > slidesToShow && (
                     <div className="row">
                         <div className="col-12">
                             <ul className="blog__slider_btn list-unstyled justify-content-center">
-                                <li className="prev-btn-blog swiper-button-disabled">
+                                <li
+                                    className="prev-btn-blog"
+                                    onClick={prevSlide}
+                                >
                                     <a
                                         href="#!"
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            prevSlide();
-                                        }}
+                                        onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
                                             width={65}
@@ -242,31 +164,41 @@ export const ProductPageResource = ({
                                             viewBox="0 0 65 65"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
+                                            opacity={
+                                                sliderButtons?.hasPrev ? 1 : 0.5
+                                            }
+                                            style={{
+                                                filter: `saturate(${
+                                                    sliderButtons?.hasPrev
+                                                        ? 1
+                                                        : 0
+                                                })`,
+                                            }}
                                         >
                                             <rect
-                                                x={-0.9375}
-                                                y={0.9375}
-                                                width={59.0625}
-                                                height={58.125}
-                                                rx="29.0625"
-                                                transform="matrix(-1 0 0 1 61.125 3)"
+                                                x={-1}
+                                                y={1}
+                                                width={63}
+                                                height={63}
+                                                rx="31.5"
+                                                transform="matrix(-1 0 0 1 63 0)"
                                                 stroke="#0DB02B"
-                                                strokeWidth={1.875}
+                                                strokeWidth={2}
                                             />
                                             <path
-                                                d="M50.8125 33C51.3303 33 51.75 33.4197 51.75 33.9375C51.75 34.4553 51.3303 34.875 50.8125 34.875V33.9375V33ZM13.5751 34.6004C13.209 34.2343 13.209 33.6407 13.5751 33.2746L19.5413 27.3084C19.9074 26.9423 20.501 26.9423 20.8671 27.3084C21.2332 27.6745 21.2332 28.2681 20.8671 28.6342L15.5638 33.9375L20.8671 39.2408C21.2332 39.6069 21.2332 40.2005 20.8671 40.5666C20.501 40.9327 19.9074 40.9327 19.5413 40.5666L13.5751 34.6004ZM50.8125 33.9375V34.875H14.238V33.9375V33H50.8125V33.9375Z"
+                                                d="M51.9744 31.0003C52.5265 30.9862 52.9855 31.4223 52.9997 31.9744C53.0138 32.5265 52.5777 32.9855 52.0256 32.9997L51.9744 31.0003ZM12.3112 33.725C11.9108 33.3446 11.8946 32.7117 12.275 32.3113L18.4737 25.7863C18.8541 25.3858 19.4871 25.3696 19.8875 25.75C20.2879 26.1304 20.3041 26.7633 19.9237 27.1638L14.4138 32.9637L20.2137 38.4737C20.6142 38.8541 20.6304 39.4871 20.25 39.8875C19.8696 40.2879 19.2367 40.3041 18.8362 39.9237L12.3112 33.725ZM52 32L52.0256 32.9997L13.0256 33.9997L13 33L12.9744 32.0003L51.9744 31.0003L52 32Z"
                                                 fill="#0DB02B"
                                             />
                                         </svg>
                                     </a>
                                 </li>
-                                <li className="next-btn-blog">
+                                <li
+                                    className="next-btn-blog"
+                                    onClick={nextSlide}
+                                >
                                     <a
                                         href="#!"
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            nextSlide();
-                                        }}
+                                        onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
                                             width={65}
@@ -274,18 +206,28 @@ export const ProductPageResource = ({
                                             viewBox="0 0 65 65"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
+                                            opacity={
+                                                sliderButtons?.hasNext ? 1 : 0.5
+                                            }
+                                            style={{
+                                                filter: `saturate(${
+                                                    sliderButtons?.hasNext
+                                                        ? 1
+                                                        : 0
+                                                })`,
+                                            }}
                                         >
                                             <rect
-                                                x={3}
-                                                y={3.9375}
-                                                width={59.0625}
-                                                height={58.125}
-                                                rx="29.0625"
+                                                x={1}
+                                                y={1}
+                                                width={63}
+                                                height={63}
+                                                rx="31.5"
                                                 stroke="#0DB02B"
-                                                strokeWidth={1.875}
+                                                strokeWidth={2}
                                             />
                                             <path
-                                                d="M14.25 33C13.7322 33 13.3125 33.4197 13.3125 33.9375C13.3125 34.4553 13.7322 34.875 14.25 34.875V33.9375V33ZM51.4874 34.6004C51.8535 34.2343 51.8535 33.6407 51.4874 33.2746L45.5212 27.3084C45.1551 26.9423 44.5615 26.9423 44.1954 27.3084C43.8293 27.6745 43.8293 28.2681 44.1954 28.6342L49.4987 33.9375L44.1954 39.2408C43.8293 39.6069 43.8293 40.2005 44.1954 40.5666C44.5615 40.9327 45.1551 40.9327 45.5212 40.5666L51.4874 34.6004ZM14.25 33.9375V34.875H50.8245V33.9375V33H14.25V33.9375Z"
+                                                d="M13.0256 31.0003C12.4735 30.9862 12.0145 31.4223 12.0003 31.9744C11.9862 32.5265 12.4223 32.9855 12.9744 32.9997L13.0256 31.0003ZM52.6888 33.725C53.0892 33.3446 53.1054 32.7117 52.725 32.3113L46.5263 25.7863C46.1459 25.3858 45.5129 25.3696 45.1125 25.75C44.7121 26.1304 44.6959 26.7633 45.0763 27.1638L50.5862 32.9637L44.7863 38.4737C44.3858 38.8541 44.3696 39.4871 44.75 39.8875C45.1304 40.2879 45.7633 40.3041 46.1638 39.9237L52.6888 33.725ZM13 32L12.9744 32.9997L51.9744 33.9997L52 33L52.0256 32.0003L13.0256 31.0003L13 32Z"
                                                 fill="#0DB02B"
                                             />
                                         </svg>
@@ -301,60 +243,45 @@ export const ProductPageResource = ({
 };
 
 const RenderBlog = ({ item }) => {
-    const router = useRouter();
-
     return (
         <div className="item__wrap">
             <div className="single__item">
                 <div className="img__wrap">
-                    <img
-                        loading="lazy"
+                    <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(
-                            item?.template_fields?.feature_image?.src ||
-                                item?.template_fields?.thumbnail_image?.src ||
-                                item?.template_fields?.image?.src ||
-                                "/upload/media/resources_1_1748408224.png",
+                            item?.template_fields?.thumbnail_image?.src ||
+                                "/upload/media/resources_1_1748408224.png"
                         )}
-                        alt={
-                            item?.template_fields?.feature_image?.alt ||
-                            item?.template_fields?.thumbnail_image?.alt ||
-                            item?.template_fields?.image?.alt ||
-                            "Resource Image"
-                        }
-                    />
+                        alt={item?.template_fields?.thumbnail_image?.alt}/>
                 </div>
                 <div className="content_block">
                     <h5
                         className="h5 heading fs-20 fw-600 text-gradient"
                         dangerouslySetInnerHTML={{
-                            __html: cleanSEOTags(item?.template_name),
+                            __html: item?.template_name,
                         }}
                     />
 
                     <div className="content__wrap fw-600 fs-20">
                         <p
                             dangerouslySetInnerHTML={{
-                                __html: cleanSEOTags(item?.name),
+                                __html: item?.name,
                             }}
                         />
                     </div>
 
                     <div
                         className="publish__date"
-                        dangerouslySetInnerHTML={{
-                            __html: cleanSEOTags(item?.publish_date),
-                        }}
+                        dangerouslySetInnerHTML={{ __html: item?.publish_date }}
                     />
 
                     <div className="btn-group">
                         <Button
-                            role="button"
                             label="Read more"
-                            href={item?.slug}
+                            href="#!"
                             onClick={(e) => {
                                 e.preventDefault();
-                                router.push(item?.slug);
                             }}
                         />
                     </div>

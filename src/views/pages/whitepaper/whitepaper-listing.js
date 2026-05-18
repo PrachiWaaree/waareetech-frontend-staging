@@ -1,11 +1,12 @@
 "use client";
+/* eslint-disable no-case-declarations */
 
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 //
 import { POST_REQUEST } from "@/utilities";
 import { getImageURL, openLink } from "@/lib";
-import { Button, ErrorMessage, RHFDatePicker } from "@/components";
+import { Button, ErrorMessage, RHFDatePicker, OptimizedImage } from "@/components";
 
 const getPaginationRange = (current, total, siblingCount = 1) => {
     const totalPageNumbers = siblingCount * 2 + 5;
@@ -128,16 +129,16 @@ export const WhitepaperListingSection = ({
 
         const url = paginationData?.filters?.url;
 
-        if (!!url) {
+        if (url) {
             const response = await POST_REQUEST(url, payload);
 
-            if (!!response?.pages) {
+            if (response?.pages) {
                 openLink("#case_studies_form");
                 setPaginationData(response?.pages);
                 setCurrentPage(response?.pages?.current_page);
             }
 
-            if (!!response?.list) {
+            if (response?.list) {
                 setFilteredList(response?.list);
             }
         }
@@ -164,6 +165,7 @@ export const WhitepaperListingSection = ({
 
     useEffect(() => {
         onSubmit();
+        // eslint-disable-next-line
     }, [methods["watch"]("date")]);
 
     return (
@@ -310,7 +312,7 @@ export const WhitepaperListingSection = ({
                                             >
                                                 <div className="single__item">
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 item
@@ -324,8 +326,7 @@ export const WhitepaperListingSection = ({
                                                                     ?.template_fields
                                                                     ?.feature_image
                                                                     ?.alt
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
 
                                                     <div className="content_block">

@@ -1,4 +1,5 @@
 "use client";
+import { OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,8 +9,6 @@ export const EsgPageKeyInitiatives = ({ data = {}, slug = "our_key" }) => {
 
     const hasHeader = !!title || !!description;
     const hasFocusList = Array.isArray(focus_list) && focus_list.length > 0;
-    if (!hasHeader && !hasFocusList) return null;
-
     const {
         nextSlide,
         prevSlide,
@@ -27,6 +26,8 @@ export const EsgPageKeyInitiatives = ({ data = {}, slug = "our_key" }) => {
             1200: { slidesPerView: 4, slidesPerGroup: 1 },
         },
     });
+
+    if (!hasHeader && !hasFocusList) return null;
 
     return (
         <section
@@ -82,7 +83,7 @@ export const EsgPageKeyInitiatives = ({ data = {}, slug = "our_key" }) => {
                                                         <div className="single__item">
                                                             {icon?.src && (
                                                                 <div className="img__wrap">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         className="img-fluid"
                                                                         src={getImageURL(
                                                                             icon?.src

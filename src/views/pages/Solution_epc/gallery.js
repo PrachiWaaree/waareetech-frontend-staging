@@ -1,9 +1,11 @@
 "use client";
+/* eslint-disable react-hooks/exhaustive-deps */
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 import { useEffect, useState } from "react";
 
-export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
+export const EpcPageGallery = ({ data = {}, slug="initiative_gallery" }) => {
     const { description, bg_image, title, year_list = [] } = data;
 
     const [selectedYear, setSelectedYear] = useState();
@@ -32,7 +34,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
         const sortedYears = result?.sort((a, b) => b - a);
 
         setYears(sortedYears);
-        setSelectedYear(sortedYears?.at(0)?.toString());
+        setSelectedYear(sortedYears?.[0]?.toString());
     }, []);
 
     return (
@@ -81,7 +83,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                 <div className="left_gallery">
                                     {!!filteredProjects?.[0]?.image?.src && (
                                         <div className="left_top_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[0].image
                                                         .src
@@ -89,8 +91,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[0].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[0].name}
@@ -101,7 +102,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
 
                                     {!!filteredProjects?.[1]?.image?.src && (
                                         <div className="left_bottom_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[1].image
                                                         .src
@@ -109,8 +110,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[1].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[1].name}
@@ -123,7 +123,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                 <div className="center_gallery">
                                     {!!filteredProjects?.[2]?.image?.src && (
                                         <div className="ceter_tb_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[2].image
                                                         .src
@@ -131,8 +131,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[2].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[2].name}
@@ -143,7 +142,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
 
                                     {!!filteredProjects?.[3]?.image?.src && (
                                         <div className="ceter_tb_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[3].image
                                                         .src
@@ -151,8 +150,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[3].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[3].name}
@@ -165,7 +163,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                 <div className="right_gallery">
                                     {!!filteredProjects?.[4]?.image?.src && (
                                         <div className="right_top_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[4].image
                                                         .src
@@ -173,8 +171,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[4].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[4].name}
@@ -185,7 +182,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
 
                                     {!!filteredProjects?.[5]?.image?.src && (
                                         <div className="right_bottom_img img_design">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     filteredProjects[5].image
                                                         .src
@@ -193,8 +190,7 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                                                 alt={
                                                     filteredProjects[5].image
                                                         .alt || ""
-                                                }
-                                            />
+                                                }/>
                                             <div className="content__wrap fs-20 fw-600 foundation_gallery_txt">
                                                 <p>
                                                     {filteredProjects[5].name}
@@ -208,11 +204,10 @@ export const EpcPageGallery = ({ data = {}, slug = "initiative_gallery" }) => {
                     </div>
                 </div>
                 <div className="foundation-bg">
-                    <img
+                    <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(bg_image?.src)}
-                        alt={bg_image?.alt || "Foundation Bg"}
-                    />
+                        alt={bg_image?.alt || "Foundation Bg"}/>
                 </div>
             </section>
         </>

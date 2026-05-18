@@ -1,7 +1,8 @@
 "use client";
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const OfficePageMap = ({ data = {}, slug = "our_office_map" }) => {
+export const OfficePageMap = ({ data = {}, slug="our_office_map" }) => {
     const {
         location_locator = [],
         image,
@@ -13,8 +14,7 @@ export const OfficePageMap = ({ data = {}, slug = "our_office_map" }) => {
     return (
         <>
             <section
-                className={`global__presence_section ${parent_class || ""}`}
-                id={slug}
+                className={`global__presence_section ${parent_class || ""}`} id={slug}
             >
                 <div className="section_overlay" />
                 <div className="custom-container">
@@ -64,7 +64,7 @@ export const OfficePageMap = ({ data = {}, slug = "our_office_map" }) => {
                                                 </div>
                                                 <div className="location_pin">
                                                     {loc.location_pin && (
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 loc
@@ -75,14 +75,13 @@ export const OfficePageMap = ({ data = {}, slug = "our_office_map" }) => {
                                                                 loc
                                                                     ?.location_pin
                                                                     ?.alt || ""
-                                                            }
-                                                        />
+                                                            }/>
                                                     )}
                                                 </div>
                                             </div>
                                             <div className="location_map">
                                                 {loc.location && (
-                                                    <img
+                                                    <OptimizedImage
                                                         className="img-fluid"
                                                         src={getImageURL(
                                                             loc?.location?.src
@@ -90,18 +89,16 @@ export const OfficePageMap = ({ data = {}, slug = "our_office_map" }) => {
                                                         alt={
                                                             loc?.location
                                                                 ?.alt || ""
-                                                        }
-                                                    />
+                                                        }/>
                                                 )}
                                             </div>
                                         </div>
                                     ))}
                                     {image && (
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(image?.src)}
-                                            alt={image?.alt}
-                                        />
+                                            alt={image?.alt}/>
                                     )}
                                 </div>
                             </div>

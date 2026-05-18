@@ -1,6 +1,11 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
-import { getImageURL } from "@/lib";
+import { getImageURL, useSwiperSliderOptions } from "@/lib";
+import { Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { useRef, useState } from "react";
+import { Button } from "@/components";
 
 export const AboutPageFooterIllustration = ({
     data = {},
@@ -13,7 +18,8 @@ export const AboutPageFooterIllustration = ({
                 <div className="custom-container-fluid g-0">
                     <div className="icon__wrapper text-center">
                         <div className="img_block">
-                            <img
+                            <img loading="lazy"
+                            
                                 className="img-fluid"
                                 src={getImageURL(image?.src)}
                                 alt="footer-illustration"

@@ -1,8 +1,8 @@
 "use client";
 import { getImageURL } from "@/lib";
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 
-export const LifeAtWaareeWhyWaaree = ({ data = {}, slug = "why_waaree" }) => {
+export const LifeAtWaareeWhyWaaree = ({ data = {} }) => {
     if (!data) return null;
 
     const { heading, description, image, list, button } = data || {};
@@ -20,17 +20,16 @@ export const LifeAtWaareeWhyWaaree = ({ data = {}, slug = "why_waaree" }) => {
     const buttonHref = button?.url || button?.external_url || "#";
 
     return (
-        <section className="why__choose_section" id={slug}>
+        <section className="why__choose_section">
             <div className="custom-container">
                 <div className="row align-items-center">
                     {image && image.src && (
                         <div className="col-12 col-lg-6 col-xl-7">
                             <div className="img__wrapper">
-                                <img
+                                <OptimizedImage
                                     className="img-fluid"
                                     src={getImageURL(image.src)}
-                                    alt={image.alt || ""}
-                                />
+                                    alt={image.alt || ""}/>
                             </div>
                         </div>
                     )}
@@ -74,7 +73,7 @@ export const LifeAtWaareeWhyWaaree = ({ data = {}, slug = "why_waaree" }) => {
                                                     {item.icon &&
                                                         item.icon.src && (
                                                             <div className="icon__wrap">
-                                                                <img
+                                                                <OptimizedImage
                                                                     className="img-fluid"
                                                                     src={getImageURL(
                                                                         item
@@ -86,8 +85,7 @@ export const LifeAtWaareeWhyWaaree = ({ data = {}, slug = "why_waaree" }) => {
                                                                             .icon
                                                                             .alt ||
                                                                         ""
-                                                                    }
-                                                                />
+                                                                    }/>
                                                             </div>
                                                         )}
                                                     {item.text && (

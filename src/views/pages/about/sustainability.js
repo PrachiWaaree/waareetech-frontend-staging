@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { Button } from "@/components";
 import { getImageURL } from "@/lib";
@@ -53,7 +54,8 @@ export const AboutPageSustainability = ({
                     <div className="col-12 col-lg-7">
                         <div className="img__wrapper">
                             {image?.src ? (
-                                <img
+                                <img loading="lazy"
+                                
                                     className="img-fluid"
                                     src={getImageURL(image?.src)}
                                     alt={image?.alt || ""}

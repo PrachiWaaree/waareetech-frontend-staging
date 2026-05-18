@@ -1,25 +1,22 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Navigation } from "swiper/modules";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const PartnerPageAbout = ({ data = {}, slug = "about_channel" }) => {
-    const { title, description, image, list = [], parent_class } = data;
+export const PartnerPageAbout = ({ data = {} }) => {
+    const { title, description, image, list = [] } = data;
 
     const { options } = useSwiperSliderOptions({
         clickable: true,
         loop: true,
         infinite: true,
         slidesPerView: 3,
-        modules: [Navigation, Pagination],
+        modules: [Navigation],
         navigation: {
             prevEl: ".prev-btn-content",
             nextEl: ".next-btn-content",
-        },
-        pagination: {
-            el: ".content-swipper-pagination",
-            clickable: true,
         },
         breakpoints: {
             320: {
@@ -44,10 +41,7 @@ export const PartnerPageAbout = ({ data = {}, slug = "about_channel" }) => {
 
     return (
         <>
-            <section
-                className={`who__we_are_section channel__section ${parent_class}`}
-                id={slug}
-            >
+            <section className="who__we_are_section channel__section">
                 <div className="custom-container">
                     <div className="row justify-content-center">
                         <div className="col-12 col-md-12 col-lg-6">
@@ -71,15 +65,14 @@ export const PartnerPageAbout = ({ data = {}, slug = "about_channel" }) => {
                                                     <div className="item__wrap">
                                                         <div className="single__item d-flex">
                                                             <div className="icon__wrap">
-                                                                <img
+                                                                <OptimizedImage
                                                                     className="img-fluid"
                                                                     src={getImageURL(
                                                                         item
                                                                             ?.icon
                                                                             ?.src
                                                                     )}
-                                                                    alt=""
-                                                                />
+                                                                    alt=""/>
                                                             </div>
                                                             <div className="content_block">
                                                                 <h4
@@ -103,16 +96,14 @@ export const PartnerPageAbout = ({ data = {}, slug = "about_channel" }) => {
                                         </Swiper>
                                     </div>
                                 )}
-                                <div className="content-swipper-pagination text-center"></div>
                             </div>
                         </div>
                         <div className="col-12 col-md-10 col-lg-6">
                             <div className="img__wrapper">
-                                <img
+                                <OptimizedImage
                                     className="img-fluid"
                                     src={getImageURL(image?.src)}
-                                    alt={image?.alt || ""}
-                                />
+                                    alt={image?.alt || ""}/>
                             </div>
                         </div>
                     </div>

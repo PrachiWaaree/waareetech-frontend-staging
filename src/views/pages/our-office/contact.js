@@ -1,17 +1,15 @@
 "use client";
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const OfficePageContact = ({ data = {}, slug = "regional_contact" }) => {
-    const { title, list = [], parent_class } = data;
+export const OfficePageContact = ({ data = {}, slug="regional_contact" }) => {
+    const { title, list = [] } = data;
 
     const items = [list[0], list[1], list[2]].filter(Boolean);
 
     return (
         <>
-            <section
-                className={`regional_contact_section ${parent_class}`}
-                id={slug}
-            >
+            <section className="regional_contact_section" id={slug}>
                 <div className="custom-container">
                     <div className="row justify-content-center align-items-center">
                         <div className="col-12 col-md-12 col-lg-12 col-xl-10">
@@ -88,7 +86,7 @@ export const OfficePageContact = ({ data = {}, slug = "regional_contact" }) => {
                                                                             item
                                                                                 .mobile_icon[0] && (
                                                                                 <div className="icon__wrap">
-                                                                                    <img
+                                                                                    <OptimizedImage
                                                                                         className="img-fluid"
                                                                                         src={getImageURL(
                                                                                             item
@@ -100,8 +98,7 @@ export const OfficePageContact = ({ data = {}, slug = "regional_contact" }) => {
                                                                                                 .mobile_icon[0]
                                                                                                 ?.alt ||
                                                                                             ""
-                                                                                        }
-                                                                                    />
+                                                                                        }/>
                                                                                 </div>
                                                                             )}
                                                                         <div className="content_wrap text-white">
@@ -124,7 +121,7 @@ export const OfficePageContact = ({ data = {}, slug = "regional_contact" }) => {
                                                                             item
                                                                                 .email_icon[0] && (
                                                                                 <div className="icon__wrap">
-                                                                                    <img
+                                                                                    <OptimizedImage
                                                                                         className="img-fluid"
                                                                                         src={getImageURL(
                                                                                             item
@@ -136,8 +133,7 @@ export const OfficePageContact = ({ data = {}, slug = "regional_contact" }) => {
                                                                                                 .email_icon[0]
                                                                                                 ?.alt ||
                                                                                             ""
-                                                                                        }
-                                                                                    />
+                                                                                        }/>
                                                                                 </div>
                                                                             )}
                                                                         <div className="content_wrap text-white">

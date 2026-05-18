@@ -1,11 +1,9 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const WaareeEnergiesPagePhotoSection = ({
-    data = {},
-    slug = "gallery_photo",
-}) => {
+export const WaareeEnergiesPagePhotoSection = ({ data = {}, slug="gallery_photo" }) => {
     const {
         title = "Photo Gallery",
         description = "",
@@ -68,12 +66,11 @@ export const WaareeEnergiesPagePhotoSection = ({
                                         key={index}
                                     >
                                         <div className="bento_img">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     item?.image?.src
                                                 )}
-                                                alt={item?.image?.alt || ""}
-                                            />
+                                                alt={item?.image?.alt || ""}/>
                                         </div>
                                     </div>
                                 ))}

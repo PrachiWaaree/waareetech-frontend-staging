@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import { getImageURL } from "@/lib";
 
@@ -7,13 +8,14 @@ export const AboutPageWhoWeAre = ({ data = {}, slug = "who_we_are" }) => {
 
     return (
         <>
-            <section className="who__we_are_section" id={slug}>
+            <section className="who__we_are_section utiliy_who__we_sec" id={slug}>
                 <div className="custom-container">
                     <div className="row">
                         {image?.src && (
                             <div className="col-12 col-lg-7">
                                 <div className="img__wrapper">
-                                    <img
+                                    <img loading="lazy"
+                                    
                                         className="img-fluid"
                                         src={getImageURL(image?.src)}
                                         alt={image?.alt || ""}

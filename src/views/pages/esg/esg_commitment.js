@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgCommitment = ({ data = {}, slug = "esg_commitment" }) => {
-    const { heading, description, document_list, image } = data;
+export const EsgCommitment = ({ data = {} }) => {
+    const { heading, description, document_list,image } = data;
 
     return (
-        <section className="sbti_commitment_section" id={slug}>
+        <section className="sbti_commitment_section">
             <div className="custom-container">
                 <div className="row justify-content-center align-items-center">
                     <div className="col-12 col-lg-6 col-xl-6">
@@ -37,6 +37,7 @@ export const EsgCommitment = ({ data = {}, slug = "esg_commitment" }) => {
                                         </div>
                                     ))}
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -44,36 +45,30 @@ export const EsgCommitment = ({ data = {}, slug = "esg_commitment" }) => {
                         <div className="foundation_img text-right d-flex align-items-center justify-content-center">
                             <div className="founation_left_img">
                                 <div className="foundation_top_img">
-                                    <img
+                                    <OptimizedImage
                                         className="img-fluid"
-                                        src={getImageURL(
-                                            image?.[0]?.src ||
-                                                "https://waaree-rtl.devsproject.com/upload/media/sbti1_1754399325.webp"
+                                        src={getImageURL(image?.[0]?.src||
+                                            "https://waaree-rtl.devsproject.com/upload/media/sbti1_1754399325.webp"
                                         )}
-                                        alt=""
-                                    />
+                                        alt=""/>
                                 </div>
                                 <div className="foundation_bottom_img">
-                                    <img
+                                    <OptimizedImage
                                         className="img-fluid"
-                                        src={getImageURL(
-                                            image?.[2]?.src ||
-                                                "https://waaree-rtl.devsproject.com/upload/media/sbti2_1754399301.webp"
+                                        src={getImageURL(image?.[2]?.src||
+                                            "https://waaree-rtl.devsproject.com/upload/media/sbti2_1754399301.webp"
                                         )}
-                                        alt=""
-                                    />
+                                        alt=""/>
                                 </div>
                             </div>
                             <div className="founation_right_img">
                                 <div className="foundation_right_center">
-                                    <img
+                                    <OptimizedImage
                                         className="img-fluid"
-                                        src={getImageURL(
-                                            image?.[1]?.src ||
-                                                "https://waaree-rtl.devsproject.com/upload/media/sbti3_1754399315.webp"
+                                        src={getImageURL(image?.[1]?.src||
+                                            "https://waaree-rtl.devsproject.com/upload/media/sbti3_1754399315.webp"
                                         )}
-                                        alt=""
-                                    />
+                                        alt=""/>
                                 </div>
                             </div>
                         </div>

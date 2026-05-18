@@ -1,7 +1,9 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 import { useState } from "react";
 //
-import { Controller, Navigation } from "swiper/modules";
+import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { useCommonContext } from "@/contexts";
@@ -53,15 +55,14 @@ export const ProductPageExploreModule = ({
     });
 
     const renderItem = (item, index) => (
-        // <div key={index} className="item__wrap">
-            <div key={index} className="single__item">
+        <div key={index} className="item__wrap">
+            <div className="single__item">
                 {item?.image?.src && (
                     <div className="img_wrap">
-                        <img
+                        <OptimizedImage
                             className="img-fluid"
                             src={getImageURL(item.image.src)}
-                            alt={item.image.alt || item.title || ""}
-                        />
+                            alt={item.image.alt || item.title || ""}/>
                     </div>
                 )}
                 {(item?.title || item?.one_liner) && (
@@ -97,7 +98,7 @@ export const ProductPageExploreModule = ({
                     </div>
                 )}
             </div>
-        // </div>
+        </div>
     );
 
     return (

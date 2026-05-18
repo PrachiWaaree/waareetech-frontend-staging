@@ -1,7 +1,8 @@
 "use client";
-import { Button, ErrorMessage, RHFDatePicker } from "@/components";
+/* eslint-disable no-case-declarations, react-hooks/exhaustive-deps */
+import { ErrorMessage, RHFDatePicker, OptimizedImage } from "@/components";
 import { getImageURL, openLink } from "@/lib";
-import { POST_REQUEST } from "@/utilities";
+import { getPaginationRange, POST_REQUEST } from "@/utilities";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -14,44 +15,6 @@ const tabs = [
     },
 ];
 
-const getPaginationRange = (current, total, siblingCount = 1) => {
-    const totalPageNumbers = siblingCount * 2 + 5;
-
-    if (total <= totalPageNumbers) {
-        return Array.from({ length: total }, (_, i) => i + 1);
-    }
-
-    const leftSibling = Math.max(current - siblingCount, 1);
-    const rightSibling = Math.min(current + siblingCount, total);
-
-    const showLeftEllipsis = leftSibling > 2;
-    const showRightEllipsis = rightSibling < total - 1;
-
-    const range = [];
-
-    range.push(1);
-
-    if (showLeftEllipsis) {
-        range.push("...");
-    }
-
-    for (let i = leftSibling; i <= rightSibling; i++) {
-        if (i !== 1 && i !== total) {
-            range.push(i);
-        }
-    }
-
-    if (showRightEllipsis) {
-        range.push("...");
-    }
-
-    if (total !== 1) {
-        range.push(total);
-    }
-
-    return range;
-};
-
 export const EventPageWebinarSection = ({
     data = {},
     slug = "events_webinars",
@@ -61,10 +24,11 @@ export const EventPageWebinarSection = ({
     const currentDate = new Date().toDateString();
 
     const { filter_list, list, pages, tag_conditions } = events;
+    const initialList = Array.isArray(list) && list.length > 0 ? list : [];
 
     const [activeTab, setActiveTab] = useState(0);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [filteredList, setFilteredList] = useState([]);
+    const [currentPage, setCurrentPage] = useState(pages?.current_page || 1);
+    const [filteredList, setFilteredList] = useState(initialList);
     const [paginationData, setPaginationData] = useState(pages || {});
     const sectionRef = useRef(null);
 
@@ -143,16 +107,16 @@ export const EventPageWebinarSection = ({
 
         const url = paginationData?.filters?.url;
 
-        if (!!url) {
+        if (url) {
             const response = await POST_REQUEST(url, payload);
 
-            if (!!response?.pages) {
+            if (response?.pages) {
                 openLink("#case_studies_form");
                 setPaginationData(response?.pages);
                 setCurrentPage(response?.pages?.current_page);
             }
 
-            if (!!response?.list) {
+            if (response?.list) {
                 // No client-side date sorting, just use the list as is
                 setFilteredList([...response.list]);
             }
@@ -264,7 +228,7 @@ export const EventPageWebinarSection = ({
                                     className="section_header text-center"
                                     id="case_studies_form"
                                 >
-                                    <h3
+                                    <h1
                                         className="heading fs-72 fw-300"
                                         dangerouslySetInnerHTML={{
                                             __html: title,
@@ -285,7 +249,7 @@ export const EventPageWebinarSection = ({
                                     {filter_list?.map((filter, index) => {
                                         if (
                                             !["Event-Type", "Type"]?.includes(
-                                                filter?.slug
+                                                filter?.slug,
                                             )
                                         ) {
                                             const filterName = filter?.name;
@@ -304,15 +268,15 @@ export const EventPageWebinarSection = ({
                                                             className="form-field"
                                                             name={filterSlug}
                                                             {...register(
-                                                                filterSlug
+                                                                filterSlug,
                                                             )}
                                                             onChange={(
-                                                                event
+                                                                event,
                                                             ) => {
                                                                 register(
-                                                                    filterSlug
+                                                                    filterSlug,
                                                                 )?.onChange(
-                                                                    event
+                                                                    event,
                                                                 );
                                                                 onSubmit();
                                                             }}
@@ -335,7 +299,7 @@ export const EventPageWebinarSection = ({
                                                                             item?.name
                                                                         }
                                                                     </option>
-                                                                )
+                                                                ),
                                                             )}
                                                         </select>
                                                     </div>
@@ -380,7 +344,7 @@ export const EventPageWebinarSection = ({
                                             }}
                                             style={{
                                                 backgroundImage: `url(${getImageURL(
-                                                    "/upload/media/case_studies_search_icon_1751437101.svg"
+                                                    "/upload/media/case_studies_search_icon_1751437101.svg",
                                                 )})`,
                                             }}
                                         />
@@ -411,7 +375,7 @@ export const EventPageWebinarSection = ({
                                                 onClick={() =>
                                                     handleActionClick(
                                                         "tab",
-                                                        index
+                                                        index,
                                                     )
                                                 }
                                             >
@@ -439,34 +403,32 @@ export const EventPageWebinarSection = ({
                                                 >
                                                     <div className="single__item">
                                                         <div className="img__wrap">
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     item
                                                                         ?.template_fields
                                                                         ?.featured_image
-                                                                        ?.src
+                                                                        ?.src,
                                                                 )}
                                                                 alt={
                                                                     item
                                                                         ?.template_fields
                                                                         ?.featured_image
                                                                         ?.alt
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
                                                         <div className="content_block">
                                                             <div className="top__block">
                                                                 <ul className="event_venue d-flex list-unstyled">
                                                                     <li className="location d-inline-flex">
                                                                         <div className="icon_wrap d-inline-flex">
-                                                                            <img
+                                                                            <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
-                                                                                    "/upload/media/calendar_icon_1751886518.webp"
+                                                                                    "/upload/media/calendar_icon_1751886518.webp",
                                                                                 )}
-                                                                                alt="calender"
-                                                                            />
+                                                                                alt="calender"/>
                                                                         </div>
                                                                         <div
                                                                             className="icon__content d-inline-flex"
@@ -477,13 +439,12 @@ export const EventPageWebinarSection = ({
                                                                     </li>
                                                                     <li className="location d-inline-flex">
                                                                         <div className="icon_wrap d-inline-flex">
-                                                                            <img
+                                                                            <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
-                                                                                    "/upload/media/clock_icon_1751886527.webp"
+                                                                                    "/upload/media/clock_icon_1751886527.webp",
                                                                                 )}
-                                                                                alt="clock"
-                                                                            />
+                                                                                alt="clock"/>
                                                                         </div>
                                                                         <div
                                                                             className="icon__content d-inline-flex"
@@ -494,22 +455,19 @@ export const EventPageWebinarSection = ({
                                                                     </li>
                                                                     <li className="location d-inline-flex">
                                                                         <div className="icon_wrap d-inline-flex">
-                                                                            <img
+                                                                            <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
-                                                                                    "/upload/media/case_studies_location_icon_1751432735.svg"
+                                                                                    "/upload/media/case_studies_location_icon_1751432735.svg",
                                                                                 )}
-                                                                                alt="location"
-                                                                            />
+                                                                                alt="location"/>
                                                                         </div>
                                                                         <div
                                                                             className="icon__content d-inline-flex"
                                                                             dangerouslySetInnerHTML={{
                                                                                 __html: item?.tag_data?.[
                                                                                     "location"
-                                                                                ]?.at(
-                                                                                    0
-                                                                                )
+                                                                                ]?.[0]
                                                                                     ?.name,
                                                                             }}
                                                                         />
@@ -548,7 +506,7 @@ export const EventPageWebinarSection = ({
                                                                         ]?.map(
                                                                             (
                                                                                 event,
-                                                                                eventIndex
+                                                                                eventIndex,
                                                                             ) => (
                                                                                 <li
                                                                                     className="location d-inline-flex"
@@ -557,19 +515,18 @@ export const EventPageWebinarSection = ({
                                                                                     }
                                                                                 >
                                                                                     <div className="icon_wrap d-inline-flex">
-                                                                                        <img
+                                                                                        <OptimizedImage
                                                                                             className="img-fluid"
                                                                                             src={getImageURL(
                                                                                                 event
                                                                                                     ?.image
-                                                                                                    ?.src
+                                                                                                    ?.src,
                                                                                             )}
                                                                                             alt={
                                                                                                 event
                                                                                                     ?.image
                                                                                                     ?.alt
-                                                                                            }
-                                                                                        />
+                                                                                            }/>
                                                                                     </div>
                                                                                     <div
                                                                                         className="icon__content d-inline-flex"
@@ -578,7 +535,7 @@ export const EventPageWebinarSection = ({
                                                                                         }}
                                                                                     />
                                                                                 </li>
-                                                                            )
+                                                                            ),
                                                                         )}
                                                                     </ul>
                                                                 </div>
@@ -602,7 +559,7 @@ export const EventPageWebinarSection = ({
                                                         </div>
                                                     </div>
                                                 </div>
-                                            )
+                                            ),
                                         )
                                     ) : (
                                         <ErrorMessage>
@@ -661,7 +618,7 @@ export const EventPageWebinarSection = ({
                                             <>
                                                 {getPaginationRange(
                                                     currentPage,
-                                                    paginationData?.total_pages
+                                                    paginationData?.total_pages,
                                                 ).map((item, index) => (
                                                     <li key={index}>
                                                         {item === "..." ? (
@@ -678,14 +635,14 @@ export const EventPageWebinarSection = ({
                                                                         : ""
                                                                 }
                                                                 onClick={(
-                                                                    e
+                                                                    e,
                                                                 ) => {
                                                                     e.preventDefault();
                                                                     handleActionClick(
                                                                         "page",
                                                                         {
                                                                             page: item,
-                                                                        }
+                                                                        },
                                                                     );
                                                                 }}
                                                             >

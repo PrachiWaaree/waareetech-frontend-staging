@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { useRef, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -11,7 +12,6 @@ import {
     getVisibleFieldKeys,
     RenderDynamicForm,
     handleFormSubmit,
-    generateFormSchema,
 } from "@/components";
 
 const createDynamicSchema = (formData, watchedValues = {}) => {
@@ -49,7 +49,7 @@ const getSchemaValues = ({
 
                 schemaShape = {
                     ...schemaShape,
-                    ...(!!parentKey
+                    ...(parentKey
                         ? {
                               [parentKey]: yup
                                   .object()
@@ -110,21 +110,21 @@ const getSchemaValues = ({
                                             value?.toString().length ===
                                                 parseInt(min)
                                         );
-                                    }
+                                    },
                                 );
                             } else {
-                                if (!!max) {
+                                if (max) {
                                     validation = validation.max(parseInt(max));
                                 }
 
-                                if (!!min) {
+                                if (min) {
                                     validation = validation.min(parseInt(min));
                                 }
                             }
 
                             if (required === "1") {
                                 validation = validation.required(
-                                    `${field_name} is required`
+                                    `${field_name} is required`,
                                 );
                             }
 
@@ -138,13 +138,13 @@ const getSchemaValues = ({
 
                             if (!!options?.length && Array.isArray(options)) {
                                 validation = validation.oneOf(
-                                    options?.map((item) => item?.value)
+                                    options?.map((item) => item?.value),
                                 );
                             }
 
                             if (required === "1") {
                                 validation = validation.required(
-                                    `${field_name} is required`
+                                    `${field_name} is required`,
                                 );
                             }
 
@@ -160,7 +160,7 @@ const getSchemaValues = ({
                                     `${field_name || field_key} is required`,
                                     function (value) {
                                         return value === true;
-                                    }
+                                    },
                                 );
                             }
 
@@ -179,62 +179,42 @@ const getSchemaValues = ({
     return { values: values, schema: schemaShape };
 };
 
-const countVisibleFields = (formData, watchedValues = {}) => {
-    if (!formData || !formData.fields) return 0;
-
-    const visibleFieldKeys = getVisibleFieldKeys(formData, watchedValues);
-
-    const countFields = (fields) => {
-        if (!Array.isArray(fields)) return 0;
-
-        return fields.reduce((count, section) => {
-            if (section?.fields?.length && Array.isArray(section.fields)) {
-                return count + countFields(section.fields);
-            } else {
-                const sectionValue = Object.entries(section)?.[0];
-                const fieldName = sectionValue?.[0];
-                const params = sectionValue?.[1];
-
-                if (
-                    !!sectionValue?.length &&
-                    !["cta"].includes(fieldName) &&
-                    visibleFieldKeys.includes(params?.field_key)
-                ) {
-                    return count + 1;
-                }
-                return count;
-            }
-        }, 0);
-    };
-
-    return countFields(formData.fields);
-};
-
 export const ProductPageForm = ({ data = {}, slug = "product_form" }) => {
     const { parent_class = "", form, title, image } = data;
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [successMessage, setSuccessMessage] = useState("");
-    const [shouldScroll, setShouldScroll] = useState(false);
-    const [errMessege, setErrorMessage] = useState("");
-    const successRef = useRef(null);
+    const sectionRef = useRef(null);
 
     const pathname = usePathname()?.split("/");
 
-    // const initialSchema = getSchemaValues({
-    //     formData: form || {},
-    //     visibleFieldKeys: [],
-    // });
+    const initialSchema = getSchemaValues({
+        formData: form || {},
+        visibleFieldKeys: [],
+    });
 
-    // const methods = useForm({
-    //     resolver: yupResolver(yup.object().shape(initialSchema.schema)),
-    //     defaultValues: initialSchema.values,
-    //     mode: "onChange",
-    // });
-    const methods = useForm(generateFormSchema(form));
+    const methods = useForm({
+        resolver: yupResolver(yup.object().shape(initialSchema.schema)),
+        defaultValues: initialSchema.values,
+        mode: "onChange",
+    });
 
     const watchedValues = methods.watch();
+
+    useEffect(() => {
+        if (!form) return;
+
+        const visibleFieldKeys = getVisibleFieldKeys(form, watchedValues);
+        const newSchema = createDynamicSchema(form, watchedValues);
+
+        const currentErrors = methods.formState.errors;
+        Object.keys(currentErrors).forEach((fieldKey) => {
+            if (!visibleFieldKeys.includes(fieldKey)) {
+                methods.clearErrors(fieldKey);
+            }
+        });
+    }, [watchedValues, form, methods]);
 
     const onSubmit = async (formData) => {
         setIsSubmitting(true);
@@ -249,65 +229,39 @@ export const ProductPageForm = ({ data = {}, slug = "product_form" }) => {
             });
 
             if (response?.status) {
-                methods?.clearErrors();
-                methods?.reset();
+                methods.clearErrors();
+                methods.reset();
                 setIsSubmitted(true);
                 setSuccessMessage(
-                    response.message || "Form submitted successfully!"
+                    response.message || "Form submitted successfully!",
                 );
             } else {
                 setSuccessMessage(
                     response?.message ||
-                        "Failed to submit form. Please try again."
+                        "Failed to submit form. Please try again.",
                 );
-                setErrorMessage(response?.errors?.error);
             }
         } catch (error) {
             console.error("Error during form submission:", error);
 
-            setErrorMessage("Something went wrong. Please try again later.");
+            setSuccessMessage(
+                "There was an error submitting the form. Please try again.",
+            );
         } finally {
             setIsSubmitting(false);
 
-            // if (isSubmitted && sectionRef.current) {
-            //     sectionRef.current.scrollIntoView({
-            //         behavior: "smooth",
-            //         block: "start",
-            //     });
-            // }
+            if (isSubmitted && sectionRef.current) {
+                sectionRef.current.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
         }
     };
 
-    useEffect(() => {
-        if (isSubmitted && successRef.current) {
-            successRef.current.scrollIntoView({
-                behavior: "smooth",
-                block: "center",
-            });
-        }
-    }, [isSubmitted]);
-
-    useEffect(() => {
-        if (!form) return;
-
-        const visibleFieldKeys = getVisibleFieldKeys(form, watchedValues);
-        const newSchema = createDynamicSchema(form, watchedValues);
-
-        const fieldCount = countVisibleFields(form, watchedValues);
-        const maxFieldsBeforeScroll = 6;
-        setShouldScroll(fieldCount > maxFieldsBeforeScroll);
-
-        const currentErrors = methods?.formState?.errors;
-        Object.keys(currentErrors)?.forEach((fieldKey) => {
-            if (!visibleFieldKeys?.includes(fieldKey)) {
-                methods?.clearErrors(fieldKey);
-            }
-        });
-    }, [watchedValues, form, methods]);
-
     return (
         <section
-            id={slug}
+            ref={sectionRef}
             className={`cta__section ${parent_class || ""}`}
             style={{
                 backgroundImage: `url(${getImageURL(image?.src)})`,
@@ -315,6 +269,7 @@ export const ProductPageForm = ({ data = {}, slug = "product_form" }) => {
                 backgroundPosition: "50% 50%",
                 backgroundRepeat: "no-repeat",
             }}
+            id={slug}
         >
             <div className="custom-container">
                 <div className="row">
@@ -329,67 +284,58 @@ export const ProductPageForm = ({ data = {}, slug = "product_form" }) => {
                         </div>
 
                         {!isSubmitted ? (
-                            <div className="form-container">
-                                <FormProvider
-                                    methods={methods}
-                                    onSubmit={methods.handleSubmit(
-                                        onSubmit
-                                        // onError
-                                    )}
-                                    className="cta__form "
-                                >
-                                    {!!form && (
-                                        <RenderDynamicForm
-                                            formData={form}
-                                            isSubmitting={isSubmitting}
-                                            errMessege={errMessege}
-                                        />
-                                    )}
-                                </FormProvider>
-                            </div>
-                        ) : (
-                            <div
-                                ref={successRef}
-                                className="row justify-content-center"
+                            <FormProvider
+                                methods={methods}
+                                onSubmit={methods.handleSubmit(
+                                    onSubmit,
+                                    // onError
+                                )}
+                                className="cta__form faq__form"
                             >
-                                <div className="success-message">
-                                    <div className="d-flex">
-                                        <div
-                                            className="icon_wrap text-primary"
-                                            style={{
-                                                marginTop: "5px",
-                                                marginRight: "10px",
-                                            }}
+                                {!!form && (
+                                    <RenderDynamicForm
+                                        formData={form}
+                                        isSubmitting={isSubmitting}
+                                    />
+                                )}
+                            </FormProvider>
+                        ) : (
+                            <div className="success-message">
+                                <div className="d-flex">
+                                    <div
+                                        className="icon_wrap text-primary"
+                                        style={{
+                                            marginTop: "5px",
+                                            marginRight: "10px",
+                                        }}
+                                    >
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            width="48"
+                                            height="48"
+                                            viewBox="0 0 24 24"
+                                            strokeWidth="1.5"
+                                            stroke="currentColor"
+                                            className="size-6"
                                         >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                width="48"
-                                                height="48"
-                                                viewBox="0 0 24 24"
-                                                strokeWidth="1.5"
-                                                stroke="currentColor"
-                                                className="size-6"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"
-                                                />
-                                            </svg>
-                                        </div>
-
-                                        <div
-                                            className="alert alert-success"
-                                            role="alert"
-                                        >
-                                            <h5 className="alert-heading fs-48 text-primary">
-                                                Success!
-                                            </h5>
-                                            <p className="mb-0 fs-36">
-                                                {successMessage}
-                                            </p>
-                                        </div>
+                                            <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"
+                                            />
+                                        </svg>
+                                    </div>
+                                    <div
+                                        className="alert alert-success"
+                                        role="alert"
+                                    >
+                                        <h5 className="alert-heading fs-28 text-primary">
+                                            Success!
+                                        </h5>
+                                        <p className="mb-0 fs-26">
+                                            {successMessage}
+                                        </p>
                                     </div>
                                 </div>
                             </div>

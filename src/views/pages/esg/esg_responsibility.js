@@ -1,16 +1,14 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgOurResponsibility = ({
-    data = {},
-    slug = "esg_responsibility",
-}) => {
+export const EsgOurResponsibility = ({ data = {} }) => {
     const { title, description, esg_responsibility = [] } = data;
 
     return (
-        <section className="our_extended_sec" id={slug}>
+        <section className="our_extended_sec">
             <div className="section_bg" />
             <div className="section_overlay" />
             <div className="custom-container">
@@ -18,12 +16,11 @@ export const EsgOurResponsibility = ({
                     <div className="col-12 col-md-12 col-lg-6 col-xl-6">
                         <div className="our_extended_left">
                             <div className="our_extended_img">
-                                <img
-                                    src={getImageURL(
-                                        "https://waaree-rtl.devsproject.com/upload/media/our_extended_1754455961.webp"
-                                    )}
-                                    alt=""
-                                />
+                                <OptimizedImage
+                                        src={getImageURL(
+                                            "https://waaree-rtl.devsproject.com/upload/media/our_extended_1754455961.webp"
+                                        )}
+                                        alt=""/>
                             </div>
                         </div>
                     </div>

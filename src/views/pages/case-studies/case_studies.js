@@ -1,49 +1,12 @@
 "use client";
+/* eslint-disable no-case-declarations */
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 //
-import { POST_REQUEST } from "@/utilities";
+import { getPaginationRange, POST_REQUEST } from "@/utilities";
 import { getImageURL, openLink } from "@/lib";
-import { Button, ErrorMessage } from "@/components";
-
-const getPaginationRange = (current, total, siblingCount = 1) => {
-    const totalPageNumbers = siblingCount * 2 + 5;
-
-    if (total <= totalPageNumbers) {
-        return Array.from({ length: total }, (_, i) => i + 1);
-    }
-
-    const leftSibling = Math.max(current - siblingCount, 1);
-    const rightSibling = Math.min(current + siblingCount, total);
-
-    const showLeftEllipsis = leftSibling > 2;
-    const showRightEllipsis = rightSibling < total - 1;
-
-    const range = [];
-
-    range.push(1);
-
-    if (showLeftEllipsis) {
-        range.push("...");
-    }
-
-    for (let i = leftSibling; i <= rightSibling; i++) {
-        if (i !== 1 && i !== total) {
-            range.push(i);
-        }
-    }
-
-    if (showRightEllipsis) {
-        range.push("...");
-    }
-
-    if (total !== 1) {
-        range.push(total);
-    }
-
-    return range;
-};
+import { Button, ErrorMessage, OptimizedImage } from "@/components";
 
 export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
     const { title, description, case_studies } = data;
@@ -106,16 +69,16 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
 
         const url = paginationData?.filters?.url;
 
-        if (!!url) {
+        if (url) {
             const response = await POST_REQUEST(url, payload);
 
-            if (!!response?.pages) {
+            if (response?.pages) {
                 openLink("#case_studies_form");
                 setPaginationData(response?.pages);
                 setCurrentPage(response?.pages?.current_page);
             }
 
-            if (!!response?.list) {
+            if (response?.list) {
                 setFilteredList(response?.list);
             }
         }
@@ -189,7 +152,7 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
                                                     {...register(filterSlug)}
                                                     onChange={(event) => {
                                                         register(
-                                                            filterSlug
+                                                            filterSlug,
                                                         )?.onChange(event);
                                                         onSubmit();
                                                     }}
@@ -276,21 +239,20 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
                                             >
                                                 <div className="single__item">
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 item
                                                                     ?.template_fields
                                                                     ?.thumbnail_image
-                                                                    ?.src
+                                                                    ?.src,
                                                             )}
                                                             alt={
                                                                 item
                                                                     ?.template_fields
                                                                     ?.thumbnail_image
                                                                     ?.alt
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
                                                     <div className="content_block">
                                                         <div className="top__block d-flex">
@@ -309,11 +271,11 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
                                                             </ul>
                                                             <div className="location d-flex">
                                                                 <div className="icon_wrap d-inline-flex">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         src={getImageURL(
-                                                                            "/upload/media/case_studies_location_icon_1751432735.svg"
+                                                                            "/upload/media/case_studies_location_icon_1751432735.svg",
                                                                         )}
-                                                                    />
+                        alt=""/>
                                                                 </div>
                                                                 <div
                                                                     className="icon__content d-inline-flex"
@@ -417,7 +379,7 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
                                             <>
                                                 {getPaginationRange(
                                                     currentPage,
-                                                    paginationData?.total_pages
+                                                    paginationData?.total_pages,
                                                 ).map((item, index) => (
                                                     <li key={index}>
                                                         {item === "..." ? (
@@ -434,14 +396,14 @@ export const CaseStudiesSection = ({ data = {}, slug = "case_study" }) => {
                                                                         : ""
                                                                 }
                                                                 onClick={(
-                                                                    e
+                                                                    e,
                                                                 ) => {
                                                                     e.preventDefault();
                                                                     handleActionClick(
                                                                         "page",
                                                                         {
                                                                             page: item,
-                                                                        }
+                                                                        },
                                                                     );
                                                                 }}
                                                             >

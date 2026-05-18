@@ -1,17 +1,25 @@
 "use client";
-import { useRef, useState } from "react";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
+import { useState } from "react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
+import { cleanSEOTags } from "@/utilities";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
     const { heading, people_slider = [] } = data || {};
 
-    const { options } = useSwiperSliderOptions({
-        clickable: true,
-        loop: true,
+    const {
+        nextSlide,
+        prevSlide,
+        sliderButtons: { hasNext, hasPrev },
+        options,
+    } = useSwiperSliderOptions({
+        // loop: true,
         infinite: true,
         grabCursor: true,
         centeredSlides: true,
+        centeredSlidesBounds: true,
         slidesPerView: "auto",
         breakpoints: {
             320: {
@@ -19,16 +27,16 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
                 spaceBetween: 20,
             },
             600: {
-                slidesPerView: 2,
+                slidesPerView: 1.2,
                 spaceBetween: 20,
             },
             992: {
-                slidesPerView: 3,
+                slidesPerView: 1.2,
                 spaceBetween: 30,
             },
             1200: {
-                slidesPerView: 7,
-                spaceBetween: 50,
+                slidesPerView: 1.2,
+                spaceBetween: 40,
             },
         },
     });
@@ -55,36 +63,42 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
         <>
             <section className="meet__people_section" id={slug}>
                 <div className="custom-container">
-                    <div className="row">
+                    <div className="row justify-content-center">
                         <div className="col-12">
                             <div className="item__wrapper">
-                                <Swiper
-                                    {...swiperOptions}
-                                    className="people__slider"
-                                >
-                                    {people_slider.map((item, idx) => (
-                                        <SwiperSlide key={idx}>
-                                            <div className="item__wrap">
-                                                <div className="single__item">
-                                                    <div className="img__wrap">
-                                                        <img
-                                                            className="img-fluid"
-                                                            src={getImageURL(
-                                                                item.image?.src
-                                                            )}
-                                                            alt={
-                                                                item.image
-                                                                    ?.alt ||
-                                                                item.name ||
-                                                                ""
-                                                            }
-                                                        />
+                                <div className="row justify-content-center">
+                                    <div className="col-12 col-md-5 col-lg-4 col-xl-3">
+                                        <Swiper
+                                            {...swiperOptions}
+                                            className="people__slider"
+                                        >
+                                            {people_slider.map((item, idx) => (
+                                                <SwiperSlide key={idx}>
+                                                    <div className="item__wrap">
+                                                        <div className="single__item">
+                                                            <div className="img__wrap">
+                                                                <OptimizedImage
+                                                                    className="img-fluid"
+                                                                    src={getImageURL(
+                                                                        item
+                                                                            .image
+                                                                            ?.src,
+                                                                    )}
+                                                                    alt={
+                                                                        item
+                                                                            .image
+                                                                            ?.alt ||
+                                                                        item.name ||
+                                                                        ""
+                                                                    }/>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        </SwiperSlide>
-                                    ))}
-                                </Swiper>
+                                                </SwiperSlide>
+                                            ))}
+                                        </Swiper>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -94,7 +108,7 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
                                 <h4
                                     className="heading fs-48 fw-300"
                                     dangerouslySetInnerHTML={{
-                                        __html: heading,
+                                        __html: cleanSEOTags(heading),
                                     }}
                                 />
                             </div>
@@ -107,26 +121,28 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
                                     {people_slider[activeIndex] && (
                                         <div className="single__item text-center">
                                             <div className="quote__img">
-                                                <img
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         people_slider[
                                                             activeIndex
-                                                        ].quote_icon?.src
+                                                        ].quote_icon?.src,
                                                     )}
                                                     alt={
                                                         people_slider[
                                                             activeIndex
                                                         ].quote_icon?.alt || ""
-                                                    }
-                                                />
+                                                    }/>
                                             </div>
                                             <div className="content__wrap">
                                                 <div
+                                                    className="desc fs-20 fw-300"
                                                     dangerouslySetInnerHTML={{
-                                                        __html: people_slider[
-                                                            activeIndex
-                                                        ].description,
+                                                        __html: cleanSEOTags(
+                                                            people_slider[
+                                                                activeIndex
+                                                            ].description,
+                                                        ),
                                                     }}
                                                 />
                                             </div>
@@ -149,12 +165,28 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
                                     )}
                                 </div>
                                 <ul className="pc__slider_btn list-unstyled justify-content-center">
-                                    <li className="prev-btn-content">
+                                    <li
+                                        className={`prev-btn-content${
+                                            activeIndex === 0 ? " disable" : ""
+                                        }`}
+                                        style={{
+                                            ...(activeIndex === 0 && {
+                                                filter: "saturate(0)",
+                                                opacity: 0.5,
+                                                pointerEvents: "none",
+                                            }),
+                                        }}
+                                    >
                                         <a
-                                            href="#"
+                                            href="#!"
                                             onClick={(e) => {
                                                 e.preventDefault();
-                                                goPrev();
+                                                if (
+                                                    mainSwiper &&
+                                                    activeIndex !== 0
+                                                ) {
+                                                    goPrev();
+                                                }
                                             }}
                                         >
                                             <svg
@@ -181,12 +213,33 @@ export const LifeAtWaareePeople = ({ data = {}, slug = "waaree_people" }) => {
                                             </svg>
                                         </a>
                                     </li>
-                                    <li className="next-btn-content">
+                                    <li
+                                        className={`next-btn-content${
+                                            activeIndex ===
+                                            people_slider.length - 1
+                                                ? " disable"
+                                                : ""
+                                        }`}
+                                        style={{
+                                            ...(activeIndex ===
+                                                people_slider.length - 1 && {
+                                                filter: "saturate(0)",
+                                                opacity: 0.5,
+                                                pointerEvents: "none",
+                                            }),
+                                        }}
+                                    >
                                         <a
-                                            href="#"
+                                            href="#!"
                                             onClick={(e) => {
                                                 e.preventDefault();
-                                                goNext();
+                                                if (
+                                                    mainSwiper &&
+                                                    activeIndex !==
+                                                        people_slider.length - 1
+                                                ) {
+                                                    goNext();
+                                                }
                                             }}
                                         >
                                             <svg

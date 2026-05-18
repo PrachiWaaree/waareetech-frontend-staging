@@ -1,11 +1,9 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const CaseStudyDetailPageHighlightSection = ({
-    data = {},
-    slug = "case_study_highlight",
-}) => {
+export const CaseStudyDetailPageHighlightSection = ({ data = {} }) => {
     const { heading, image, highlight_list = [] } = data;
 
     const hasHeading = !!heading;
@@ -27,7 +25,7 @@ export const CaseStudyDetailPageHighlightSection = ({
 
     return (
         <>
-            <section className="key-highlights" id={slug}>
+            <section className="key-highlights">
                 <div className="custom-container">
                     {hasHeading && (
                         <div className="row justify-content-center">
@@ -69,14 +67,13 @@ export const CaseStudyDetailPageHighlightSection = ({
                                                 />
                                             </div>
                                             <div className="icon">
-                                                <img
+                                                <OptimizedImage
                                                     src={getImageURL(
                                                         item.icon?.src
                                                     )}
                                                     alt={
                                                         item.icon?.alt || "icon"
-                                                    }
-                                                />
+                                                    }/>
                                             </div>
                                         </div>
                                     ))}
@@ -84,10 +81,9 @@ export const CaseStudyDetailPageHighlightSection = ({
                             )}
                             {hasImage && (
                                 <div className="infinity-loop">
-                                    <img
+                                    <OptimizedImage
                                         src={getImageURL(image?.src)}
-                                        alt={image?.alt || ""}
-                                    />
+                                        alt={image?.alt || ""}/>
                                 </div>
                             )}
                             {hasHighlights && (
@@ -100,14 +96,13 @@ export const CaseStudyDetailPageHighlightSection = ({
                                             key={idx}
                                         >
                                             <div className="icon">
-                                                <img
+                                                <OptimizedImage
                                                     src={getImageURL(
                                                         item.icon?.src
                                                     )}
                                                     alt={
                                                         item.icon?.alt || "icon"
-                                                    }
-                                                />
+                                                    }/>
                                             </div>
                                             <div className="icon_cantent">
                                                 <div

@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { useRef } from "react";
 import { getImageURL } from "@/lib";
@@ -7,8 +9,6 @@ import { useCommonContext } from "@/contexts";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
-    console.log(data);
-
     const {
         title = "Benefits",
         description = "",
@@ -101,7 +101,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
         values_icon.some(
             (item) =>
                 item &&
-                (hasContent(item?.title) || (item?.icon && item?.icon?.src))
+                (hasContent(item?.title) || (item?.icon && item?.icon?.src)),
         );
 
     if (!hasAnyData) {
@@ -155,24 +155,23 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                         {item?.icon &&
                                                             item?.icon?.src && (
                                                                 <div className="img__wrap">
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         className="img-fluid"
                                                                         src={getImageURL(
                                                                             item
                                                                                 ?.icon
-                                                                                ?.src
+                                                                                ?.src,
                                                                         )}
                                                                         alt={
                                                                             item
                                                                                 ?.icon
                                                                                 ?.alt ||
                                                                             ""
-                                                                        }
-                                                                    />
+                                                                        }/>
                                                                 </div>
                                                             )}
                                                         {hasContent(
-                                                            item?.title
+                                                            item?.title,
                                                         ) && (
                                                             <h4
                                                                 className="heading fs-28 fw-400"
@@ -182,7 +181,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                             />
                                                         )}
                                                     </div>
-                                                ) : null
+                                                ) : null,
                                             )}
                                         </div>
                                     </div>
@@ -202,24 +201,23 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                                 item?.icon
                                                                     ?.src && (
                                                                     <div className="img__wrap">
-                                                                        <img
+                                                                        <OptimizedImage
                                                                             className="img-fluid"
                                                                             src={getImageURL(
                                                                                 item
                                                                                     ?.icon
-                                                                                    ?.src
+                                                                                    ?.src,
                                                                             )}
                                                                             alt={
                                                                                 item
                                                                                     ?.icon
                                                                                     ?.alt ||
                                                                                 ""
-                                                                            }
-                                                                        />
+                                                                            }/>
                                                                     </div>
                                                                 )}
                                                             {hasContent(
-                                                                item?.title
+                                                                item?.title,
                                                             ) && (
                                                                 <h4
                                                                     className="heading fs-28 fw-400"
@@ -230,7 +228,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                             )}
                                                         </div>
                                                     </SwiperSlide>
-                                                ) : null
+                                                ) : null,
                                             )}
                                         </Swiper>
                                         <div className="value__tab_pagination"></div>
@@ -255,10 +253,10 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                             clientItem &&
                                             (hasContent(clientItem?.name) ||
                                                 hasContent(
-                                                    clientItem?.designation
+                                                    clientItem?.designation,
                                                 ) ||
                                                 hasContent(
-                                                    clientItem?.description
+                                                    clientItem?.description,
                                                 ) ||
                                                 (clientItem?.icon &&
                                                     clientItem?.icon?.src)) ? (
@@ -274,29 +272,28 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                                         ?.icon
                                                                         ?.src && (
                                                                         <div className="img__wrap">
-                                                                            <img
+                                                                            <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
                                                                                     clientItem
                                                                                         ?.icon
-                                                                                        ?.src
+                                                                                        ?.src,
                                                                                 )}
                                                                                 alt={
                                                                                     clientItem?.name ||
                                                                                     ""
-                                                                                }
-                                                                            />
+                                                                                }/>
                                                                         </div>
                                                                     )}
                                                                 {(hasContent(
-                                                                    clientItem?.name
+                                                                    clientItem?.name,
                                                                 ) ||
                                                                     hasContent(
-                                                                        clientItem?.designation
+                                                                        clientItem?.designation,
                                                                     )) && (
                                                                     <div className="top__content_wrap">
                                                                         {hasContent(
-                                                                            clientItem?.name
+                                                                            clientItem?.name,
                                                                         ) && (
                                                                             <h4
                                                                                 className="heading fs-20 fw-600"
@@ -306,7 +303,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                                             />
                                                                         )}
                                                                         {hasContent(
-                                                                            clientItem?.designation
+                                                                            clientItem?.designation,
                                                                         ) && (
                                                                             <p
                                                                                 dangerouslySetInnerHTML={{
@@ -318,7 +315,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                                 )}
                                                             </div>
                                                             {hasContent(
-                                                                clientItem?.description
+                                                                clientItem?.description,
                                                             ) && (
                                                                 <div className="content__wrap">
                                                                     <div
@@ -331,7 +328,7 @@ export const CaseStudyDetailPageValueSection = ({ data = {} }) => {
                                                         </div>
                                                     </div>
                                                 </SwiperSlide>
-                                            ) : null
+                                            ) : null,
                                         )}
                                     </Swiper>
                                     <ul className="benefit__slider_btn list-unstyled justify-content-center">

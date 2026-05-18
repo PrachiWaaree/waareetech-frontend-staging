@@ -1,9 +1,10 @@
+import { OptimizedImage } from "@/components";
 import { useEffect, useRef, useState } from "react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 
-export const EpcPageFaq = ({ data = {}, slug = "epc_faq" }) => {
+export const EpcPageFaq = ({ data = {}, slug="epc_faq" }) => {
     const { title, description, image, category = [], parent_class } = data;
     const [activeTab, setActiveTab] = useState(0);
     const [activeFaqIndexes, setActiveFaqIndexes] = useState(() =>
@@ -249,11 +250,10 @@ export const EpcPageFaq = ({ data = {}, slug = "epc_faq" }) => {
                     </div>
                     <div className="col-12 col-lg-5 col-xl-5 col-md-5">
                         <div className="faq_image">
-                            <img
+                            <OptimizedImage
                                 className="img-fluid"
                                 src={getImageURL(image?.src)}
-                                alt={image?.alt || ""}
-                            />
+                                alt={image?.alt || ""}/>
                         </div>
                     </div>
                 </div>

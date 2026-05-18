@@ -1,11 +1,13 @@
 "use client";
+/* eslint-disable no-unused-vars, react-hooks/exhaustive-deps */
 
 import { getImageURL, openLink, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useEffect, useState } from "react";
 import { FreeMode, Navigation } from "swiper/modules";
 import { useCommonContext } from "@/contexts";
-import { Fade } from "@/components";
+import { Fade, OptimizedImage } from "@/components";
+import { cleanSEOTags } from "@/utilities";
 
 export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
     const {
@@ -39,6 +41,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
             320: {
                 slidesPerView: 1,
                 allowTouchMove: true,
+                centeredSlidesBounds: true,
             },
             768: {
                 slidesPerView: 2,
@@ -48,6 +51,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
             },
             1200: {
                 slidesPerView: 3,
+                centeredSlidesBounds: false,
             },
         },
     });
@@ -83,7 +87,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                             <h4
                                                 className="heading fs-48 fw-300"
                                                 dangerouslySetInnerHTML={{
-                                                    __html: title,
+                                                    __html: cleanSEOTags(title),
                                                 }}
                                             />
                                         )}
@@ -91,7 +95,9 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                             <div className="content__wrap text-center">
                                                 <p
                                                     dangerouslySetInnerHTML={{
-                                                        __html: description,
+                                                        __html: cleanSEOTags(
+                                                            description,
+                                                        ),
                                                     }}
                                                 />
                                             </div>
@@ -126,7 +132,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                             {category?.map(
                                                                 (
                                                                     item,
-                                                                    index
+                                                                    index,
                                                                 ) => {
                                                                     const isActive =
                                                                         selectedCategory ===
@@ -154,7 +160,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                                     !!is480
                                                                                 ) {
                                                                                     setSelectedCategory(
-                                                                                        index
+                                                                                        index,
                                                                                     );
                                                                                 }
 
@@ -169,11 +175,11 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                                         <a
                                                                                             href="#!"
                                                                                             onClick={(
-                                                                                                e
+                                                                                                e,
                                                                                             ) => {
                                                                                                 e.preventDefault();
                                                                                                 setSelectedCategory(
-                                                                                                    index
+                                                                                                    index,
                                                                                                 );
                                                                                             }}
                                                                                             className={`item__tab ${
@@ -186,7 +192,9 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                                                 <h4
                                                                                                     className="heading fs-28 fw-600"
                                                                                                     dangerouslySetInnerHTML={{
-                                                                                                        __html: item?.title,
+                                                                                                        __html: cleanSEOTags(
+                                                                                                            item?.title,
+                                                                                                        ),
                                                                                                     }}
                                                                                                 />
                                                                                             )}
@@ -197,7 +205,7 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                             }}
                                                                         </SwiperSlide>
                                                                     );
-                                                                }
+                                                                },
                                                             )}
                                                         </Swiper>
 
@@ -216,9 +224,9 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                     }
                                                                 >
                                                                     <a
-                                                                        href="javascript:void(0);"
+                                                                        href="#!"
                                                                         onClick={(
-                                                                            e
+                                                                            e,
                                                                         ) =>
                                                                             e.preventDefault()
                                                                         }
@@ -262,9 +270,9 @@ export const LeadershipPageTeam = ({ data = {}, slug = "teams" }) => {
                                                                     }
                                                                 >
                                                                     <a
-                                                                        href="javascript:void(0);"
+                                                                        href="#!"
                                                                         onClick={(
-                                                                            e
+                                                                            e,
                                                                         ) =>
                                                                             e.preventDefault()
                                                                         }
@@ -330,7 +338,6 @@ const RenderTeamSlider = ({ teamsData = [], setSelectedData, slug }) => {
         prevSlide,
         options: teamsSliderOptions,
     } = useSwiperSliderOptions({
-        clickable: true,
         loop: false,
         slidesPerView: 3,
         modules: [Navigation],
@@ -349,7 +356,7 @@ const RenderTeamSlider = ({ teamsData = [], setSelectedData, slug }) => {
     });
 
     useEffect(() => {
-        if (!!teamsData?.length) {
+        if (teamsData?.length) {
             refreshSlider();
         }
     }, [teamsData]);
@@ -375,16 +382,16 @@ const RenderTeamSlider = ({ teamsData = [], setSelectedData, slug }) => {
                                                             item={item}
                                                             onClick={() => {
                                                                 setSelectedData(
-                                                                    item
+                                                                    item,
                                                                 );
 
                                                                 openLink(
-                                                                    `#${slug}`
+                                                                    `#${slug}`,
                                                                 );
                                                             }}
                                                         />
                                                     </SwiperSlide>
-                                                )
+                                                ),
                                         )}
                                     </Swiper>
                                 </div>
@@ -490,11 +497,10 @@ const RenderSlide = ({ item, onClick }) => {
             <div className="img__bg" />
             <div className="img__wrap">
                 {item?.image?.src && (
-                    <img
+                    <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(item?.image?.src)}
-                        alt={item?.image?.alt || ""}
-                    />
+                        alt={item?.image?.alt || ""}/>
                 )}
             </div>
             <div className="content__area text-center theme-gradient-1">
@@ -502,7 +508,7 @@ const RenderSlide = ({ item, onClick }) => {
                     <h4
                         className="heading fs-28 fw-600 text-white"
                         dangerouslySetInnerHTML={{
-                            __html: item?.name,
+                            __html: cleanSEOTags(item?.name),
                         }}
                     />
                 )}
@@ -511,7 +517,7 @@ const RenderSlide = ({ item, onClick }) => {
                     <h5
                         className="sub-heading fs-20 fw-600 text-white"
                         dangerouslySetInnerHTML={{
-                            __html: item?.designation,
+                            __html: cleanSEOTags(item?.designation),
                         }}
                     />
                 )}
@@ -603,13 +609,12 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                 <div className="img__bg" />
                                 <div className="img__wrap">
                                     {selectedData?.image?.src && (
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(
-                                                selectedData?.image?.src
+                                                selectedData?.image?.src,
                                             )}
-                                            alt={selectedData?.image?.alt || ""}
-                                        />
+                                            alt={selectedData?.image?.alt || ""}/>
                                     )}
                                 </div>
 
@@ -635,28 +640,47 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                                                 {item?.icon
                                                                     ?.src && (
                                                                     <span className="btn_icon">
-                                                                        <img
+                                                                        <OptimizedImage
                                                                             src={getImageURL(
                                                                                 item
                                                                                     .icon
-                                                                                    .src
+                                                                                    .src,
                                                                             )}
                                                                             alt={
                                                                                 item
                                                                                     .icon
                                                                                     ?.alt ||
                                                                                 "icon"
-                                                                            }
-                                                                        />
+                                                                            }/>
                                                                     </span>
                                                                 )}
                                                             </a>
-                                                        )
+                                                        ),
                                                 )}
                                             </div>
                                         </div>
                                     )}
                             </div>
+                            {selectedData?.detail_button?.url && (
+                                <div className="justify-content-center text-center pt-20">
+                                    <a
+                                        href={selectedData?.detail_button?.url}
+                                        target={
+                                            selectedData?.detail_button
+                                                ?.open_new_tab === "yes"
+                                                ? "_blank"
+                                                : "_self"
+                                        }
+                                        rel="noopener noreferrer"
+                                        className="primary_text_btn fs-16 fw-400"
+                                    >
+                                        <span className="btn_text">
+                                            {selectedData?.detail_button
+                                                ?.title || "View Details"}
+                                        </span>
+                                    </a>
+                                </div>
+                            )}
                         </div>
 
                         <div className="team__member_detail">

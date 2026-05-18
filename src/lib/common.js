@@ -1,17 +1,17 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { cloneDeep } from "lodash";
 import { useRef, useState } from "react";
 //
 import { PUBLIC_SERVER_URL } from "@/config";
-// import { useRouter } from "next/navigation";
 
 export const getImageURL = (url = "") => {
     if (url?.startsWith("http") || url?.startsWith("blob")) {
         return url;
-    } else if (!!url) {
+    } else if (url) {
         return (
-            PUBLIC_SERVER_URL +
+            // PUBLIC_SERVER_URL +
             (url?.startsWith("\\") || url?.startsWith("/") ? url : `/${url}`)
         );
     } else {
@@ -31,10 +31,10 @@ export const useSwiperSliderOptions = ({ ...options }) => {
     });
 
     const updateSliderButton = (event = {}) => {
-        if (!!options?.onSlideChange) {
+        if (options?.onSlideChange) {
             options?.onSlideChange(event);
         }
-        if (!!options?.onSwiper) {
+        if (options?.onSwiper) {
             options?.onSwiper(event);
         }
         const cloned_event = cloneDeep(event);
@@ -89,23 +89,8 @@ export const useSwiperSliderOptions = ({ ...options }) => {
     };
 };
 
-// const routes = useRouter();
-
-// export const OpenUrl = (url) => {
-//     if (url?.startsWith("http")) {
-//         window.open(url, "_blank");
-//     } else {
-//         routes.push(url);
-//     }
-// };
-
-export const openLink = (
-    url = "",
-    event = null,
-    disableLink = false,
-    newTab = false,
-) => {
-    if (!!event) {
+export const openLink = (url = "", event = null, disableLink = false) => {
+    if (event) {
         event.preventDefault();
     }
 
@@ -116,7 +101,7 @@ export const openLink = (
             }
         } else if (url?.charAt(0) === "/") {
             if (typeof window !== "undefined") {
-                window.open(url, newTab ? "_blank" : "_self");
+                window.open(url, "_self");
             }
         } else if (url?.charAt(0) === "#") {
             if (
@@ -189,25 +174,28 @@ export const SHARE_LINKS = {
 };
 
 export const updateMediaUrls = (htmlString = "") => {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlString, "text/html");
-    const tags = doc.querySelectorAll("img, video, source");
+    if (!htmlString || typeof htmlString !== "string") return "";
 
-    tags.forEach((el) => {
-        const src = el.getAttribute("src");
-        if (src && src.startsWith("/")) {
-            el.setAttribute("src", getImageURL(src));
-        }
-    });
+    if (typeof window !== "undefined" && typeof DOMParser !== "undefined") {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlString, "text/html");
+        const tags = doc.querySelectorAll("img, video, source");
 
-    return doc.body.innerHTML;
-};
+        tags.forEach((el) => {
+            const src = el.getAttribute("src");
+            if (src && src.startsWith("/")) {
+                el.setAttribute("src", getImageURL(src));
+            }
+        });
 
-export const createQueryString = (name, value) => {
-    const params = new URLSearchParams();
-    params.set(name, value);
+        return doc.body.innerHTML;
+    }
 
-    return params.toString();
+    // Server-safe fallback for SSR where DOMParser is unavailable.
+    return htmlString.replace(
+        /(<(?:img|video|source)\b[^>]*\bsrc=["'])(\/[^"']*)(["'])/gi,
+        (_, prefix, srcPath, suffix) => `${prefix}${getImageURL(srcPath)}${suffix}`,
+    );
 };
 
 export const getAbsoluteURL = (url = "") => {
@@ -221,11 +209,26 @@ export const getAbsoluteURL = (url = "") => {
         return url;
     }
 
-    const base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "";
+    const isDev = process.env.NODE_ENV === "development";
+    const base = isDev ? "" : (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "");
 
     const cleaned = url.startsWith("/") ? url : `/${url}`;
 
     return base + cleaned;
+};
+
+export const cleanSEOTags = (html) => {
+    if (!html || typeof html !== "string") return "";
+    return html
+        .replace(/<!DOCTYPE[^>]*>/gi, "")
+        .replace(/<\/?html[^>]*>/gi, "")
+        .replace(/<\/?head[^>]*>/gi, "")
+        .replace(/<\/?body[^>]*>/gi, "")
+        .replace(/<title[\s\S]*?<\/title>/gi, "")
+        .replace(/<meta[^>]*>/gi, "")
+        .replace(/<link[^>]*rel=["']?canonical["'][^>]*>/gi, "")
+        .replace(/<link([^>]+)?rel=["']?(?:icon|apple-touch-icon)[^>]*>/gi, "")
+        .trim();
 };
 
 export const slugify = (text) =>

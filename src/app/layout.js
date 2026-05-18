@@ -1,9 +1,10 @@
 import "swiper/css";
+import "swiper/css/grid";
 import "swiper/css/bundle";
 import "react-datepicker/dist/react-datepicker.css";
+import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 
 import "@/styles/common/custom-style.css";
-
 import "@/styles/home-page.css";
 import "@/styles/event-listing.css";
 import "@/styles/leadership-page.css";
@@ -29,21 +30,30 @@ import "@/styles/life-waaree-page.css";
 import "@/styles/partner-page.css";
 import "@/styles/product-detail.css";
 import "@/styles/career-page.css";
-import "@/styles/waaree-prime.css";
+import "@/styles/slider.css";
 import "@/styles/our-client.css";
 import "@/styles/why-rtl.css";
+import "@/styles/our-project.css";
+import "@/styles/grievance.css";
+import "@/styles/solution-details.css";
 import "@/styles/hide-show.css";
 import { primaryFont } from "@/theme";
-import { GLOBAL_META } from "@/config";
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
-import parse from "html-react-parser";
+import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";
 
 export async function generateMetadata() {
-    return await getMetaData(["new-home"]);
+    const meta = await getMetaData(["root"]);
+    return {
+        ...meta,
+        robots: {
+            index: true,
+            follow: true,
+        },
+    };
 }
 
 export default async function RootLayout({ children }) {
-    const response = await getMetaDetailsAPI(["new-home"]);
+    const response = await getMetaDetailsAPI(["root"]);
 
     const {
         global_header_script,
@@ -54,18 +64,26 @@ export default async function RootLayout({ children }) {
     } = response?.data || {};
 
     return (
-        <html>
+        <html suppressHydrationWarning>
             <head>
-                {!!global_header_script && parse(global_header_script)}
-                {!!page_header_script && parse(page_header_script)}
             </head>
 
-            <body className={`${primaryFont.className} antialiased`}>
-                {!!global_body_script && parse(global_body_script)}
+            <body
+                suppressHydrationWarning
+                className={`${primaryFont.className} antialiased`}
+            >
+                {!!global_header_script &&
+                    parseCmsScriptsSafely(global_header_script)}
+                {!!page_header_script &&
+                    parseCmsScriptsSafely(page_header_script)}
+                {!!global_body_script &&
+                    parseCmsScriptsSafely(global_body_script)}
                 {children}
 
-                {!!global_footer_script && parse(global_footer_script)}
-                {!!page_footer_script && parse(page_footer_script)}
+                {!!global_footer_script &&
+                    parseCmsScriptsSafely(global_footer_script)}
+                {!!page_footer_script &&
+                    parseCmsScriptsSafely(page_footer_script)}
             </body>
         </html>
     );

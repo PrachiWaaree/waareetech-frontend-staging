@@ -2,9 +2,10 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import { OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
+export const PartnerPagePartner = ({ data = {} }) => {
     const { title, description, group_slider = [] } = data;
 
     // Only render if at least one of title, description, or group_slider has data
@@ -12,10 +13,6 @@ export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
     const hasDescription =
         typeof description === "string" && description.trim() !== "";
     const hasSlider = Array.isArray(group_slider) && group_slider.length > 0;
-
-    if (!hasTitle && !hasDescription && !hasSlider) {
-        return null;
-    }
 
     const { options } = useSwiperSliderOptions({
         slidesPerView: 1,
@@ -46,11 +43,12 @@ export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
         },
     });
 
+    if (!hasTitle && !hasDescription && !hasSlider) {
+        return null;
+    }
+
     return (
-        <section
-            className="award__section grp__company_section partner_section"
-            id={slug}
-        >
+        <section className="award__section grp__company_section partner_section">
             <div className="custom-container">
                 <div className="row">
                     {(hasTitle || hasDescription) && (
@@ -93,7 +91,7 @@ export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
                                             <div className="single__item">
                                                 <div className="img__wrap">
                                                     {item?.image?.src && (
-                                                        <img
+                                                        <OptimizedImage
                                                             src={getImageURL(
                                                                 item.image.src
                                                             )}
@@ -124,26 +122,26 @@ export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
                                             onClick={(e) => e.preventDefault()}
                                         >
                                             <svg
-                                                width={65}
-                                                height={65}
-                                                viewBox="0 0 65 65"
+                                                width={55}
+                                                height={54}
+                                                viewBox="0 0 55 54"
                                                 fill="none"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
                                                 <rect
-                                                x={-0.9375}
-                                                y={0.9375}
-                                                width={59.0625}
-                                                height={58.125}
-                                                rx="29.0625"
-                                                transform="matrix(-1 0 0 1 61.125 3)"
-                                                stroke="#5B5B5B"
-                                                strokeWidth={1.875}
-                                            />
-                                            <path
-                                                d="M50.8125 33C51.3303 33 51.75 33.4197 51.75 33.9375C51.75 34.4553 51.3303 34.875 50.8125 34.875V33.9375V33ZM13.5751 34.6004C13.209 34.2343 13.209 33.6407 13.5751 33.2746L19.5413 27.3084C19.9074 26.9423 20.501 26.9423 20.8671 27.3084C21.2332 27.6745 21.2332 28.2681 20.8671 28.6342L15.5638 33.9375L20.8671 39.2408C21.2332 39.6069 21.2332 40.2005 20.8671 40.5666C20.501 40.9327 19.9074 40.9327 19.5413 40.5666L13.5751 34.6004ZM50.8125 33.9375V34.875H14.238V33.9375V33H50.8125V33.9375Z"
-                                                fill="#5B5B5B"
-                                            />
+                                                    x="-0.631579"
+                                                    y="0.631579"
+                                                    width="53.3546"
+                                                    height="52.7368"
+                                                    rx="26.3684"
+                                                    transform="matrix(-1 0 0 1 53.3548 0)"
+                                                    stroke="#5B5B5B"
+                                                    strokeWidth="1.26316"
+                                                />
+                                                <path
+                                                    d="M39.6086 26.053C39.9573 26.044 40.2472 26.3194 40.2561 26.6681C40.2651 27.0168 39.9896 27.3068 39.6409 27.3157L39.6086 26.053ZM14.5582 27.7738C14.3053 27.5336 14.295 27.1338 14.5353 26.8809L18.4503 22.7599C18.6905 22.507 19.0903 22.4967 19.3432 22.737C19.5961 22.9772 19.6063 23.377 19.3661 23.6299L15.8861 27.293L19.5492 30.773C19.8021 31.0133 19.8124 31.413 19.5721 31.6659C19.3319 31.9188 18.9321 31.929 18.6792 31.6888L14.5582 27.7738ZM39.6248 26.6843L39.6409 27.3157L15.0094 27.9473L14.9932 27.3159L14.977 26.6845L39.6086 26.053L39.6248 26.6843Z"
+                                                    fill="#5B5B5B"
+                                                />
                                             </svg>
                                         </a>
                                     </li>
@@ -153,25 +151,25 @@ export const PartnerPagePartner = ({ data = {}, slug = "partner_with_us" }) => {
                                             onClick={(e) => e.preventDefault()}
                                         >
                                             <svg
-                                                width={65}
-                                                height={65}
-                                                viewBox="0 0 65 65"
+                                                width={55}
+                                                height={54}
+                                                viewBox="0 0 55 54"
                                                 fill="none"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
                                                 <rect
-                                                x={3}
-                                                y={3.9375}
-                                                width={59.0625}
-                                                height={58.125}
-                                                rx="29.0625"
-                                                stroke="#0DB02B"
-                                                strokeWidth={1.875}
-                                            />
-                                            <path
-                                                d="M14.25 33C13.7322 33 13.3125 33.4197 13.3125 33.9375C13.3125 34.4553 13.7322 34.875 14.25 34.875V33.9375V33ZM51.4874 34.6004C51.8535 34.2343 51.8535 33.6407 51.4874 33.2746L45.5212 27.3084C45.1551 26.9423 44.5615 26.9423 44.1954 27.3084C43.8293 27.6745 43.8293 28.2681 44.1954 28.6342L49.4987 33.9375L44.1954 39.2408C43.8293 39.6069 43.8293 40.2005 44.1954 40.5666C44.5615 40.9327 45.1551 40.9327 45.5212 40.5666L51.4874 34.6004ZM14.25 33.9375V34.875H50.8245V33.9375V33H14.25V33.9375Z"
-                                                fill="#0DB02B"
-                                            />
+                                                    x="1.0139"
+                                                    y="0.631579"
+                                                    width="53.3546"
+                                                    height="52.7368"
+                                                    rx="26.3684"
+                                                    stroke="#0DB02B"
+                                                    strokeWidth="1.26316"
+                                                />
+                                                <path
+                                                    d="M15.3917 26.053C15.043 26.044 14.7531 26.3194 14.7441 26.6681C14.7352 27.0168 15.0106 27.3068 15.3593 27.3157L15.3917 26.053ZM40.4421 27.7738C40.695 27.5336 40.7052 27.1338 40.465 26.8809L36.55 22.7599C36.3097 22.507 35.91 22.4967 35.6571 22.737C35.4042 22.9772 35.3939 23.377 35.6342 23.6299L39.1142 27.293L35.451 30.773C35.1981 31.0133 35.1879 31.413 35.4281 31.6659C35.6684 31.9188 36.0681 31.929 36.321 31.6888L40.4421 27.7738ZM15.3755 26.6843L15.3593 27.3157L39.9909 27.9473L40.0071 27.3159L40.0233 26.6845L15.3917 26.053L15.3755 26.6843Z"
+                                                    fill="#0DB02B"
+                                                />
                                             </svg>
                                         </a>
                                     </li>

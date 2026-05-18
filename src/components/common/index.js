@@ -2,5 +2,8 @@ export * from "./footer";
 export * from "./header";
 export * from "./button";
 export * from "./error-message";
-export * from "./whatsapp";
-export * from "./404"
+export * from "./whatsapp-float";
+export * from "./404";
+export * from "./trading-view-chart";
+export { default as OptimizedImage } from "./OptimizedImage";
+

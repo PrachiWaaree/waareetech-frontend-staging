@@ -1,13 +1,15 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { useCommonContext } from "@/contexts";
 
 export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
-    const { title, ["client-list"]: client_list = [] } = data;
+    const { title, client_list = [] } = data;
 
     // Modal state
     const [modalOpen, setModalOpen] = useState(false);
@@ -219,7 +221,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                                                     </div>
                                                                 )}
                                                                 {hasThumbnail && (
-                                                                    <img
+                                                                    <OptimizedImage
                                                                         src={getImageURL(
                                                                             client
                                                                                 ?.thumbnail_image
@@ -230,8 +232,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                                                                 ?.thumbnail_image
                                                                                 ?.alt ||
                                                                             ""
-                                                                        }
-                                                                    />
+                                                                        }/>
                                                                 )}
                                                             </div>
                                                             <div className="content_block">
@@ -250,7 +251,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                                                     <div className="client_deta_voices d-flex">
                                                                         {hasIcon && (
                                                                             <div className="client_deta_img">
-                                                                                <img
+                                                                                <OptimizedImage
                                                                                     src={getImageURL(
                                                                                         client
                                                                                             ?.icon
@@ -261,8 +262,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                                                                             ?.icon
                                                                                             ?.alt ||
                                                                                         ""
-                                                                                    }
-                                                                                />
+                                                                                    }/>
                                                                             </div>
                                                                         )}
                                                                         {(hasCompanyName ||
@@ -323,7 +323,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                     >
                                         <svg
                                             width={65}
-                                            height={67}
+                                            height={65}
                                             viewBox="0 0 65 65"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
@@ -368,7 +368,7 @@ export const ClientPageVoice = ({ data = {}, slug = "client_voice" }) => {
                                     >
                                         <svg
                                             width={65}
-                                            height={67}
+                                            height={65}
                                             viewBox="0 0 65 65"
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"

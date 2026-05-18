@@ -1,7 +1,9 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
+import { OptimizedImage } from "@/components";
 
+import { useMediaQuery } from "@uidotdev/usehooks";
 import { getImageURL } from "@/lib";
-import { useCommonContext } from "@/contexts";
 
 export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
     const {
@@ -11,7 +13,7 @@ export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
         spotlight,
     } = data;
 
-    const { is768 } = useCommonContext();
+    const is768 = useMediaQuery("only screen and (max-width : 767px)");
 
     return (
         <section className="spotlight__section" id={slug}>
@@ -50,7 +52,7 @@ export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
                                                     : "block",
                                             }}
                                         >
-                                            <img
+                                            <img loading="lazy"
                                                 className="img-fluid"
                                                 src={getImageURL(image?.src)}
                                                 alt={image?.alt}
@@ -70,13 +72,12 @@ export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
                                                     key={index}
                                                 >
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 light?.icon?.src
                                                             )}
-                                                            alt=""
-                                                        />
+                                                            alt=""/>
                                                     </div>
                                                     <div className="content__wrap">
                                                         <h5

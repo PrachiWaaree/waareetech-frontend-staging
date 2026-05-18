@@ -1,14 +1,12 @@
 "use client";
-import { Button } from "@/components";
+/* eslint-disable no-unused-vars */
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
 import React from "react";
 import { Navigation } from "swiper/modules";
 
-export const ProductPageEfficiencySection = ({
-    data = {},
-    slug = "product_efficiency_card",
-}) => {
+export const ProductPageEfficiencySection = ({ data = {} }) => {
     const { efficiency_list = [] } = data;
 
     const { options } = useSwiperSliderOptions({
@@ -38,7 +36,7 @@ export const ProductPageEfficiencySection = ({
 
     return (
         <>
-            <section className="product_efficiency" id={slug}>
+            <section className="product_efficiency">
                 <div className="custom-container">
                     <div className="row justify-content-center">
                         <div className="col-12 col-lg-12 col-xl-12">
@@ -50,7 +48,7 @@ export const ProductPageEfficiencySection = ({
                                                 <SwiperSlide key={idx}>
                                                     <div className="efficiency_box_main text-center">
                                                         <div className="efficiency_icon">
-                                                            <img
+                                                            <OptimizedImage
                                                                 src={
                                                                     item.icon
                                                                         ?.src
@@ -66,8 +64,7 @@ export const ProductPageEfficiencySection = ({
                                                                         ?.alt ||
                                                                     item.heading ||
                                                                     "Efficiency Icon"
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
                                                         <div className="efficiency_box_cantent text-center">
                                                             <h3

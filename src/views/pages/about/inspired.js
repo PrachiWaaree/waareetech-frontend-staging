@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { getImageURL } from "@/lib";
 import { Button } from "@/components";

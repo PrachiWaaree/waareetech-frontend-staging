@@ -1,12 +1,13 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { isEmpty } from "lodash";
 import { useForm } from "react-hook-form";
 import { useEffect, useState, useRef } from "react";
 //
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { POST_REQUEST } from "@/utilities";
-import { getImageURL, usePagintation } from "@/lib";
+import { getImageURL, usePagintation, getAbsoluteURL } from "@/lib";
 
 export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
     const { title, button, ["product-details"]: productDetail } = data || {};
@@ -24,7 +25,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
             !(
                 filter?.name === "Type Of Product" &&
                 filter?.slug === "type_of_product"
-            )
+            ),
     );
 
     const {
@@ -74,15 +75,15 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
 
         const response = await POST_REQUEST(endpoint, payload);
 
-        if (!!response?.list?.length) {
+        if (response?.list?.length) {
             setCurrentProducts(
                 page === 1
                     ? response?.list
-                    : [...currentProductsRef.current, ...response?.list]
+                    : [...currentProductsRef.current, ...response?.list],
             );
         }
 
-        if (!!response?.pages) {
+        if (response?.pages) {
             onUpdatePagintaion(response?.pages);
         }
     };
@@ -93,7 +94,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
     };
 
     useEffect(() => {
-        if (!!list?.length) {
+        if (list?.length) {
             setCurrentProducts(list);
         }
     }, [list]);
@@ -143,11 +144,11 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                             }}
                                         />
                                     </div>
-                                    {/* <div className="col-12 col-md-4 col-lg-4 col-xl-4">
+                                    <div className="col-12 col-md-4 col-lg-4 col-xl-4">
                                         <div className="btn-group">
                                             {renderFilters()}
                                         </div>
-                                    </div> */}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -158,6 +159,27 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                 {currentProducts?.map((product, index) => {
                                     const tf = product?.template_fields || {};
 
+                                    const productSlug =
+                                        product?.slug?.startsWith("/")
+                                            ? product.slug
+                                            : `/${product.slug}`;
+
+                                    const resolvedButtonUrl =
+                                        tf?.button?.url?.trim()
+                                            ? tf.button.url
+                                            : tf?.shop_buy_link?.url?.trim()
+                                              ? tf.shop_buy_link.url
+                                              : productSlug;
+
+                                    const resolvedButtonType =
+                                        resolvedButtonUrl === productSlug
+                                            ? "internal"
+                                            : tf?.button?.url_type ||
+                                              "external";
+
+                                    const openInNewTab =
+                                        tf?.button?.open_new_tab === "yes";
+
                                     return (
                                         <div
                                             className="module__list"
@@ -166,19 +188,18 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                             <div className="row">
                                                 <div className="col-12 col-md-4 col-lg-5 col-xl-5">
                                                     <div className="module__img">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 tf
                                                                     ?.thumbnail_image
-                                                                    ?.src
+                                                                    ?.src,
                                                             )}
                                                             alt={
                                                                 tf
                                                                     ?.thumbnail_image
                                                                     ?.alt
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
                                                 </div>
                                                 <div className="col-12 col-md-8 col-lg-7 col-xl-7">
@@ -201,7 +222,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                         {tf?.product_details?.features?.map(
                                                                             (
                                                                                 feature,
-                                                                                idx
+                                                                                idx,
                                                                             ) => (
                                                                                 <li
                                                                                     key={
@@ -212,7 +233,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                                         feature?.title
                                                                                     }
                                                                                 </li>
-                                                                            )
+                                                                            ),
                                                                         )}
                                                                     </ol>
                                                                 </div>
@@ -225,7 +246,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                     {tf?.product_details?.specification?.map(
                                                                         (
                                                                             spec,
-                                                                            idx
+                                                                            idx,
                                                                         ) => (
                                                                             <div
                                                                                 className="spec__card"
@@ -234,19 +255,18 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                                 }
                                                                             >
                                                                                 <div className="img__wrap">
-                                                                                    <img
+                                                                                    <OptimizedImage
                                                                                         className="img-fluid"
                                                                                         src={getImageURL(
                                                                                             spec
                                                                                                 ?.icon
-                                                                                                ?.src
+                                                                                                ?.src,
                                                                                         )}
                                                                                         alt={
                                                                                             spec
                                                                                                 ?.icon
                                                                                                 ?.alt
-                                                                                        }
-                                                                                    />
+                                                                                        }/>
                                                                                 </div>
                                                                                 <div className="content__wrap">
                                                                                     <h5 className="heading fs-20 fw-600 text-gradient">
@@ -261,7 +281,7 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                                     </p>
                                                                                 </div>
                                                                             </div>
-                                                                        )
+                                                                        ),
                                                                     )}
                                                                 </div>
                                                             </div>
@@ -270,11 +290,11 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                     Applications:
                                                                 </h5>
                                                                 <div className="content__wrap">
-                                                                    <p
-                                                                        dangerouslySetInnerHTML={{
-                                                                            __html: tf?.description,
-                                                                        }}
-                                                                    />
+                                                                    <p>
+                                                                        {
+                                                                            tf?.description
+                                                                        }
+                                                                    </p>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -285,33 +305,31 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                     <Button
                                                                         label={
                                                                             tf
-                                                                                ?.button
-                                                                                ?.title
+                                                                                .button
+                                                                                .title
                                                                         }
-                                                                        href={
-                                                                            tf
-                                                                                ?.button
-                                                                                ?.url ||
-                                                                            "#"
-                                                                        }
-                                                                        openNewTab={
-                                                                            tf
-                                                                                ?.button
-                                                                                ?.open_new_tab ===
-                                                                            "yes"
-                                                                        }
-                                                                        onClick={(
-                                                                            e
-                                                                        ) => {
+                                                                        onClick={() => {
+                                                                            const finalUrl =
+                                                                                getAbsoluteURL(
+                                                                                    resolvedButtonUrl,
+                                                                                );
+
                                                                             if (
-                                                                                !tf
-                                                                                    ?.button
-                                                                                    ?.url
-                                                                            )
-                                                                                e.preventDefault();
+                                                                                openInNewTab
+                                                                            ) {
+                                                                                window.open(
+                                                                                    finalUrl,
+                                                                                    "_blank",
+                                                                                    "noopener,noreferrer",
+                                                                                );
+                                                                            } else {
+                                                                                window.location.href =
+                                                                                    finalUrl;
+                                                                            }
                                                                         }}
                                                                     />
                                                                 )}
+
                                                                 {tf
                                                                     ?.download_cta
                                                                     ?.src && (
@@ -320,10 +338,8 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                         href={getImageURL(
                                                                             tf
                                                                                 ?.download_cta
-                                                                                ?.src
+                                                                                ?.src,
                                                                         )}
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
                                                                         download
                                                                     >
                                                                         <span className="primary_text_btn">
@@ -345,8 +361,8 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                                                                         target={
                                                                             tf
                                                                                 ?.quote_cta
-                                                                                ?.open_new_tab ===
-                                                                            "yes"
+                                                                                ?.url_type ===
+                                                                            "external"
                                                                                 ? "_blank"
                                                                                 : "_self"
                                                                         }

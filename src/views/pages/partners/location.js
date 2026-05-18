@@ -1,9 +1,15 @@
 "use client";
+/* eslint-disable react-hooks/exhaustive-deps */
 
-import React, { useState, useMemo, useEffect } from "react";
-import { MapWithMarkers } from "./map";
+import React, { useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import { POST_REQUEST } from "@/utilities";
 import { ErrorMessage } from "@/components";
+
+const MapWithMarkers = dynamic(
+    () => import("./map").then((mod) => mod.MapWithMarkers),
+    { ssr: false },
+);
 
 const isEmptyNode = (node) => {
     if (!node) return true;
@@ -24,10 +30,7 @@ const isEmptyNode = (node) => {
     return false;
 };
 
-export const PartnerpageLocation = ({
-    data = {},
-    slug = "franchise_location",
-}) => {
+export const PartnerpageLocation = ({ data = {}, slug="franchise_location" }) => {
     const { heading, description, location = {} } = data;
 
     const initialLocationsList = Array.isArray(location.list)
@@ -127,7 +130,7 @@ export const PartnerpageLocation = ({
 
         const payload = buildPayload(stateId, null);
         const url = location?.pages?.filters?.url;
-        if (!!url) {
+        if (url) {
             try {
                 const response = await POST_REQUEST(url, payload);
                 if (Array.isArray(response?.list)) {
@@ -143,7 +146,7 @@ export const PartnerpageLocation = ({
 
         const payload = buildPayload(selectedStateId, cityId);
         const url = location?.pages?.filters?.url;
-        if (!!url) {
+        if (url) {
             try {
                 const response = await POST_REQUEST(url, payload);
                 if (Array.isArray(response?.list)) {
@@ -162,20 +165,9 @@ export const PartnerpageLocation = ({
         return <div className={className}>{children}</div>;
     };
 
-    useEffect(() => {
-        if (window.location.hash) {
-            const id = window.location.hash.replace("#", "");
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-        }
-    }, []);
-
     return (
         <>
-            <section
-                className="franchise_location franchise_location_partner"
-                id={slug}
-            >
+            <section className="franchise_location franchise_location_partner" id={slug}>
                 <div className="custom-container">
                     <div className="row">
                         <div className="col-12">

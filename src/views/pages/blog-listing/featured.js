@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import { Button } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Pagination } from "swiper/modules";
@@ -70,7 +71,7 @@ export const BlogListingPageFeaturedSection = ({
                             <SwiperSlide key={index}>
                                 <div className="featured_inner_section">
                                     <div className="featured_image">
-                                        <img
+                                        <img loading="lazy"
                                             src={getImageURL(
                                                 item?.template_fields?.image
                                                     ?.src ||

@@ -22,7 +22,7 @@ export const PrimePageDownloadCenter = ({ data = {}, slug = "download" }) => {
                         className="download__wp_inner img-fluid bg_img"
                         style={{
                             backgroundImage: `url(${getImageURL(
-                                bg_image?.src
+                                bg_image?.src,
                             )})`,
                             backgroundSize: "cover",
                             backgroundPosition: "50% 50%",
@@ -46,7 +46,7 @@ export const PrimePageDownloadCenter = ({ data = {}, slug = "download" }) => {
                                                 <a
                                                     className="app_btn d-inline-flex"
                                                     {...getLinkProps(
-                                                        list[0]?.link
+                                                        list[0]?.link,
                                                     )}
                                                 >
                                                     <div className="icon_wrap">
@@ -54,7 +54,7 @@ export const PrimePageDownloadCenter = ({ data = {}, slug = "download" }) => {
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 list[0]?.icon
-                                                                    ?.src
+                                                                    ?.src,
                                                             )}
                                                             alt={
                                                                 list[0]?.icon
@@ -76,14 +76,14 @@ export const PrimePageDownloadCenter = ({ data = {}, slug = "download" }) => {
                                                 <a
                                                     className="app_btn d-inline-flex"
                                                     {...getLinkProps(
-                                                        list[1]?.link
+                                                        list[1]?.link,
                                                     )}
                                                 >
                                                     <div className="icon_wrap">
                                                         <img
                                                             src={getImageURL(
                                                                 list[1]?.icon
-                                                                    ?.src
+                                                                    ?.src,
                                                             )}
                                                             alt={
                                                                 list[1]?.icon

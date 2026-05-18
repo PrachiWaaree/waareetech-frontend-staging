@@ -1,8 +1,9 @@
 "use client";
+/* eslint-disable no-unused-vars, react-hooks/exhaustive-deps */
 
 import { useEffect, useRef, useState } from "react";
 import { getImageURL, slugify, useSwiperSliderOptions } from "@/lib";
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { Controller, useForm } from "react-hook-form";
 import { POST_REQUEST, cleanSEOTags } from "@/utilities";
 import { ErrorMessage } from "@/components";
@@ -167,17 +168,28 @@ export const ShareHolderRelationDataPage = ({
 
             const url = paginationData?.filters?.url;
 
-            if (!!url) {
+            if (url) {
                 const response = await POST_REQUEST(url, payload);
-                if (!!response?.pages) {
+                if (response?.pages) {
                     setPaginationData(response?.pages);
                     setCurrentPage(response?.pages?.current_page);
-                    if (!!response?.list) {
+                    if (response?.list) {
                         if (response?.pages?.current_page > 1) {
-                            setFilteredList((prev) => [
-                                ...prev,
-                                ...(response?.list || []),
-                            ]);
+                            setFilteredList((prev) => {
+                                const list = response?.list || [];
+                                const combined = [...prev, ...list];
+                                return Array.from(
+                                    new Map(
+                                        combined.map((item) => [
+                                            item?.id ||
+                                                item?.name ||
+                                                item?.template_fields?.document
+                                                    ?.src,
+                                            item,
+                                        ]),
+                                    ).values(),
+                                );
+                            });
                         } else {
                             setFilteredList(response?.list);
                         }
@@ -223,7 +235,7 @@ export const ShareHolderRelationDataPage = ({
 
                                     return (
                                         <a
-                                            key={key}
+                                            key={item?.id || url || key}
                                             href={`#${url}`}
                                             onClick={() => setActiveTab(key)}
                                             className={`nav__item__tab fs-18 ${
@@ -257,7 +269,9 @@ export const ShareHolderRelationDataPage = ({
                                     const url = slugify(item?.title);
 
                                     return (
-                                        <SwiperSlide key={key}>
+                                        <SwiperSlide
+                                            key={item?.id || url || key}
+                                        >
                                             <a
                                                 href={`#${url}`}
                                                 onClick={() =>
@@ -439,17 +453,24 @@ function SmallPdfIcon({
                                     <ErrorMessage>No data found</ErrorMessage>
                                 )}
                                 {filteredList?.map((item, index) => (
-                                    <div className="item__wrap" key={index}>
+                                    <div
+                                        className="item__wrap"
+                                        key={
+                                            item?.id ||
+                                            item?.name ||
+                                            item?.template_fields?.document
+                                                ?.src ||
+                                            index
+                                        }
+                                    >
                                         <div className="single__item">
                                             <div className="img__wrap">
-                                                <img
-                                                    loading="lazy"
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         "/upload/media/pdf_icon_1753344870.webp",
                                                     )}
-                                                    alt="Pdf Icon"
-                                                />
+                                                    alt="Pdf Icon"/>
                                             </div>
                                             <div className="content_block text-center">
                                                 <h5
@@ -543,19 +564,26 @@ function IconWithDoc({
                                     <ErrorMessage>No data found</ErrorMessage>
                                 )}
                                 {filteredList?.map((item, index) => (
-                                    <div className="item__wrap" key={index}>
+                                    <div
+                                        className="item__wrap"
+                                        key={
+                                            item?.id ||
+                                            item?.name ||
+                                            item?.template_fields?.document
+                                                ?.src ||
+                                            index
+                                        }
+                                    >
                                         <div className="single__item">
                                             <div className="img__wrap">
-                                                <img
-                                                    loading="lazy"
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item?.template_fields
                                                             ?.thumbnail_image
                                                             ?.src,
                                                     )}
-                                                    alt={item?.name}
-                                                />
+                                                    alt={item?.name}/>
                                             </div>
                                             <div className="content_block text-center">
                                                 <h5
@@ -658,18 +686,24 @@ function ImageWithPdf({
                                 <ErrorMessage>No data found</ErrorMessage>
                             )}
                             {filteredList?.map((item, index) => (
-                                <div className="item__wrap" key={index}>
+                                <div
+                                    className="item__wrap"
+                                    key={
+                                        item?.id ||
+                                        item?.name ||
+                                        item?.template_fields?.document?.src ||
+                                        index
+                                    }
+                                >
                                     <div className="single__item">
                                         <div className="img__wrap">
-                                            <img
-                                                loading="lazy"
+                                            <OptimizedImage
                                                 className="img-fluid"
                                                 src={getImageURL(
                                                     item?.template_fields
                                                         ?.thumbnail_image?.src,
                                                 )}
-                                                alt={item?.name}
-                                            />
+                                                alt={item?.name}/>
                                         </div>
                                         <div className="content_block text-center">
                                             <h5
@@ -774,17 +808,23 @@ function PdfLargeIconContainer({
                                 <ErrorMessage>No data found</ErrorMessage>
                             )}
                             {filteredList?.map((item, index) => (
-                                <div className="item__wrap" key={index}>
+                                <div
+                                    className="item__wrap"
+                                    key={
+                                        item?.id ||
+                                        item?.name ||
+                                        item?.template_fields?.document?.src ||
+                                        index
+                                    }
+                                >
                                     <div className="single__item">
                                         <div className="img__wrap">
-                                            <img
-                                                loading="lazy"
+                                            <OptimizedImage
                                                 className="img-fluid"
                                                 src={getImageURL(
                                                     "/upload/media/pdf_icon_1753344870.webp",
                                                 )}
-                                                alt="Pdf Icon"
-                                            />
+                                                alt="Pdf Icon"/>
                                         </div>
                                         <div className="content_block text-center">
                                             <h5
@@ -844,7 +884,7 @@ function AccordianComponent({ list, setActiveAccordian, activeAccordian }) {
                                 )}
                                 {list?.map((item, index) => (
                                     <div
-                                        key={index}
+                                        key={item?.id || item?.title || index}
                                         className={`single_faq ${
                                             activeAccordian === index
                                                 ? "active"

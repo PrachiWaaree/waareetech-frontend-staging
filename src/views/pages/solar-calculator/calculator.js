@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { useState } from "react";
-import { getImageURL, useSwiperSliderOptions } from "@/lib";
+import { getAbsoluteURL, getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { POST_REQUEST } from "@/utilities";
+import { cleanSEOTags, POST_REQUEST } from "@/utilities";
 
 // API function
 const submitCalculatorData = async (calculatorId, fields) => {
@@ -93,6 +93,7 @@ export const SolarPageCalculatorSection = ({
         setValidationErrors({});
 
         const card = cards[index];
+
         if (card?.calculator?.fields) {
             const initialValues = {};
             card.calculator.fields.forEach((section) => {
@@ -176,9 +177,30 @@ export const SolarPageCalculatorSection = ({
 
         setIsCalculating(true);
         try {
+            const apiValues = { ...formValues };
+
+            let siteLocationField = null;
+            selectedCard.calculator.fields.forEach((section) => {
+                section.fields.forEach((field) => {
+                    const fieldData = field.text || field.options;
+                    if (fieldData?.field_key === "site_location") {
+                        siteLocationField = fieldData;
+                    }
+                });
+            });
+
+            if (siteLocationField && apiValues.site_location) {
+                const selectedOption = siteLocationField.options?.find(
+                    (opt) => opt.label === apiValues.site_location,
+                );
+                if (selectedOption) {
+                    apiValues.site_location = selectedOption.value;
+                }
+            }
+
             const response = await submitCalculatorData(
                 selectedCard.calculator.id,
-                formValues
+                apiValues,
             );
 
             if (response.status) {
@@ -198,6 +220,7 @@ export const SolarPageCalculatorSection = ({
         if (!calculator) return null;
 
         let siteLocationField = null;
+
         let areaField = null;
         let monthlyElectricityField = null;
 
@@ -229,7 +252,7 @@ export const SolarPageCalculatorSection = ({
                             onChange={(e) =>
                                 handleInputChange(
                                     siteLocationField.field_key,
-                                    parseFloat(e.target.value)
+                                    e.target.value,
                                 )
                             }
                             style={{
@@ -245,7 +268,7 @@ export const SolarPageCalculatorSection = ({
                         >
                             <option value="">Select Location</option>
                             {siteLocationField.options?.map((option, index) => (
-                                <option key={index} value={option.value}>
+                                <option key={index} value={option.label}>
                                     {option.label}
                                 </option>
                             ))}
@@ -275,7 +298,7 @@ export const SolarPageCalculatorSection = ({
                                 onChange={(e) =>
                                     handleInputChange(
                                         areaField.field_key,
-                                        e.target.value
+                                        e.target.value,
                                     )
                                 }
                                 style={{
@@ -325,7 +348,7 @@ export const SolarPageCalculatorSection = ({
                                 onChange={(e) =>
                                     handleInputChange(
                                         monthlyElectricityField.field_key,
-                                        e.target.value
+                                        e.target.value,
                                     )
                                 }
                                 style={{
@@ -438,24 +461,25 @@ export const SolarPageCalculatorSection = ({
                                                                 <h4
                                                                     className="heading"
                                                                     dangerouslySetInnerHTML={{
-                                                                        __html: item?.title,
+                                                                        __html: cleanSEOTags(
+                                                                            item?.title,
+                                                                        ),
                                                                     }}
                                                                 />
                                                             </div>
                                                         </div>
                                                         <div className="bottom__info">
-                                                            <img
+                                                            <OptimizedImage
                                                                 className="img-fluid"
                                                                 src={getImageURL(
                                                                     item?.image
-                                                                        ?.src
+                                                                        ?.src,
                                                                 )}
                                                                 alt={
                                                                     item?.image
                                                                         ?.alt ||
                                                                     ""
-                                                                }
-                                                            />
+                                                                }/>
                                                         </div>
                                                     </a>
                                                 </div>
@@ -476,7 +500,7 @@ export const SolarPageCalculatorSection = ({
                             <h2
                                 className="fs-48 fw-300 text-center"
                                 dangerouslySetInnerHTML={{
-                                    __html: selectedCard.title,
+                                    __html: cleanSEOTags(selectedCard.title),
                                 }}
                             />
                         </div>
@@ -489,6 +513,7 @@ export const SolarPageCalculatorSection = ({
                                         </div>
                                         <div className="form_location_btn">
                                             <Button
+                                                role="button"
                                                 label={
                                                     isCalculating
                                                         ? "Calculating..."
@@ -501,12 +526,11 @@ export const SolarPageCalculatorSection = ({
                                     </form>
                                 </div>
                                 <div className="location_form_bg">
-                                    <img
+                                    <OptimizedImage
                                         src={getImageURL(
-                                            selectedCard?.image?.src
+                                            selectedCard?.image?.src,
                                         )}
-                                        alt={selectedCard?.image?.alt || ""}
-                                    />
+                                        alt={selectedCard?.image?.alt || ""}/>
                                 </div>
                             </div>
 
@@ -537,26 +561,25 @@ export const SolarPageCalculatorSection = ({
                                                                       calculationResults[
                                                                           mapping
                                                                               .key
-                                                                      ]
+                                                                      ],
                                                                   )
                                                                 : getDisplayValue(
                                                                       mapping.key,
-                                                                      0
+                                                                      0,
                                                                   )
                                                         }
                                                         readOnly
                                                     />
                                                 </div>
-                                            )
+                                            ),
                                         )}
                                     </div>
                                     <div className="solor_system_bg">
-                                        <img
+                                        <OptimizedImage
                                             src={getImageURL(
-                                                "/upload/media/solor_system_bg_1754041898.png"
+                                                "/upload/media/solor_system_bg_1754041898.png",
                                             )}
-                                            alt=""
-                                        />
+                                            alt=""/>
                                     </div>
                                 </div>
                             </div>
@@ -565,7 +588,7 @@ export const SolarPageCalculatorSection = ({
                         <div className="btn-group text-center">
                             <Button
                                 label={button?.title}
-                                href={getButtonHref(button)}
+                                href={getAbsoluteURL(getButtonHref(button))}
                                 target={
                                     button?.open_new_tab === "no"
                                         ? "_blank"
@@ -593,6 +616,7 @@ export const SolarPageCalculatorSection = ({
                         </div>
                         <div className="btn-group text-center">
                             <Button
+                                role="button"
                                 label="Back to Options"
                                 onClick={() => {
                                     setSelectedIndex(null);

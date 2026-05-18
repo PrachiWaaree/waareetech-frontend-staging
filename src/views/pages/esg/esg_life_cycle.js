@@ -1,22 +1,21 @@
 "use client";
 
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 
-export const EsgLifeCyle = ({ data = {}, slug = "esg_life_cycle" }) => {
+export const EsgLifeCyle = ({ data = {} }) => {
     const { heading, description, document_list, image } = data;
 
     return (
-        <section className="life_cycle_sec" id={slug}>
+        <section className="life_cycle_sec">
             <div className="custom-container">
                 <div className="life_cycle_inner row d-flex">
                     <div className="col-12 col-md-12 col-lg-6 col-xl-6">
                         <div className="life_cycle_left">
                             <div className="life_cycle_img">
-                                <img
+                                <OptimizedImage
                                     src={getImageURL(image?.[0]?.src)}
-                                    alt=""
-                                />
+                                    alt=""/>
                             </div>
                         </div>
                     </div>
@@ -44,12 +43,11 @@ export const EsgLifeCyle = ({ data = {}, slug = "esg_life_cycle" }) => {
                                         key={index}
                                     >
                                         <div className="life_cycle_pdf_icon">
-                                            <img
+                                            <OptimizedImage
                                                 src={getImageURL(
                                                     "https://waaree-rtl.devsproject.com/upload/media/pdf_icon_1754311164.svg"
                                                 )}
-                                                alt="pdf"
-                                            />
+                                                alt="pdf"/>
                                         </div>
                                         <div className="btn-group">
                                             <Button

@@ -1,10 +1,10 @@
 "use client";
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
-export const WhyRtlPageVision = ({ data = {}, slug = "vision_mission" }) => {
+export const WhyRtlPageVision = ({ data = {}, slug="vision_mission" }) => {
     const { list = [] } = data;
-    console.log(data, "...ddda");
 
     return (
         <>
@@ -24,7 +24,7 @@ export const WhyRtlPageVision = ({ data = {}, slug = "vision_mission" }) => {
                                         <div className="item__wrap">
                                             <div className="single__item">
                                                 <div className="img__wrap">
-                                                    <img
+                                                    <OptimizedImage
                                                         src={
                                                             image?.src
                                                                 ? getImageURL(
@@ -32,8 +32,7 @@ export const WhyRtlPageVision = ({ data = {}, slug = "vision_mission" }) => {
                                                                   )
                                                                 : ""
                                                         }
-                                                        alt={image?.alt || ""}
-                                                    />
+                                                        alt={image?.alt || ""}/>
                                                 </div>
                                                 <div className="content_block text-white">
                                                     <h2

@@ -14,6 +14,32 @@ export const PartnerPagetestimonials = ({
     const videoRefs = useRef([]);
     const [playingIndex, setPlayingIndex] = useState(null);
 
+    const { options } = useSwiperSliderOptions({
+        clickable: true,
+        slidesPerView: 1,
+        spaceBetween: 16,
+        modules: [Navigation],
+        loop: true,
+        navigation: {
+            prevEl: ".prev-btn-partner-testimonial",
+            nextEl: ".next-btn-partner-testimonial",
+        },
+        breakpoints: {
+            320: {
+                slidesPerView: 1,
+            },
+            600: {
+                slidesPerView: 1,
+            },
+            992: {
+                slidesPerView: 1,
+            },
+            1200: {
+                slidesPerView: 1,
+            },
+        },
+    });
+
     const handleVideoClick = (idx) => {
         const ref = videoRefs.current[idx];
         if (!ref) return;
@@ -42,32 +68,6 @@ export const PartnerPagetestimonials = ({
             setPlayingIndex(null);
         }
     };
-
-    const { options } = useSwiperSliderOptions({
-        clickable: true,
-        slidesPerView: 1,
-        spaceBetween: 16,
-        modules: [Navigation],
-        loop: true,
-        navigation: {
-            prevEl: ".prev-btn-partner-testimonial",
-            nextEl: ".next-btn-partner-testimonial",
-        },
-        breakpoints: {
-            320: {
-                slidesPerView: 1,
-            },
-            600: {
-                slidesPerView: 1,
-            },
-            992: {
-                slidesPerView: 1,
-            },
-            1200: {
-                slidesPerView: 1,
-            },
-        },
-    });
 
     if (
         !heading ||

@@ -1,4 +1,6 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";
 
@@ -60,11 +62,10 @@ export const LeadershipPageFounder = ({ data = {}, slug = "founder" }) => {
                                 <div className="section_header">
                                     {icon?.src && (
                                         <div className="icon_wrap">
-                                            <img
+                                            <OptimizedImage
                                                 className="img-fluid"
                                                 src={getImageURL(icon?.src)}
-                                                alt={icon?.alt || ""}
-                                            />
+                                                alt={icon?.alt || ""}/>
                                         </div>
                                     )}
                                     {title && (
@@ -119,11 +120,10 @@ export const LeadershipPageFounder = ({ data = {}, slug = "founder" }) => {
                         {image?.src && (
                             <div className="col-12 col-lg-6 col-xl">
                                 <div className="founder__img">
-                                    <img
+                                    <OptimizedImage
                                         className="img-fluid"
                                         src={getImageURL(image?.src)}
-                                        alt={image?.alt || ""}
-                                    />
+                                        alt={image?.alt || ""}/>
                                 </div>
                             </div>
                         )}

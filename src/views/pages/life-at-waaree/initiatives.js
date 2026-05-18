@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 import { EffectCoverflow, Navigation } from "swiper/modules";
 
@@ -33,13 +34,13 @@ export const LifeAtWaareeHrInitiatives = ({
 }) => {
     const { title, hr_details = [] } = data || {};
 
-    if (!title && (!hr_details || hr_details.length === 0)) {
-        return null;
-    }
-
     const sliderRef = useRef(null);
     const [mainSwiper, setMainSwiper] = useState(null);
     const [activeIndex, setActiveIndex] = useState(0);
+
+    if (!title && (!hr_details || hr_details.length === 0)) {
+        return null;
+    }
 
     const goPrev = () => {
         if (mainSwiper) mainSwiper.slidePrev();
@@ -93,7 +94,7 @@ export const LifeAtWaareeHrInitiatives = ({
                                                                 <div className="item__wrap">
                                                                     <div className="single__item">
                                                                         <div className="img__wrap">
-                                                                            <img
+                                                                            <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
                                                                                     item

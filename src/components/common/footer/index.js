@@ -1,5 +1,14 @@
 "use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
+import {
+    clearNonEssentialCookies,
+    getCookieConsentStatus,
+    setCookieConsentStatus,
+} from "@/utilities/cookie-consent";
+
 
 export const CommonFooter = ({ data = {} }) => {
     const {
@@ -9,11 +18,35 @@ export const CommonFooter = ({ data = {} }) => {
         email,
         address,
         logo,
-        icon,
         ["social-link"]: socialLinks = [],
         terms_conditions,
         privacy_policy,
     } = data;
+
+    const [showCookieBanner, setShowCookieBanner] = useState(false);
+
+    useEffect(() => {
+        const status = getCookieConsentStatus();
+        if (!status) {
+            setShowCookieBanner(true);
+        }
+    }, []);
+
+    const handleAcceptCookies = () => {
+        setCookieConsentStatus("accepted");
+        setShowCookieBanner(false);
+    };
+
+    const handleRejectCookies = () => {
+        clearNonEssentialCookies();
+        setCookieConsentStatus("rejected");
+        setShowCookieBanner(false);
+    };
+
+    const handleCloseBanner = () => {
+        handleRejectCookies();
+    };
+
 
     function resolveLinkProps(link) {
         if (!link) {
@@ -49,16 +82,16 @@ export const CommonFooter = ({ data = {} }) => {
             <footer className="footer">
                 <div className="custom-container">
                     <div className="row footer-row">
-                        <div className="col col-12 col-md-12 col-lg-3 col-xl-3 footer-left-col">
+                        <div className="col col-12 col-md-12 col-lg-3 col-xl-5 footer-left-col">
                             <div className="footer_company_info">
                                 <div className="footer_logo">
-                                    <a href="/">
-                                        <img
+                                    <Link href="/">
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(logo?.src)}
                                             alt={logo?.alt || "Waare RTL"}
                                         />
-                                    </a>
+                                    </Link>
                                 </div>
                                 <div className="footer_bottom">
                                     <div className="address">
@@ -102,39 +135,6 @@ export const CommonFooter = ({ data = {} }) => {
                             </div>
                         </div>
 
-                        {/* {list.map((section, idx) => (
-                            <div
-                                className="col col-6 col-sm-4 col-md col-lg-auto col-xl"
-                                key={section.title || idx}
-                            >
-                                <div className="footer__nav">
-                                    {section.title && (
-                                        <h5 className="h5 heading text-white fs-18 fw-500">
-                                            {section.title}
-                                        </h5>
-                                    )}
-                                    {Array.isArray(section.list) && (
-                                        <ul className="footer_top_menu">
-                                            {section.list.map((item, i) => (
-                                                <li
-                                                    className=""
-                                                    key={item.title || i}
-                                                >
-                                                    <a
-                                                        {...getLinkProps(
-                                                            item.link
-                                                        )}
-                                                    >
-                                                        {item?.title}
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            </div>
-                        ))} */}
-
                         {Array.isArray(list) &&
                             list.map((item, index) => (
                                 <div
@@ -159,17 +159,26 @@ export const CommonFooter = ({ data = {} }) => {
                                                             resolveLinkProps(
                                                                 link
                                                             );
+                                                        const isInternal = link?.url_type === "internal";
                                                         return (
                                                             <li key={idx}>
-                                                                <a
-                                                                    href={href}
-                                                                    target={
-                                                                        target
-                                                                    }
-                                                                    rel={rel}
-                                                                >
-                                                                    {title}
-                                                                </a>
+                                                                {isInternal ? (
+                                                                    <Link
+                                                                        href={href}
+                                                                        target={target}
+                                                                        rel={rel}
+                                                                    >
+                                                                        {title}
+                                                                    </Link>
+                                                                ) : (
+                                                                    <a
+                                                                        href={href}
+                                                                        target={target}
+                                                                        rel={rel}
+                                                                    >
+                                                                        {title}
+                                                                    </a>
+                                                                )}
                                                             </li>
                                                         );
                                                     }
@@ -183,7 +192,7 @@ export const CommonFooter = ({ data = {} }) => {
                     <div className="row align-items-center copyright__row">
                         <div className="col-12 col-md-5">
                             <div className="social__menu">
-                                <div className="heading fs-16 fw-500 text-white">
+                                <div className="heading fs-18 fw-600 text-white">
                                     Follow us on
                                 </div>
                                 <ul className="followus_menu">
@@ -199,12 +208,12 @@ export const CommonFooter = ({ data = {} }) => {
                                                         target={target}
                                                         rel={rel}
                                                     >
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 icon?.src
                                                             )}
-                                                            alt={icon?.alt}
+                                                            alt={icon?.alt || ""}
                                                         />
                                                     </a>
                                                 </li>
@@ -265,6 +274,85 @@ export const CommonFooter = ({ data = {} }) => {
                     </div>
                 </div>
             </footer>
+            {showCookieBanner && (
+                <div className="cookie-box">
+                    <button
+                        className="cookie-close"
+                        onClick={handleCloseBanner}
+                        aria-label="Close cookie banner"
+                    >
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                        >
+                            <path
+                                d="M6 6L18 18M18 6L6 18"
+                                stroke="#aaa"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                    </button>
+
+                    <div className="row cookie_row">
+                        <div className="cookie_left">
+                            <div className="cookie_img">
+                                <OptimizedImage src="/cookie-img.png" alt="cookies" />
+                            </div>
+                        </div>
+
+                        <div className="cookie_right">
+                            <div className="cookie_content">
+                                <div className="cookie_content_row">
+                                    <div className="cookie_content_left">
+                                        <h3 className="fs-28">
+                                            We use cookies
+                                        </h3>
+                                        <p>
+                                            This website uses cookies to improve
+                                            your experience, analyze traffic,
+                                            and personalize content. By clicking{" "}
+                                            <strong>&quot;Accept&quot;</strong>, you agree
+                                            to our use of cookies.{" "}
+                                            <span>
+                                                <Link
+                                                    className="primary_text_btn"
+                                                    href="/privacy-policy"
+                                                >
+                                                    Privacy Policy
+                                                </Link>
+                                            </span>
+                                        </p>
+                                    </div>
+
+                                    <div className="cookie_content_right">
+                                        <div className="cookie-buttons">
+                                            <button
+                                                className="primary_btn accept-btn"
+                                                onClick={handleAcceptCookies}
+                                            >
+                                                <span className="btn_text">
+                                                    Accept All
+                                                </span>
+                                            </button>
+
+                                            <button
+                                                className="primary_btn reject-btn"
+                                                onClick={handleRejectCookies}
+                                            >
+                                                Reject Cookies
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </>
+
     );
 };

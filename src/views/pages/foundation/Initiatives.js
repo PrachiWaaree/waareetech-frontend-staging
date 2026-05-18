@@ -1,22 +1,22 @@
 "use client";
 
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Controller } from "swiper/modules";
 //
-import { Button } from "@/components";
+import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
-import { cleanSEOTags } from "@/utilities";
 
 export const FoundationPageInitiatives = ({
     data = {},
     slug = "foundation_initiatives",
 }) => {
-    const { initiatives, description, heading, parent_class, section_id } =
-        data;
+    const { initiatives, description, heading, parent_class } = data;
+    const [isLocked, setIsLocked] = useState(false);
 
     const {
-        prevSlide,
         nextSlide,
+        prevSlide,
         options: imagesSliderOptions,
     } = useSwiperSliderOptions({
         modules: [EffectCoverflow, Controller],
@@ -55,7 +55,7 @@ export const FoundationPageInitiatives = ({
     return (
         <>
             <section
-                className={`ongoing__section ${parent_class || ""}`}
+                className={`ongoing__section esg_ongoing_rtl ${parent_class}`}
                 id={slug}
             >
                 <div className="circle lg__circle" />
@@ -86,126 +86,106 @@ export const FoundationPageInitiatives = ({
                         <div className="col-12 col-md-10 col-lg-10 col-xl-10">
                             <div className="ongoing__wrapper">
                                 <div className="ongoing__slider">
-                                    <Swiper {...imagesSliderOptions}>
+                                    <Swiper
+                                        {...imagesSliderOptions}
+                                        onSwiper={(swiper) => {
+                                            setIsLocked(swiper.isLocked);
+                                        }}
+                                        onSlideChange={(swiper) => {
+                                            setIsLocked(swiper.isLocked);
+                                        }}
+                                        {...imagesSliderOptions}
+                                    >
                                         {initiatives?.map((item, index) => (
                                             <SwiperSlide key={index}>
                                                 <div className="single__item">
                                                     <div className="img__wrap">
-                                                        <img
+                                                        <OptimizedImage
                                                             className="img-fluid"
                                                             src={getImageURL(
-                                                                item?.image
-                                                                    ?.src,
+                                                                item?.image?.src
                                                             )}
                                                             alt={
                                                                 item?.image?.alt
-                                                            }
-                                                        />
+                                                            }/>
                                                     </div>
-                                                    {item?.description && (
+                                                    {item?.description?.trim() && (
                                                         <div className="award__content theme-gradient-1 text-center">
                                                             <h4
                                                                 className="heading fs-28 fw-400 text-white"
                                                                 dangerouslySetInnerHTML={{
-                                                                    __html: cleanSEOTags(
-                                                                        item?.description,
-                                                                    ),
+                                                                    __html: item.description,
                                                                 }}
                                                             />
                                                         </div>
                                                     )}
-                                                    {!!item?.cta &&
-                                                        !!item?.cta?.title && (
-                                                            <div className="ongoing_focus_action text-center">
-                                                                <Button
-                                                                    label={
-                                                                        item
-                                                                            ?.cta
-                                                                            ?.title ||
-                                                                        "Learn More"
-                                                                    }
-                                                                    href={
-                                                                        item
-                                                                            ?.cta
-                                                                            ?.url ||
-                                                                        "#!"
-                                                                    }
-                                                                    onClick={(
-                                                                        e,
-                                                                    ) => {
-                                                                        e.preventDefault();
-                                                                    }}
-                                                                />
-                                                            </div>
-                                                        )}
                                                 </div>
                                             </SwiperSlide>
                                         ))}
                                     </Swiper>
                                 </div>
                             </div>
-                            <ul className="ongoing__slider_btn">
-                                <li
-                                    className="prev-btn-ongoing"
-                                    onClick={() => {
-                                        prevSlide();
-                                    }}
-                                >
-                                    <svg
-                                        width={87}
-                                        height={87}
-                                        viewBox="0 0 87 87"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
+                            {!isLocked && (
+                                <ul className="ongoing__slider_btn">
+                                    <li
+                                        className="prev-btn-ongoing"
+                                        onClick={() => {
+                                            prevSlide();
+                                        }}
                                     >
-                                        <rect
-                                            x={-0.896552}
-                                            y={0.896552}
-                                            width={76.2069}
-                                            height={76.2069}
-                                            rx="38.1034"
-                                            transform="matrix(-1 0 0 1 80.7069 4.5)"
-                                            stroke="#0DB02B"
-                                            strokeWidth={1.7931}
-                                        />
-                                        <path
-                                            d="M60.9824 43.0517C61.4776 43.0517 61.879 43.4531 61.879 43.9482C61.879 44.4434 61.4776 44.8448 60.9824 44.8448V43.9482V43.0517ZM25.3715 44.5822C25.0213 44.2321 25.0213 43.6644 25.3715 43.3143L31.0771 37.6087C31.4272 37.2585 31.9949 37.2585 32.345 37.6087C32.6951 37.9588 32.6951 38.5265 32.345 38.8766L27.2733 43.9482L32.345 49.0199C32.6951 49.37 32.6951 49.9377 32.345 50.2878C31.9949 50.6379 31.4272 50.6379 31.0771 50.2878L25.3715 44.5822ZM60.9824 43.9482V44.8448H26.0054V43.9482V43.0517H60.9824V43.9482Z"
-                                            fill="#0DB02B"
-                                        />
-                                    </svg>
-                                </li>
-                                <li
-                                    className="next-btn-ongoing"
-                                    onClick={() => {
-                                        nextSlide();
-                                    }}
-                                >
-                                    <svg
-                                        width={87}
-                                        height={87}
-                                        viewBox="0 0 87 87"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
+                                        <svg
+                                            width={87}
+                                            height={87}
+                                            viewBox="0 0 87 87"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <rect
+                                                x={-1}
+                                                y={1}
+                                                width={85}
+                                                height={85}
+                                                rx="42.5"
+                                                transform="matrix(-1 0 0 1 85 0)"
+                                                stroke="#0DB02B"
+                                                strokeWidth={2}
+                                            />
+                                            <path
+                                                d="M62.9744 42.0003C63.5265 41.9862 63.9855 42.4223 63.9997 42.9744C64.0138 43.5265 63.5777 43.9855 63.0256 43.9997L62.9744 42.0003ZM23.3112 44.725C22.9108 44.3446 22.8946 43.7117 23.275 43.3113L29.4737 36.7863C29.8541 36.3858 30.4871 36.3696 30.8875 36.75C31.2879 37.1304 31.3041 37.7633 30.9237 38.1638L25.4138 43.9637L31.2137 49.4737C31.6142 49.8541 31.6304 50.4871 31.25 50.8875C30.8696 51.2879 30.2367 51.3041 29.8362 50.9237L23.3112 44.725ZM63 43L63.0256 43.9997L24.0256 44.9997L24 44L23.9744 43.0003L62.9744 42.0003L63 43Z"
+                                                fill="#0DB02B"
+                                            />
+                                        </svg>
+                                    </li>
+                                    <li
+                                        className="next-btn-ongoing"
+                                        onClick={nextSlide}
                                     >
-                                        <rect
-                                            x={5.39655}
-                                            y={5.39655}
-                                            width={76.2069}
-                                            height={76.2069}
-                                            rx="38.1034"
-                                            stroke="#0DB02B"
-                                            strokeWidth={1.7931}
-                                        />
-                                        <path
-                                            d="M26.0176 43.0517C25.5224 43.0517 25.121 43.4531 25.121 43.9482C25.121 44.4434 25.5224 44.8448 26.0176 44.8448V43.9482V43.0517ZM61.6285 44.5822C61.9787 44.2321 61.9787 43.6644 61.6285 43.3143L55.9229 37.6087C55.5728 37.2585 55.0051 37.2585 54.655 37.6087C54.3049 37.9588 54.3049 38.5265 54.655 38.8766L59.7267 43.9482L54.655 49.0199C54.3049 49.37 54.3049 49.9377 54.655 50.2878C55.0051 50.6379 55.5728 50.6379 55.9229 50.2878L61.6285 44.5822ZM26.0176 43.9482V44.8448H60.9946V43.9482V43.0517H26.0176V43.9482Z"
-                                            fill="#0DB02B"
-                                        />
-                                    </svg>
-                                </li>
-                            </ul>
+                                        <svg
+                                            width={87}
+                                            height={87}
+                                            viewBox="0 0 87 87"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <rect
+                                                x={1}
+                                                y={1}
+                                                width={85}
+                                                height={85}
+                                                rx="42.5"
+                                                stroke="#0DB02B"
+                                                strokeWidth={2}
+                                            />
+                                            <path
+                                                d="M24.0256 42.0003C23.4735 41.9862 23.0145 42.4223 23.0003 42.9744C22.9862 43.5265 23.4223 43.9855 23.9744 43.9997L24.0256 42.0003ZM63.6888 44.725C64.0892 44.3446 64.1054 43.7117 63.725 43.3113L57.5263 36.7863C57.1459 36.3858 56.5129 36.3696 56.1125 36.75C55.7121 37.1304 55.6959 37.7633 56.0763 38.1638L61.5862 43.9637L55.7863 49.4737C55.3858 49.8541 55.3696 50.4871 55.75 50.8875C56.1304 51.2879 56.7633 51.3041 57.1638 50.9237L63.6888 44.725ZM24 43L23.9744 43.9997L62.9744 44.9997L63 44L63.0256 43.0003L24.0256 42.0003L24 43Z"
+                                                fill="#0DB02B"
+                                            />
+                                        </svg>
+                                    </li>
+                                </ul>
+                            )}
                         </div>
-
-                        {/* <div className="ongoing_focus_action text-center">
+                        <div className="ongoing_focus_action text-center">
                             <Button
                                 label={
                                     initiatives?.[0]?.cta?.title || "Learn More"
@@ -215,7 +195,7 @@ export const FoundationPageInitiatives = ({
                                     e.preventDefault();
                                 }}
                             />
-                        </div> */}
+                        </div>
                     </div>
                 </div>
             </section>

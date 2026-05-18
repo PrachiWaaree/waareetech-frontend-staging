@@ -2,6 +2,7 @@
 
 import { openLink } from "@/lib";
 import { useRef, useEffect } from "react";
+import Link from "next/link";
 
 export const Button = ({
     label = "",
@@ -45,7 +46,7 @@ export const Button = ({
         };
     }, []);
 
-    if (!!href) {
+    if (href) {
         return (
             <a
                 href={
@@ -61,9 +62,8 @@ export const Button = ({
                 target={openNewTab ? "_blank" : "_self"}
                 ref={buttonRef}
                 onClick={(e) => {
-                    e.preventDefault();
-
-                    if (!!href) {
+                    if (href?.startsWith("#")) {
+                        e.preventDefault();
                         openLink(href, null, false, openNewTab);
                     }
                 }}
@@ -89,7 +89,7 @@ export const Button = ({
     }
 };
 
-const RenderComponent = ({ label, arrowRef, textRef, ...other }) => {
+const RenderComponent = ({ label, arrowRef, textRef }) => {
     return (
         <>
             <span className="btn_icon" ref={arrowRef}>

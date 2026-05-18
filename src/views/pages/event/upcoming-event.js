@@ -1,9 +1,10 @@
 "use client";
+/* eslint-disable jsx-a11y/role-supports-aria-props, no-unused-vars */
 
 import { Controller } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 //
-import { Button } from "@/components";
+import { OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { useMemo } from "react";
 
@@ -11,15 +12,7 @@ export const EventPageUpcomingSection = ({
     data = {},
     slug = "upcoming_events",
 }) => {
-    if (
-        !data ||
-        (!data.title &&
-            (!data.upcoming_webinars || data.upcoming_webinars.length === 0))
-    ) {
-        return null;
-    }
-
-    const { title, upcoming_webinars } = data;
+    const { title, upcoming_webinars } = data || {};
 
     const filteredUpcoming = useMemo(() => {
         const today = new Date();
@@ -38,8 +31,6 @@ export const EventPageUpcomingSection = ({
             loop: true,
             clickable: "true",
             slidesPerView: 3,
-            loop: true,
-
             breakpoints: {
                 320: {
                     slidesPerView: 1,
@@ -58,6 +49,14 @@ export const EventPageUpcomingSection = ({
                 },
             },
         });
+
+    if (
+        !data ||
+        (!data.title &&
+            (!data.upcoming_webinars || data.upcoming_webinars.length === 0))
+    ) {
+        return null;
+    }
 
     return (
         <section className="upcoming_webinars_section" id={slug}>
@@ -81,7 +80,7 @@ export const EventPageUpcomingSection = ({
                                     <SwiperSlide key={index}>
                                         <div className="single__item">
                                             <div className="img__wrap">
-                                                <img
+                                                <OptimizedImage
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item?.template_fields

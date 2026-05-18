@@ -1,9 +1,11 @@
 "use client";
+/* eslint-disable no-unused-vars */
+import { OptimizedImage } from "@/components";
 
 import { getImageURL, openLink, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 export const CsrPageTeam = ({ data = {}, slug = "csr_teams" }) => {
     const { title, description, parent_class, teams = [] } = data;
@@ -81,7 +83,7 @@ export const CsrPageTeam = ({ data = {}, slug = "csr_teams" }) => {
             </div>
 
             <div className="custom-container">
-                <div className="item__tab_data tab-active" data-id="executive">
+                <div class="item__tab_data tab-active" data-id="executive">
                     <div className="team__slider_wrap">
                         <div className="row justify-content-center">
                             <div className="col-12 col-xl-10">
@@ -113,7 +115,7 @@ export const CsrPageTeam = ({ data = {}, slug = "csr_teams" }) => {
                                                         <div className="img__bg" />
                                                         <div className="img__wrap">
                                                             {memberImage && (
-                                                                <img
+                                                                <OptimizedImage
                                                                     className="img-fluid"
                                                                     src={getImageURL(
                                                                         memberImage.src
@@ -122,8 +124,7 @@ export const CsrPageTeam = ({ data = {}, slug = "csr_teams" }) => {
                                                                         memberImage.alt ||
                                                                         name ||
                                                                         "Team member"
-                                                                    }
-                                                                />
+                                                                    }/>
                                                             )}
                                                         </div>
                                                         <div className="content__area text-center theme-gradient-1">
@@ -309,15 +310,14 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                 <div className="img__bg" />
                                 <div className="img__wrap">
                                     {memberImage?.src && (
-                                        <img
+                                        <OptimizedImage
                                             className="img-fluid"
                                             src={getImageURL(memberImage.src)}
                                             alt={
                                                 memberImage.alt ||
                                                 selectedData?.name ||
                                                 ""
-                                            }
-                                        />
+                                            }/>
                                     )}
                                 </div>
 
@@ -380,14 +380,13 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                                             }
                                                         >
                                                             <span className="btn_icon">
-                                                                <img
+                                                                <OptimizedImage
                                                                     src={getImageURL(
                                                                         iconSrc
                                                                     )}
                                                                     alt={
                                                                         iconAlt
-                                                                    }
-                                                                />
+                                                                    }/>
                                                             </span>
                                                         </a>
                                                     );
@@ -408,12 +407,11 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                                 title="LinkedIn Profile"
                                             >
                                                 <span className="btn_icon">
-                                                    <img
+                                                    <OptimizedImage
                                                         src={getImageURL(
                                                             "/upload/media/linkedin_1752821494.svg"
                                                         )}
-                                                        alt="LinkedIn"
-                                                    />
+                                                        alt="LinkedIn"/>
                                                 </span>
                                             </a>
                                         </div>

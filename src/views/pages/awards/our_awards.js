@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
@@ -12,7 +13,7 @@ export const AwardsPageOurAwards = ({ data = {}, slug = "our_awards" }) => {
             noSwiping: false,
             noSwipingClass: "img_wrap",
             spaceBetween: 16,
-            breakpoints : {
+            breakpoints: {
                 320: {
                     slidesPerView: 1,
                 },
@@ -24,9 +25,11 @@ export const AwardsPageOurAwards = ({ data = {}, slug = "our_awards" }) => {
                 },
                 1200: {
                     slidesPerView: 4,
-                },  
+                },
             },
         });
+    const totalAwards = Array.isArray(awards) ? awards.length : 0;
+    const shouldShowNavigation = totalAwards > 4;
 
     return (
         <>
@@ -54,6 +57,7 @@ export const AwardsPageOurAwards = ({ data = {}, slug = "our_awards" }) => {
                                         <div className="single__item">
                                             <div className="img__wrap">
                                                 <img
+                                                    loading="lazy"
                                                     className="img-fluid"
                                                     src={getImageURL(
                                                         item.image?.src
@@ -73,70 +77,73 @@ export const AwardsPageOurAwards = ({ data = {}, slug = "our_awards" }) => {
                                     </SwiperSlide>
                                 ))}
                             </Swiper>
-                            <ul className="award__slider_btn list-unstyled justify-content-center">
-                                <li
-                                    className="prev-btn-award"
-                                    onClick={prevSlide}
-                                >
-                                    <a
-                                        href="#!"
-                                        onClick={(e) => e.preventDefault()}
+                            {shouldShowNavigation && (
+                                <ul className="award__slider_btn list-unstyled justify-content-center">
+                                    <li
+                                        className="prev-btn-award"
+                                        onClick={prevSlide}
                                     >
-                                        <svg
-                                            width={55}
-                                            height={55}
-                                            viewBox="0 0 85 85"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
+                                        <a
+                                            href="#!"
+                                            onClick={(e) => e.preventDefault()}
                                         >
-                                            <rect
-                                                    x={5.39655}
-                                                    y={5.39655}
-                                                    width={76.2069}
-                                                    height={76.2069}
-                                                    rx="38.1034"
+                                            <svg
+                                                width={55}
+                                                height={54}
+                                                viewBox="0 0 55 54"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <rect
+                                                    x="-0.631579"
+                                                    y="0.631579"
+                                                    width="53.3546"
+                                                    height="52.7368"
+                                                    rx="26.3684"
+                                                    transform="matrix(-1 0 0 1 53.3548 0)"
                                                     stroke="#5B5B5B"
-                                                    strokeWidth={2}
+                                                    strokeWidth="1.26316"
                                                 />
                                                 <path
-                                                    d="M60.9824 43.0517C61.4776 43.0517 61.879 43.4531 61.879 43.9482C61.879 44.4434 61.4776 44.8448 60.9824 44.8448V43.9482V43.0517ZM25.3715 44.5822C25.0213 44.2321 25.0213 43.6644 25.3715 43.3143L31.0771 37.6087C31.4272 37.2585 31.9949 37.2585 32.345 37.6087C32.6951 37.9588 32.6951 38.5265 32.345 38.8766L27.2733 43.9482L32.345 49.0199C32.6951 49.37 32.6951 49.9377 32.345 50.2878C31.9949 50.6379 31.4272 50.6379 31.0771 50.2878L25.3715 44.5822ZM60.9824 43.9482V44.8448H26.0054V43.9482V43.0517H60.9824V43.9482Z"
+                                                    d="M39.6086 26.053C39.9573 26.044 40.2472 26.3194 40.2561 26.6681C40.2651 27.0168 39.9896 27.3068 39.6409 27.3157L39.6086 26.053ZM14.5582 27.7738C14.3053 27.5336 14.295 27.1338 14.5353 26.8809L18.4503 22.7599C18.6905 22.507 19.0903 22.4967 19.3432 22.737C19.5961 22.9772 19.6063 23.377 19.3661 23.6299L15.8861 27.293L19.5492 30.773C19.8021 31.0133 19.8124 31.413 19.5721 31.6659C19.3319 31.9188 18.9321 31.929 18.6792 31.6888L14.5582 27.7738ZM39.6248 26.6843L39.6409 27.3157L15.0094 27.9473L14.9932 27.3159L14.977 26.6845L39.6086 26.053L39.6248 26.6843Z"
                                                     fill="#5B5B5B"
                                                 />
-                                        </svg>
-                                    </a>
-                                </li>
-                                <li
-                                    className="next-btn-award"
-                                    onClick={nextSlide}
-                                >
-                                    <a
-                                        href="#!"
-                                        onClick={(e) => e.preventDefault()}
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <li
+                                        className="next-btn-award"
+                                        onClick={nextSlide}
                                     >
-                                        <svg
-                                            width={55}
-                                            height={55}
-                                            viewBox="0 0 85 85"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
+                                        <a
+                                            href="#!"
+                                            onClick={(e) => e.preventDefault()}
                                         >
-                                            <rect
-                                                x={5.39655}
-                                                y={5.39655}
-                                                width={76.2069}
-                                                height={76.2069}
-                                                rx="38.1034"
-                                                stroke="#0DB02B"
-                                                strokeWidth={2}
-                                            />
-                                            <path
-                                                d="M26.0176 43.0517C25.5224 43.0517 25.121 43.4531 25.121 43.9482C25.121 44.4434 25.5224 44.8448 26.0176 44.8448V43.9482V43.0517ZM61.6285 44.5822C61.9787 44.2321 61.9787 43.6644 61.6285 43.3143L55.9229 37.6087C55.5728 37.2585 55.0051 37.2585 54.655 37.6087C54.3049 37.9588 54.3049 38.5265 54.655 38.8766L59.7267 43.9482L54.655 49.0199C54.3049 49.37 54.3049 49.9377 54.655 50.2878C55.0051 50.6379 55.5728 50.6379 55.9229 50.2878L61.6285 44.5822ZM26.0176 43.9482V44.8448H60.9946V43.9482V43.0517H26.0176V43.9482Z"
-                                                fill="#0DB02B"
-                                            />
-                                        </svg>
-                                    </a>
-                                </li>
-                            </ul>
+                                            <svg
+                                                width={55}
+                                                height={54}
+                                                viewBox="0 0 55 54"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <rect
+                                                    x="1.0139"
+                                                    y="0.631579"
+                                                    width="53.3546"
+                                                    height="52.7368"
+                                                    rx="26.3684"
+                                                    stroke="#0DB02B"
+                                                    strokeWidth="1.26316"
+                                                />
+                                                <path
+                                                    d="M15.3917 26.053C15.043 26.044 14.7531 26.3194 14.7441 26.6681C14.7352 27.0168 15.0106 27.3068 15.3593 27.3157L15.3917 26.053ZM40.4421 27.7738C40.695 27.5336 40.7052 27.1338 40.465 26.8809L36.55 22.7599C36.3097 22.507 35.91 22.4967 35.6571 22.737C35.4042 22.9772 35.3939 23.377 35.6342 23.6299L39.1142 27.293L35.451 30.773C35.1981 31.0133 35.1879 31.413 35.4281 31.6659C35.6684 31.9188 36.0681 31.929 36.321 31.6888L40.4421 27.7738ZM15.3755 26.6843L15.3593 27.3157L39.9909 27.9473L40.0071 27.3159L40.0233 26.6845L15.3917 26.053L15.3755 26.6843Z"
+                                                    fill="#0DB02B"
+                                                />
+                                            </svg>
+                                        </a>
+                                    </li>
+                                </ul>
+                            )}
                         </div>
                     </div>
                 </div>

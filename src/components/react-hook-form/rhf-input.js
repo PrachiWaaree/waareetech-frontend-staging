@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars */
 
 import { Controller, useFormContext } from "react-hook-form";
 
@@ -12,7 +13,7 @@ export const RHFInput = ({
     onChange: customOnChange,
     ...other
 }) => {
-    const { control } = useFormContext();
+    const { control, setValue } = useFormContext();
     const isTextarea = component === "textarea" || component === "multiline";
 
     return (
@@ -21,11 +22,12 @@ export const RHFInput = ({
             control={control}
             render={({ field, fieldState: { error } }) => (
                 <div className="input-stack">
+                    <label htmlFor={name} className="sr-only">
+                        {name}
+                    </label>
                     {isTextarea ? (
                         <textarea
-                            className={`form-field ${className} ${
-                                error ? "error" : ""
-                            }`}
+                            className={`form-field ${className} ${error ? "error" : ""}`}
                             {...field}
                             value={field.value ?? ""}
                             ref={field.ref}
@@ -40,10 +42,9 @@ export const RHFInput = ({
                         />
                     ) : (
                         <input
-                            className={`form-field ${className} ${
-                                error ? "error" : ""
-                            }`}
+                            className={`form-field ${className} ${error ? "error" : ""}`}
                             {...field}
+                            onBlur={field.onBlur}
                             value={field.value ?? ""}
                             ref={field.ref}
                             {...other}
@@ -55,7 +56,7 @@ export const RHFInput = ({
                                           field.onChange({
                                               target: {
                                                   value: parseInt(
-                                                      event.target.value || 0
+                                                      event.target.value || 0,
                                                   ),
                                               },
                                           });
