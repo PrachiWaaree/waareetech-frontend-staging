@@ -97,9 +97,9 @@ export const RHFMedia = ({
         const maxByType = {
             image: 50 * 1024 * 1024,
             video: 50 * 1024 * 1024,
-            audio: 100 * 1024 * 1024,
-            document: 100 * 1024 * 1024,
-            single: 100 * 1024 * 1024,
+            audio: 50 * 1024 * 1024,
+            document: 50 * 1024 * 1024,
+            single: 50 * 1024 * 1024,
         };
 
         const allowedByType = {
