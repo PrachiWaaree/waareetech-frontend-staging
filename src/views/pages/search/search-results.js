@@ -11,7 +11,7 @@ import { getCookie } from "@/utilities/set-lang";
 import { Button, ErrorMessage, OptimizedImage } from "@/components";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { createQueryString, getImageURL, openLink } from "@/lib";
+import { createQueryString, getImageURL, openLink, getAbsoluteURL } from "@/lib";
 
 export const SearchResults = ({ data = {}, slug = "search_results" }) => {
     const searchParams = useSearchParams();
@@ -174,7 +174,7 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                                                         <div className="btn-group">
                                                             <Button
                                                                 href={
-                                                                    item?.document ? item?.document : item?.slug
+                                                                    item?.document ? getAbsoluteURL(item?.document) : item?.slug
                                                                 }
                                                                 target={
                                                                     item?.document ? "_blank" : undefined

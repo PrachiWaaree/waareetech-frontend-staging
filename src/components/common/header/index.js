@@ -3,7 +3,7 @@
 import * as yup from "yup";
 import Link from "next/link";
 import { Button } from "../button";
-import { getImageURL } from "@/lib";
+import { getImageURL, getAbsoluteURL } from "@/lib";
 import { useForm } from "react-hook-form";
 import { useCommonContext } from "@/contexts";
 import { API_ENDPOINTS } from "@/config/endpoints";
@@ -17,7 +17,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 export const CommonHeader = ({ data = {} }) => {
     const { logo, menu, button, ["secondary-menu"]: secondaryMenu } = data;
     const [levelActive, setLevelActive] = useState({ 1: "", 2: "", 3: "" });
-    console.log(data);
 
     const { is1200 } = useCommonContext();
 
@@ -654,14 +653,15 @@ export const CommonHeader = ({ data = {} }) => {
                                             searchSuggestions.length > 0 &&
                                             searchSuggestions.map(
                                                 (suggestion, index) => {
-                                                    const isDocument = !!suggestion.document;
-                                                    const url = isDocument ? suggestion.document : (
-                                                        suggestion.slug?.startsWith(
-                                                            "/",
-                                                        )
-                                                            ? suggestion.slug
-                                                            : `/${suggestion.slug}`
-                                                    );
+                                                    const isDocument =
+                                                        !!suggestion.document;
+                                                    const url = isDocument
+                                                        ? getAbsoluteURL(suggestion.document)
+                                                        : suggestion.slug?.startsWith(
+                                                                "/",
+                                                            )
+                                                          ? suggestion.slug
+                                                          : `/${suggestion.slug}`;
                                                     return (
                                                         <Link
                                                             key={
@@ -669,7 +669,11 @@ export const CommonHeader = ({ data = {} }) => {
                                                                 index
                                                             }
                                                             href={url}
-                                                            target={isDocument ? "_blank" : undefined}
+                                                            target={
+                                                                isDocument
+                                                                    ? "_blank"
+                                                                    : undefined
+                                                            }
                                                             className="suggestion-item"
                                                             onMouseDown={(e) =>
                                                                 e.preventDefault()
@@ -677,10 +681,20 @@ export const CommonHeader = ({ data = {} }) => {
                                                             onClick={async (
                                                                 e,
                                                             ) => {
-                                                                if (isDocument) {
-                                                                    saveRecentSearch(cleanSEOTags(suggestion.name));
-                                                                    setShowSuggestions(false);
-                                                                    setSearchActive(false);
+                                                                if (
+                                                                    isDocument
+                                                                ) {
+                                                                    saveRecentSearch(
+                                                                        cleanSEOTags(
+                                                                            suggestion.name,
+                                                                        ),
+                                                                    );
+                                                                    setShowSuggestions(
+                                                                        false,
+                                                                    );
+                                                                    setSearchActive(
+                                                                        false,
+                                                                    );
                                                                 } else {
                                                                     e.preventDefault();
                                                                     e.stopPropagation();
@@ -692,7 +706,16 @@ export const CommonHeader = ({ data = {} }) => {
                                                                 }
                                                             }}
                                                         >
-                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                                                            <div
+                                                                style={{
+                                                                    display:
+                                                                        "flex",
+                                                                    justifyContent:
+                                                                        "space-between",
+                                                                    alignItems:
+                                                                        "center",
+                                                                }}
+                                                            >
                                                                 <div
                                                                     style={{
                                                                         fontWeight:
@@ -707,10 +730,28 @@ export const CommonHeader = ({ data = {} }) => {
                                                                     }}
                                                                 />
                                                                 {isDocument && (
-                                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{color: "#666", flexShrink: 0}}>
+                                                                    <svg
+                                                                        width="20"
+                                                                        height="20"
+                                                                        viewBox="0 0 24 24"
+                                                                        fill="none"
+                                                                        stroke="currentColor"
+                                                                        strokeWidth="2"
+                                                                        strokeLinecap="round"
+                                                                        strokeLinejoin="round"
+                                                                        style={{
+                                                                            color: "#666",
+                                                                            flexShrink: 0,
+                                                                        }}
+                                                                    >
                                                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                                                         <polyline points="7 10 12 15 17 10"></polyline>
-                                                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                                                        <line
+                                                                            x1="12"
+                                                                            y1="15"
+                                                                            x2="12"
+                                                                            y2="3"
+                                                                        ></line>
                                                                     </svg>
                                                                 )}
                                                             </div>

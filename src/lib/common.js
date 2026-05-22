@@ -212,6 +212,26 @@ export const getAbsoluteURL = (url = "") => {
     const isDev = process.env.NODE_ENV === "development";
     const base = isDev ? "" : (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "");
 
+    let baseHost = "";
+    try {
+        if (base) {
+            baseHost = new URL(base).host;
+        }
+    } catch(e) {}
+
+    if (baseHost && url.startsWith(baseHost)) {
+        return (base.startsWith("https") ? "https://" : "http://") + url;
+    }
+
+    if (url.startsWith("devtech.waaree.com") || 
+        url.startsWith("waaree.com") || 
+        url.startsWith("www.waaree.com") ||
+        url.startsWith("waareertl.com") ||
+        url.startsWith("waareeenergies.com") ||
+        url.startsWith("waaree-tech-cms-fe.vercel.app")) {
+        return "https://" + url;
+    }
+
     const cleaned = url.startsWith("/") ? url : `/${url}`;
 
     return base + cleaned;
