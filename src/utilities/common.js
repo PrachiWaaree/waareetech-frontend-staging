@@ -6,12 +6,12 @@ const SERVER_URL = process.env.API_URL;
 export const fetchUrlGenerator = async (
     isApi = true,
     endpoint = "",
-    params = {}
+    params = {},
 ) => {
     try {
         let url =
             typeof window === "undefined"
-                ? (SERVER_URL || PUBLIC_SERVER_URL)
+                ? SERVER_URL || PUBLIC_SERVER_URL
                 : PUBLIC_SERVER_URL;
 
         if (isApi) {
@@ -91,3 +91,6 @@ export const getPaginationRange = (current, total, siblingCount = 1) => {
 
     return range;
 };
+
+export const stripHtml = (text = "") =>
+    text.replace(/<\/?[^>]+(>|$)/g, "").trim();
