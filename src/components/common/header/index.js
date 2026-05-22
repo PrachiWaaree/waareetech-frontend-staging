@@ -1,23 +1,22 @@
 "use client";
 
 import * as yup from "yup";
-import { createQueryString, getImageURL } from "@/lib";
-import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useMemo } from "react";
 import { Button } from "../button";
+import { getImageURL } from "@/lib";
+import { useForm } from "react-hook-form";
+import { useCommonContext } from "@/contexts";
+import { API_ENDPOINTS } from "@/config/endpoints";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useState, useEffect, useCallback } from "react";
+import { POST_REQUEST, cleanSEOTags } from "@/utilities";
 import { Collapse, Fade } from "@/components/transitions";
 import { getCookie, setCookie } from "@/utilities/set-lang";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { useCommonContext } from "@/contexts";
-import { last, isEmpty } from "lodash";
-import { API_ENDPOINTS } from "@/config/endpoints";
-import { POST_REQUEST, cleanSEOTags } from "@/utilities";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export const CommonHeader = ({ data = {} }) => {
     const { logo, menu, button, ["secondary-menu"]: secondaryMenu } = data;
-    const [levelActive, setLevelActive] = useState({ 1: "", 2: "", 3: "" }); // --- IGNORE ---
+    const [levelActive, setLevelActive] = useState({ 1: "", 2: "", 3: "" });
 
     const { is1200 } = useCommonContext();
 
@@ -121,7 +120,6 @@ export const CommonHeader = ({ data = {} }) => {
         setRecentSearches(getRecentSearches());
     }, []);
 
-    // --- Recent Searches Helper Functions ---
     const getRecentSearches = () => {
         if (typeof window !== "undefined") {
             const saved = localStorage.getItem("recentSearches");
@@ -149,7 +147,6 @@ export const CommonHeader = ({ data = {} }) => {
         setShowRecentSearches(false);
     };
 
-    // --- Search Suggestion Fetcher ---
     const fetchSearchSuggestions = useCallback(
         async (searchTerm) => {
             if (
@@ -205,7 +202,6 @@ export const CommonHeader = ({ data = {} }) => {
         [currentLang, redirecting, searchActive],
     );
 
-    // --- Debounced Search ---
     const debouncedSearch = useCallback(
         (() => {
             let timeoutId;
@@ -233,7 +229,6 @@ export const CommonHeader = ({ data = {} }) => {
         [fetchSearchSuggestions, redirecting, searchActive],
     );
 
-    // --- Search Input Handlers ---
     const handleSearchInputChange = (e) => {
         const value = e.target.value;
         methods.setValue("search", value);
@@ -792,6 +787,10 @@ const RenderMenu = ({
 }) => {
     const [isActive, setIsActive] = useState(false);
     const { is1200, is1199 } = useCommonContext();
+
+    if (!item?.link?.title && !item?.link?.url) {
+        return null;
+    }
 
     const hasSubmenu = !!item?.submenu?.length;
 
