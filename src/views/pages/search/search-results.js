@@ -174,9 +174,14 @@ export const SearchResults = ({ data = {}, slug = "search_results" }) => {
                                                         <div className="btn-group">
                                                             <Button
                                                                 href={
-                                                                    item?.slug
+                                                                    item?.document ? item?.document : item?.slug
                                                                 }
-                                                                label="Read More"
+                                                                target={
+                                                                    item?.document ? "_blank" : undefined
+                                                                }
+                                                                label={
+                                                                    item?.document ? "Download Document" : "Read More"
+                                                                }
                                                             />
                                                         </div>
                                                     </div>
