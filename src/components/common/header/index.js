@@ -851,8 +851,8 @@ const RenderMenu = ({
     if (!item?.link?.title && !item?.link?.url) {
         return null;
     }
-
-    const hasSubmenu = !!item?.submenu?.length;
+    const validSubmenuItems = item?.submenu?.filter(subItem => subItem?.link?.title || subItem?.link?.url);
+    const hasSubmenu = !!validSubmenuItems?.length;
 
     return (
         <li

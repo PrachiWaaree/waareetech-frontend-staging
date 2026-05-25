@@ -1691,7 +1691,7 @@ html {
         .icon__content {
         font-size: 16px;
     }
-    .cta__form .form-check-label a{
+    .cta__form .form-check-label a {
         font-size: 14px;
     }
 }
@@ -2147,7 +2147,7 @@ html {
     .related_blog_new_section .blog__slider_btn li {
         width: 45px;
     }
-    .cta__form .cta_row + .cta_row{
+    .cta__form .cta_row + .cta_row {
         margin-bottom: 10px;
     }
 }
@@ -2568,8 +2568,8 @@ html {
         bottom: 26%;
     }
     .cta__section:before {
-     background: #ffffffc9;
-}
+        background: #ffffffc9;
+    }
 }
 @media only screen and (max-width: 991px) {
     .item__tab_wrapper::after {
@@ -2661,14 +2661,13 @@ html {
     margin-bottom: min(5.4167vw, 6rem);
 }
 
-
 .solar_module .btn-group,
 .ci__energy .btn-group,
-.residential__banner .btn-group{
+.residential__banner .btn-group {
     margin-top: min(max(20px, 2.0833vw), 2.5rem);
 }
-.upcoming_webinars_section .single__item .img__wrap img{
-    width: 10%;
+.upcoming_webinars_section .single__item .img__wrap img {
+    width: 100%;
 }
 
 @media only screen and (max-width: 767px) {
@@ -2682,8 +2681,8 @@ html {
         margin-top: 0px;
     }
     .related_blog_slider {
-    margin-bottom: 3vw;
-}
+        margin-bottom: 3vw;
+    }
 }
 
 /* solution section css start */
