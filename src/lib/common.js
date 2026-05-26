@@ -201,12 +201,14 @@ export const updateMediaUrls = (htmlString = "") => {
 export const getAbsoluteURL = (url = "") => {
     if (!url || typeof url !== "string") return "#";
 
-    if (url.startsWith("http://") || url.startsWith("https://")) {
-        return url;
+    let trimmedUrl = url.trim();
+
+    if (trimmedUrl.startsWith("http://") || trimmedUrl.startsWith("https://")) {
+        return trimmedUrl;
     }
 
-    if (url.startsWith("#")) {
-        return url;
+    if (trimmedUrl.startsWith("#")) {
+        return trimmedUrl;
     }
 
     const isDev = process.env.NODE_ENV === "development";
@@ -219,20 +221,22 @@ export const getAbsoluteURL = (url = "") => {
         }
     } catch(e) {}
 
-    if (baseHost && url.startsWith(baseHost)) {
-        return (base.startsWith("https") ? "https://" : "http://") + url;
+    const noSlashUrl = trimmedUrl.replace(/^\/+/, "");
+
+    if (baseHost && noSlashUrl.startsWith(baseHost)) {
+        return (base.startsWith("https") ? "https://" : "http://") + noSlashUrl;
     }
 
-    if (url.startsWith("devtech.waaree.com") || 
-        url.startsWith("waaree.com") || 
-        url.startsWith("www.waaree.com") ||
-        url.startsWith("waareertl.com") ||
-        url.startsWith("waareeenergies.com") ||
-        url.startsWith("waaree-tech-cms-fe.vercel.app")) {
-        return "https://" + url;
+    if (noSlashUrl.startsWith("devtech.waaree.com") || 
+        noSlashUrl.startsWith("waaree.com") || 
+        noSlashUrl.startsWith("www.waaree.com") ||
+        noSlashUrl.startsWith("waareertl.com") ||
+        noSlashUrl.startsWith("waareeenergies.com") ||
+        noSlashUrl.startsWith("waaree-tech-cms-fe.vercel.app")) {
+        return "https://" + noSlashUrl;
     }
 
-    const cleaned = url.startsWith("/") ? url : `/${url}`;
+    const cleaned = trimmedUrl.startsWith("/") ? trimmedUrl : `/${trimmedUrl}`;
 
     return base + cleaned;
 };
