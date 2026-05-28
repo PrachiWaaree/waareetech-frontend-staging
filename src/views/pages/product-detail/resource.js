@@ -33,15 +33,6 @@ export const ProductPageResource = ({ data = {} }) => {
         slidesToShow = 4;
     }
 
-    const [selected, setSelected] = useState("");
-    const [filteredBlogs, setFilteredBlogs] = useState([]);
-
-    const handleChange = (event) => {
-        const newValue = event?.target?.value;
-        setSelected(newValue);
-        setFilteredBlogs(getFilteredResources(newValue));
-    };
-
     const getFilteredResources = (slug = "") => {
         switch (slug) {
             case "blog":
@@ -56,12 +47,19 @@ export const ProductPageResource = ({ data = {} }) => {
                 return [
                     referenceBlog?.list?.[0] || referenceBlog?.[0],
                     referenceMedia?.list?.[0] || referenceMedia?.[0],
-                    referenceWhitepaper?.list?.[0] ||
-                        referenceWhitepaper?.[0],
-                    referencecaseStudy?.list?.[0] ||
-                        referencecaseStudy?.[0],
+                    referenceWhitepaper?.list?.[0] || referenceWhitepaper?.[0],
+                    referencecaseStudy?.list?.[0] || referencecaseStudy?.[0],
                 ];
         }
+    };
+
+    const [selected, setSelected] = useState("");
+    const [filteredBlogs, setFilteredBlogs] = useState(() => getFilteredResources(""));
+
+    const handleChange = (event) => {
+        const newValue = event?.target?.value;
+        setSelected(newValue);
+        setFilteredBlogs(getFilteredResources(newValue));
     };
 
     const { sliderButtons, nextSlide, prevSlide, options } =
@@ -84,10 +82,6 @@ export const ProductPageResource = ({ data = {} }) => {
                 },
             },
         });
-
-    useEffect(() => {
-        setFilteredBlogs(getFilteredResources(""));
-    }, []);
 
     return (
         <section className={`resource__section ${parent_class || ""}`}>
@@ -135,7 +129,7 @@ export const ProductPageResource = ({ data = {} }) => {
 
             <div className="custom-container-fluid">
                 <div className="blog__slider">
-                    <Swiper {...options}>
+                    <Swiper key={selected || 'all'} {...options}>
                         {filteredBlogs?.map((item, index) => {
                             return (
                                 <SwiperSlide key={index}>
@@ -251,9 +245,10 @@ const RenderBlog = ({ item }) => {
                         className="img-fluid"
                         src={getImageURL(
                             item?.template_fields?.thumbnail_image?.src ||
-                                "/upload/media/resources_1_1748408224.png"
+                                "/upload/media/resources_1_1748408224.png",
                         )}
-                        alt={item?.template_fields?.thumbnail_image?.alt}/>
+                        alt={item?.template_fields?.thumbnail_image?.alt}
+                    />
                 </div>
                 <div className="content_block">
                     <h5

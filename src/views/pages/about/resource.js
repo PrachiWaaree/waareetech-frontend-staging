@@ -8,7 +8,7 @@ import { Button } from "@/components";
 import { useCommonContext } from "@/contexts";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 
-export const AboutPageResource = ({ data = {}, slug="about_resources" }) => {
+export const AboutPageResource = ({ data = {}, slug = "about_resources" }) => {
     const {
         title,
         button,
@@ -72,11 +72,11 @@ export const AboutPageResource = ({ data = {}, slug="about_resources" }) => {
                     ...getBlogsArray(referenceMedia?.[0] || [], "Media"),
                     ...getBlogsArray(
                         referenceWhitepaper?.[0] || [],
-                        "Whitepaper"
+                        "Whitepaper",
                     ),
                     ...getBlogsArray(
                         referencecaseStudy?.[0] || [],
-                        "Case-Study"
+                        "Case-Study",
                     ),
                 ];
         }
@@ -108,7 +108,10 @@ export const AboutPageResource = ({ data = {}, slug="about_resources" }) => {
     }, []);
 
     return (
-        <section className={`resource__section ${parent_class || ""}`} id={slug}>
+        <section
+            className={`resource__section  ${parent_class || ""}`}
+            id={slug}
+        >
             <div className="custom-container">
                 <div className="section_header">
                     <div className="row">
@@ -220,7 +223,7 @@ export const AboutPageResource = ({ data = {}, slug="about_resources" }) => {
                                             fill="none"
                                             xmlns="http://www.w3.org/2000/svg"
                                         >
-                                           <rect
+                                            <rect
                                                 x={3}
                                                 y={3.9375}
                                                 width={59.0625}
@@ -233,7 +236,6 @@ export const AboutPageResource = ({ data = {}, slug="about_resources" }) => {
                                                 d="M14.25 33C13.7322 33 13.3125 33.4197 13.3125 33.9375C13.3125 34.4553 13.7322 34.875 14.25 34.875V33.9375V33ZM51.4874 34.6004C51.8535 34.2343 51.8535 33.6407 51.4874 33.2746L45.5212 27.3084C45.1551 26.9423 44.5615 26.9423 44.1954 27.3084C43.8293 27.6745 43.8293 28.2681 44.1954 28.6342L49.4987 33.9375L44.1954 39.2408C43.8293 39.6069 43.8293 40.2005 44.1954 40.5666C44.5615 40.9327 45.1551 40.9327 45.5212 40.5666L51.4874 34.6004ZM14.25 33.9375V34.875H50.8245V33.9375V33H14.25V33.9375Z"
                                                 fill="#0DB02B"
                                             />
-
                                         </svg>
                                     </a>
                                 </li>
@@ -251,12 +253,12 @@ const RenderBlog = ({ item }) => {
         <div className="item__wrap">
             <div className="single__item">
                 <div className="img__wrap">
-                    <img loading="lazy"
-                    
+                    <img
+                        loading="lazy"
                         className="img-fluid"
                         src={getImageURL(
                             item?.template_fields?.thumbnail_image?.src ||
-                                "/upload/media/resources_1_1748408224.png"
+                                "/upload/media/resources_1_1748408224.png",
                         )}
                         alt={item?.template_fields?.thumbnail_image?.alt}
                     />

@@ -51,6 +51,9 @@ export const FoundationPageInitiatives = ({
             },
         },
     });
+    if (!initiatives || initiatives.length === 0) {
+        return null;
+    }
 
     return (
         <>
@@ -64,22 +67,28 @@ export const FoundationPageInitiatives = ({
                 <div className="custom-container">
                     <div className="row justify-content-center">
                         <div className="col-12 col-lg-10 col-xl-10">
-                            <div className="section_header">
-                                <h3
-                                    className="heading text-center fs-48 fw-300"
-                                    dangerouslySetInnerHTML={{
-                                        __html: heading,
-                                    }}
-                                />
+                            {(heading?.trim() || description?.trim()) && (
+                                <div className="section_header">
+                                    {heading?.trim() && (
+                                        <h3
+                                            className="heading text-center fs-48 fw-300"
+                                            dangerouslySetInnerHTML={{
+                                                __html: heading,
+                                            }}
+                                        />
+                                    )}
 
-                                <div className="content__wrap text-center">
-                                    <p
-                                        dangerouslySetInnerHTML={{
-                                            __html: description,
-                                        }}
-                                    />
+                                    {description?.trim() && (
+                                        <div className="content__wrap text-center">
+                                            <p
+                                                dangerouslySetInnerHTML={{
+                                                    __html: description,
+                                                }}
+                                            />
+                                        </div>
+                                    )}
                                 </div>
-                            </div>
+                            )}
                         </div>
                     </div>
                     <div className="row justify-content-center ongoing_sliding_row">
@@ -185,17 +194,19 @@ export const FoundationPageInitiatives = ({
                                 </ul>
                             )}
                         </div>
-                        <div className="ongoing_focus_action text-center">
-                            <Button
-                                label={
-                                    initiatives?.[0]?.cta?.title || "Learn More"
-                                }
-                                href={initiatives?.[0]?.cta?.url || "#!"}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                }}
-                            />
-                        </div>
+                        {initiatives?.[0]?.cta?.title?.trim() && (
+                            <div className="ongoing_focus_action text-center">
+                                <Button
+                                    label={initiatives?.[0]?.cta?.title}
+                                    href={initiatives?.[0]?.cta?.url || "#!"}
+                                    onClick={(e) => {
+                                        if (!initiatives?.[0]?.cta?.url) {
+                                            e.preventDefault();
+                                        }
+                                    }}
+                                />
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>

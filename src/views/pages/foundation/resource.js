@@ -50,7 +50,7 @@ export const FoundationPageResource = ({
 
     return (
         <section
-            className={`resource__section ${parent_class || ""}`}
+            className={`resource__section 23 ${parent_class || ""}`}
             id={slug}
         >
             <div className="custom-container">
@@ -203,7 +203,8 @@ const RenderBlog = ({ item = {} }) => {
                             template_fields?.thumbnail_image?.src ||
                                 "/upload/media/resources_1_1748408224.png",
                         )}
-                        alt={template_fields?.thumbnail_image?.alt}/>
+                        alt={template_fields?.thumbnail_image?.alt}
+                    />
                 </div>
 
                 <div className="content_block">
