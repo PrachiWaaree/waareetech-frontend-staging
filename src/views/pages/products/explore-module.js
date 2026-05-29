@@ -24,7 +24,8 @@ export const ProductPageExploreModule = ({
 
     const { is480, is768, is992, is1200, isDesktop } = useCommonContext();
 
-    const shouldUseSwiper = is480 || sliderItems.length > 2;
+    const shouldUseSwiper =
+        sliderItems.length > 1 && (is480 || sliderItems.length > 2);
 
     const {
         nextSlide,
@@ -62,7 +63,8 @@ export const ProductPageExploreModule = ({
                         <OptimizedImage
                             className="img-fluid"
                             src={getImageURL(item.image.src)}
-                            alt={item.image.alt || item.title || ""}/>
+                            alt={item.image.alt || item.title || ""}
+                        />
                     </div>
                 )}
                 {(item?.title || item?.one_liner) && (
@@ -136,17 +138,18 @@ export const ProductPageExploreModule = ({
                                 </div>
                             ) : (
                                 <div className="module__grid">
-                                    <div className="row">
+                                    <div className="row justify-content-center">
                                         {sliderItems.map((item, index) => (
                                             <div
                                                 key={index}
-                                                className={`col-12 ${sliderItems.length === 1
-                                                        ? "col-md-12"
+                                                className={`col-12 ${
+                                                    sliderItems.length === 1
+                                                        ? "col-md-6 col-lg-4"
                                                         : sliderItems.length ===
                                                             2
-                                                            ? "col-md-6"
-                                                            : "col-md-4 col-lg-3"
-                                                    }`}
+                                                          ? "col-md-6"
+                                                          : "col-md-4 col-lg-3"
+                                                }`}
                                             >
                                                 {renderItem(item, index)}
                                             </div>
