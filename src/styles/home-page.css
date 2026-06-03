@@ -3196,3 +3196,101 @@ background: linear-gradient(270deg, #0DB02B 0%, #28A9E2 100%);
         gap: 15px;
     }
 }
+
+/* trading chart css start */
+.chart__wrapper {
+    width: min(max(27.5rem, 31.25vw), 37.5rem);
+    min-height: 350px;
+    border: 1px solid var(--theme-primary);
+    border-radius: 20px;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -o-border-radius: 20px;
+    -ms-border-radius: 20px;
+    overflow: hidden;
+}
+.chart__wrapper iframe {
+    min-height: 250px;
+}
+.chart__wrapper .exchange-toggle {
+    padding: 12px;
+}
+.chart__wrapper .exchange-toggle button {
+    min-width: 28px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: #0F0F0F;
+    border-radius: 5px;
+    box-shadow: none;
+    border: none;
+    outline: none;
+}
+.chart__wrapper .exchange-toggle button.active {
+    background-color: #F2F2F2;
+}
+.chart__wrapper .tradingview-attribution {
+    padding: 10px 16px 0;
+    color: #B2B5BE;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+.chart__wrapper .tradingview-attribution .blue-text {
+    color: #2962FF;
+}
+.chart__wrapper .tradingview-disclaimer {
+    padding: 0 16px 10px;
+    font-size: 12px;
+}
+.stock_chart .section_header {
+    margin-top: 30px;
+}
+.stock_chart .section_header .heading {
+    margin-bottom: min(max(30px, 2.6042vw), 3.125rem) !important;
+}
+.investor_doc ul li {
+    column-gap: min(max(1.25rem, 1.5625vw), 1.875rem);
+}
+.investor_doc ul li .content_doc {
+    width: min(max(200px, 14.5833vw), 17.5rem);
+}
+.investor_doc ul li + li {
+    margin-top: min(max(30px, 2.5vw), 3rem);
+}
+.investor_doc_btn {
+    margin-top: min(max(30px, 2.5vw), 3rem);
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .investor_doc ul li .content_doc {
+        width: 250px;
+    }
+    .chart__wrapper {
+        width: 100%;
+    }
+}
+@media (max-width: 991px) {
+    .investor_doc ul li .content_doc {
+        width: 100%;
+    }
+    .investor_doc ul li {
+        width: 100%;
+    }
+    .chart__wrapper {
+        margin-top: 30px;
+        width: 100%;
+    }
+}
+@media (max-width: 767px) {
+    .investor_doc ul li .content_doc  {
+        width: 100%;
+    }
+    .stock_chart .section_header {
+        margin-top: 0px;
+    }
+    .chart__wrapper {
+        margin-top: 30px;
+        width: 100%;
+    }
+}
+/* trading chart css end */

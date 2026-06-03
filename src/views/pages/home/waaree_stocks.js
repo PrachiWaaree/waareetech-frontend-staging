@@ -2,11 +2,11 @@
 
 import { cleanSEOTags } from "@/utilities";
 import React from "react";
-import { TradingViewChart } from "@/components";
-import { getImageURL } from "@/lib";
+import { TradingViewChart, Button } from "@/components";
+import { getImageURL, getAbsoluteURL } from "@/lib";
 
 export const HomePageWaareeStocks = ({ data = {}, slug = "waaree-stocks" }) => {
-    const { description, title } = data;
+    const { button, description, title } = data;
 
     return (
         <section className="sustainability_section stock_chart" id={slug}>
@@ -84,13 +84,12 @@ export const HomePageWaareeStocks = ({ data = {}, slug = "waaree-stocks" }) => {
                                                             </svg>
                                                         </div>
 
-                                                        <div className="content_doc">
+                                                        <div className="content_doc fs-18">
                                                             {fileUrl ? (
                                                                 <a
                                                                     href={
                                                                         fileUrl
                                                                     }
-                                                                    download
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
                                                                 >
@@ -115,6 +114,15 @@ export const HomePageWaareeStocks = ({ data = {}, slug = "waaree-stocks" }) => {
                                                 ),
                                             }}
                                         />
+                                    ) : null}
+                                    {button?.title && (button?.url || button?.url_1) ? (
+                                        <div className="btn-group text-left investor_doc_btn">
+                                            <Button
+                                                label={button.title}
+                                                href={getAbsoluteURL(button.url || button.url_1)}
+                                                openNewTab={button.open_new_tab === "yes"}
+                                            />
+                                        </div>
                                     ) : null}
                                 </div>
                             </div>

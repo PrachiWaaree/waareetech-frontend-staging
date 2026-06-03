@@ -140,6 +140,7 @@ import {
     ShareHolderRelationPage,
     ShareHolderRelationDataPage,
     InvestorDiscloser,
+    HomePageWaareeStocks,
 } from "@/views";
 
 export const ALL_SECTIONS = {
@@ -580,5 +581,8 @@ export const ALL_SECTIONS = {
     ),
     ["disclosure_table"]: (data, slug) => (
         <InvestorDiscloser data={data} slug={slug} />
+    ),
+    ["stocks"]: (data, slug) => (
+        <HomePageWaareeStocks data={data} slug={slug} />
     ),
 };

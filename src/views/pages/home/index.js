@@ -15,3 +15,4 @@ export * from "./our_resource";
 export * from "./career";
 export * from "./space";
 export * from "./banner_space";
+export * from "./waaree_stocks";
