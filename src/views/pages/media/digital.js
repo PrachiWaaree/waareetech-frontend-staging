@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-case-declarations */
 
 import { Button, ErrorMessage, OptimizedImage } from "@/components";
 import { getImageURL, openLink } from "@/lib";

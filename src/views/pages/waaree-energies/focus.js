@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 

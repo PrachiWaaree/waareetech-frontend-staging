@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';

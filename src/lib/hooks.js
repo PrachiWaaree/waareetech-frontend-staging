@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable react-hooks/exhaustive-deps */
 
 import { isEmpty } from "lodash";
 import { useEffect, useState } from "react";

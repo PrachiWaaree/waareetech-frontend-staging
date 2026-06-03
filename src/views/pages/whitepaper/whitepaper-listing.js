@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-case-declarations */
 
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
@@ -165,7 +164,6 @@ export const WhitepaperListingSection = ({
 
     useEffect(() => {
         onSubmit();
-        // eslint-disable-next-line
     }, [methods["watch"]("date")]);
 
     return (

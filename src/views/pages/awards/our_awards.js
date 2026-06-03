@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";

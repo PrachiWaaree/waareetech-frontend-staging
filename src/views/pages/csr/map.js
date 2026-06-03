@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 import { OptimizedImage } from "@/components";
 
 import { useState } from "react";

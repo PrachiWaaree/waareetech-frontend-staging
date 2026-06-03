@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element, no-unused-vars, react-hooks/exhaustive-deps */
 
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";

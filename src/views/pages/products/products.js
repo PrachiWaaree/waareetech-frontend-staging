@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { isEmpty } from "lodash";
 import { useForm } from "react-hook-form";

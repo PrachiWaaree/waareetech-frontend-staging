@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { Collapse } from "@/components";
 import { India_Map_PATHS } from "@/config";

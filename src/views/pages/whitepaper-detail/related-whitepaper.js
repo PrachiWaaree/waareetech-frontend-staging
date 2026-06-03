@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable jsx-a11y/role-supports-aria-props */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 //

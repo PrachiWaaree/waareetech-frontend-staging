@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-case-declarations, react-hooks/exhaustive-deps */
 import { ErrorMessage, RHFDatePicker, OptimizedImage } from "@/components";
 import { getImageURL, openLink } from "@/lib";
 import { getPaginationRange, POST_REQUEST } from "@/utilities";

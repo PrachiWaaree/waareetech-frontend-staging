@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { OptimizedImage } from "@/components";
 import { getImageURL } from "@/lib";
 import { useEffect, useState } from "react";

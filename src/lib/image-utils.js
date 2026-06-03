@@ -1,4 +1,3 @@
-/* eslint-disable import/no-anonymous-default-export, no-unused-vars */
 /**
  * Image Utility Functions
  * 

@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { Button, OptimizedImage } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";

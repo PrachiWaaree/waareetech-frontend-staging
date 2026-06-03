@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text, no-unused-vars */
 
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";

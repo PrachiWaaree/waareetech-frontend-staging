@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 import { CommonContextProvider } from "@/contexts";
 import { CommonFooter, CommonHeader, WhatsAppFloat } from "@/components";
 

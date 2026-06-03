@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars, react-hooks/exhaustive-deps */
 
 import { useEffect, useRef, useState } from "react";
 import { getImageURL, slugify, useSwiperSliderOptions } from "@/lib";

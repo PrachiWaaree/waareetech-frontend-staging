@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element, no-unused-vars */
 
 import { useState, useRef } from "react";
 import { Pagination } from "swiper/modules";

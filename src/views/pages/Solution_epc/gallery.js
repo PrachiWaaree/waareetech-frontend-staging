@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable react-hooks/exhaustive-deps */
 import { OptimizedImage } from "@/components";
 
 import { getImageURL } from "@/lib";

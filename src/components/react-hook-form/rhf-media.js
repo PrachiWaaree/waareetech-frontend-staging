@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element, react-hooks/exhaustive-deps */
 
 import { Controller, useFormContext } from "react-hook-form";
 import { useState, useEffect } from "react";

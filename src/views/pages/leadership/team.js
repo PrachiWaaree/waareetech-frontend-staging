@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars, react-hooks/exhaustive-deps */
 
 import { getImageURL, openLink, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";

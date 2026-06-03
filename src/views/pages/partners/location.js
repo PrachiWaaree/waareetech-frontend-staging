@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable react-hooks/exhaustive-deps */
 
 import React, { useState, useMemo } from "react";
 import dynamic from "next/dynamic";

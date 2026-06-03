@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { Button } from "@/components";
 import { openLink } from "@/lib";

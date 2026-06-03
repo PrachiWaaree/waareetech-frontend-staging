@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-case-declarations, react-hooks/exhaustive-deps, react/jsx-key */
 
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";

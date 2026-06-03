@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { Controller, useFormContext } from "react-hook-form";
 

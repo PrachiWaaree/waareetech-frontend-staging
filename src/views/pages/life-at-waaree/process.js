@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 import { useCallback } from "react";
 import { useSwiperSliderOptions } from "@/lib";
 import { Navigation } from "swiper/modules";

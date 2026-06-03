@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-case-declarations, no-unused-vars, react-hooks/exhaustive-deps */
 
 import * as yup from "yup";
 import { useEffect, useState } from "react";

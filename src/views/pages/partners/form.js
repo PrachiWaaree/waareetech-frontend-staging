@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { useForm } from "react-hook-form";
 import { usePathname } from "next/navigation";

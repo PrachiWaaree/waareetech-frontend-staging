@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import { Button } from "@/components";
 import { getImageURL, useSwiperSliderOptions } from "@/lib";
 import { Pagination } from "swiper/modules";

@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { useRef, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";

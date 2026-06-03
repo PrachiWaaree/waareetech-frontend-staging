@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable no-unused-vars */
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Controller } from "swiper/modules";
