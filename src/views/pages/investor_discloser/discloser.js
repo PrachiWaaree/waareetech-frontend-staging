@@ -28,7 +28,6 @@ export const InvestorDiscloser = ({
                         <Button
                             role="button"
                             label="Link"
-                            as="a"
                             href={getAbsoluteURL(buttonUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -44,7 +43,6 @@ export const InvestorDiscloser = ({
                 <Button
                     role="button"
                     label="Link"
-                    as="a"
                     href={getAbsoluteURL(buttonUrl)}
                     target={openNewTab ? "_blank" : undefined}
                     rel={openNewTab ? "noopener noreferrer" : undefined}
