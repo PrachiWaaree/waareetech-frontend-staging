@@ -68,11 +68,11 @@ export const ShareHolderRelationDataPage = ({
                 spaceBetween: 0,
             },
             1200: {
-                slidesPerView: Math.min(tabCount, 4),
+                slidesPerView: Math.min(tabCount, 6),
                 spaceBetween: 0,
             },
             1500: {
-                slidesPerView: tabCount,
+                slidesPerView: Math.min(tabCount, 6),
                 spaceBetween: 0,
             },
         },

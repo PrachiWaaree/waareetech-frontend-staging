@@ -292,7 +292,7 @@ const RenderCategorySlider = ({
         nextSlide,
         options: categorySliderOptions,
     } = useSwiperSliderOptions({
-        slidesPerView: categories?.length,
+        slidesPerView: 6,
         allowTouchMove: false,
         centeredSlides: false,
         breakpoints: {
@@ -312,7 +312,7 @@ const RenderCategorySlider = ({
             1200: {
                 infinite: false,
                 slideToClickedSlide: false,
-                slidesPerView: Math.min(6, categories?.length || 1),
+                slidesPerView: 6,
             },
         },
     });
