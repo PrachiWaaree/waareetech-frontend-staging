@@ -53,7 +53,9 @@ export const ProductPageResource = ({ data = {} }) => {
     };
 
     const [selected, setSelected] = useState("");
-    const [filteredBlogs, setFilteredBlogs] = useState(() => getFilteredResources(""));
+    const [filteredBlogs, setFilteredBlogs] = useState(() =>
+        getFilteredResources(""),
+    );
 
     const handleChange = (event) => {
         const newValue = event?.target?.value;
@@ -91,7 +93,7 @@ export const ProductPageResource = ({ data = {} }) => {
                             <h4
                                 className="heading fs-48 fw-300"
                                 dangerouslySetInnerHTML={{
-                                    __html: title || "Resources",
+                                    __html: title,
                                 }}
                             />
                         </div>
@@ -128,7 +130,7 @@ export const ProductPageResource = ({ data = {} }) => {
 
             <div className="custom-container-fluid">
                 <div className="blog__slider">
-                    <Swiper key={selected || 'all'} {...options}>
+                    <Swiper key={selected || "all"} {...options}>
                         {filteredBlogs?.map((item, index) => {
                             return (
                                 <SwiperSlide key={index}>
@@ -236,6 +238,17 @@ export const ProductPageResource = ({ data = {} }) => {
 };
 
 const RenderBlog = ({ item }) => {
+    const getValidImage = () => {
+        const fields = item?.template_fields;
+        if (!fields) return null;
+        if (fields.thumbnail_image?.src) return fields.thumbnail_image;
+        if (fields.feature_image?.src) return fields.feature_image;
+        if (fields.featured_image?.src) return fields.featured_image;
+        if (fields.image?.src) return fields.image;
+        return null;
+    };
+    const imgObj = getValidImage();
+
     return (
         <div className="item__wrap">
             <div className="single__item">
@@ -243,10 +256,10 @@ const RenderBlog = ({ item }) => {
                     <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(
-                            item?.template_fields?.thumbnail_image?.src ||
+                            imgObj?.src ||
                                 "/upload/media/resources_1_1748408224.png",
                         )}
-                        alt={item?.template_fields?.thumbnail_image?.alt}
+                        alt={imgObj?.alt}
                     />
                 </div>
                 <div className="content_block">
@@ -271,13 +284,7 @@ const RenderBlog = ({ item }) => {
                     />
 
                     <div className="btn-group">
-                        <Button
-                            label="Read more"
-                            href="#!"
-                            onClick={(e) => {
-                                e.preventDefault();
-                            }}
-                        />
+                        <Button label="Read more" href={item?.slug || "#"} />
                     </div>
                 </div>
             </div>

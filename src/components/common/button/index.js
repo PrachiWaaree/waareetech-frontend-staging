@@ -48,7 +48,7 @@ export const Button = ({
 
     if (href) {
         return (
-            <a
+            <Link
                 href={
                     href
                         ? ["/", "#", "http", "https"].some((prefix) =>
@@ -74,7 +74,7 @@ export const Button = ({
                     arrowRef={arrowRef}
                     textRef={textRef}
                 />
-            </a>
+            </Link>
         );
     } else {
         return (
