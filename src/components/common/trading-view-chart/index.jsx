@@ -26,7 +26,7 @@ function TradingViewWidget() {
         script.type = "text/javascript";
         script.async = true;
 
-        let symbols = [["Waaree RTL", "BSE:WAAREERTL|1D"]];
+        let symbols = [["Waaree Technologies", "BSE:WAAREE|1D"]];
 
         script.innerHTML = JSON.stringify({
             symbols: symbols,
@@ -90,7 +90,7 @@ function TradingViewWidget() {
             </div>
             <div className="tradingview-attribution">
                 <a
-                    href="https://www.tradingview.com/symbols/BSE-WAAREERTL/"
+                    href="https://www.tradingview.com/symbols/BSE-WAAREE/"
                     rel="noopener nofollow"
                     target="_blank"
                 >

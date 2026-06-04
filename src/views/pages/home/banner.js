@@ -7,7 +7,6 @@ import { useSwiperSliderOptions, getImageURL } from "@/lib";
 
 export const HomePageBanner = ({ data = {}, slug = "home-banner" }) => {
     const bannerSlides = data?.banner_slider || [];
-    console.log(data, "data");
 
     const { options } = useSwiperSliderOptions({
         slidesPerView: 1,
