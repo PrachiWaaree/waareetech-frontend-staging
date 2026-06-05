@@ -231,7 +231,10 @@ export const getAbsoluteURL = (url = "") => {
         noSlashUrl.startsWith("www.waaree.com") ||
         noSlashUrl.startsWith("waareertl.com") ||
         noSlashUrl.startsWith("waareeenergies.com") ||
-        noSlashUrl.startsWith("waaree-tech-cms-fe.vercel.app")) {
+        noSlashUrl.startsWith("indosolar.co.in") ||
+        noSlashUrl.startsWith("waaree-tech-cms-fe.vercel.app") ||
+        noSlashUrl.startsWith("devdevelopment.co.in") ||
+        noSlashUrl.startsWith("uat5.devdevelopment.co.in")) {
         return "https://" + noSlashUrl;
     }
 
