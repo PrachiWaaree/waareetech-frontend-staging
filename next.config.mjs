@@ -158,6 +158,7 @@ const nextConfig = {
     reactStrictMode: false, // Keep match with original Tech CMS configuration
     poweredByHeader: false,
     trailingSlash: true,
+    productionBrowserSourceMaps: true,
     
     serverExternalPackages: [],
     
@@ -341,6 +342,26 @@ const nextConfig = {
             },
             {
                 source: "/:all*(png|jpg|jpeg|webp|avif|gif|ico|svg|txt)",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: "public, max-age=31536000, immutable",
+                    },
+                ],
+            },
+            {
+                // Cache proxied backend media (images & videos) for 30 days
+                source: "/upload/:path*",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: "public, max-age=2592000, stale-while-revalidate=86400",
+                    },
+                ],
+            },
+            {
+                // Cache video files
+                source: "/:all*(mp4|webm|ogg|mpeg|mov)",
                 headers: [
                     {
                         key: "Cache-Control",

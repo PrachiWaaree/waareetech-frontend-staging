@@ -1,6 +1,9 @@
 import { Poppins } from "next/font/google";
 
 export const primaryFont = Poppins({
-    weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+    weight: ["300", "400", "500", "600", "700"],
     subsets: ["latin"],
+    display: "swap",
+    preload: true,
+    variable: "--font-primary",
 });

@@ -73,6 +73,7 @@ export const AwardsPageRecognitions = ({ data = {}, slug="recognitions" }) => {
                         <li className="prev-btn-client" onClick={prevSlide}>
                             <a
                                 href="javascript:void(0);"
+                                aria-label="Previous slide"
                                 onClick={(e) => e.preventDefault()}
                             >
                                 <svg
@@ -102,6 +103,7 @@ export const AwardsPageRecognitions = ({ data = {}, slug="recognitions" }) => {
                         <li className="next-btn-client" onClick={nextSlide}>
                             <a
                                 href="javascript:void(0);"
+                                aria-label="Next slide"
                                 onClick={(e) => e.preventDefault()}
                             >
                                 <svg

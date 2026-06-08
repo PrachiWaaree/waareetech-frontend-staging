@@ -91,7 +91,8 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                             )}
                                             alt={
                                                 item?.template_fields
-                                                    ?.feature_image?.alt
+                                                    ?.feature_image?.alt ||
+                                                item?.name?.replace(/<[^>]*>/g, "") || "Resource"
                                             }
                                         />
                                     </div>
@@ -133,6 +134,7 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                                         ? item.slug
                                                         : "javascript:void(0);"
                                                 }
+                                                aria-label={`Read more about ${item?.name?.replace(/<[^>]*>/g, "") || item?.template_name || "resource"}`}
                                             >
                                                 <span className="btn_text">
                                                     Read more
@@ -157,7 +159,8 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                             )}
                                             alt={
                                                 item?.template_fields
-                                                    ?.feature_image?.alt
+                                                    ?.feature_image?.alt ||
+                                                item?.name?.replace(/<[^>]*>/g, "") || "Resource"
                                             }
                                         />
                                     </div>
@@ -242,7 +245,8 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                                             item
                                                                 ?.template_fields
                                                                 ?.feature_image
-                                                                ?.alt
+                                                                ?.alt ||
+                                                            item?.name?.replace(/<[^>]*>/g, "") || "Resource"
                                                         }
                                                     />
                                                 </div>
@@ -306,6 +310,7 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                     >
                                         <a
                                             href="#!"
+                                            aria-label="Previous slide"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 prevSlide();
@@ -350,6 +355,7 @@ export const HomePageOurResource = ({ data = {}, slug = "resources" }) => {
                                     >
                                         <a
                                             href="#!"
+                                            aria-label="Next slide"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 nextSlide();

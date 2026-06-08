@@ -160,6 +160,7 @@ export const HomePageResource = ({ data = {}, slug = "resources" }) => {
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Previous slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -202,6 +203,7 @@ export const HomePageResource = ({ data = {}, slug = "resources" }) => {
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Next slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -262,7 +264,8 @@ const RenderBlog = ({ item }) => {
                         alt={
                             item?.template_fields?.feature_image?.alt ||
                             item?.template_fields?.thumbnail_image?.alt ||
-                            item?.template_fields?.image?.alt
+                            item?.template_fields?.image?.alt ||
+                            item?.name?.replace(/<[^>]*>/g, "") || "Resource"
                         }
                     />
                 </div>

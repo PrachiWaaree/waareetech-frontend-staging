@@ -379,6 +379,7 @@ export const CommonHeader = ({ data = {} }) => {
                                 <li>
                                     <a
                                         href="#!"
+                                        aria-label="Open search"
                                         onClick={(e) => {
                                             e.preventDefault();
                                             setSearchActive(!searchActive);
@@ -406,6 +407,8 @@ export const CommonHeader = ({ data = {} }) => {
                                         className="nav_toggler"
                                         onClick={toggleMenu}
                                         role="button"
+                                        aria-label="Open navigation menu"
+                                        aria-expanded={menuOpen}
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"

@@ -22,7 +22,16 @@ export const RHFSelect = ({
             control={control}
             render={({ field, fieldState: { error } }) => (
                 <div className="input-stack">
+                    {label && (
+                        <label
+                            htmlFor={`select-${name}`}
+                            className="sr-only"
+                        >
+                            {label}
+                        </label>
+                    )}
                     <select
+                        id={`select-${name}`}
                         className={`form-field ${className} ${
                             error ? "error" : ""
                         }`}

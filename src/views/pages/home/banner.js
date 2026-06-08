@@ -176,6 +176,7 @@ export const HomePageBanner = ({ data = {}, slug = "home-banner" }) => {
                                                             scrollLinkTarget
                                                         }
                                                         rel={scrollLinkRel}
+                                                        aria-label="Scroll to next section"
                                                     >
                                                         <span className="mouse-btn">
                                                             <span className="mouse-scroll" />

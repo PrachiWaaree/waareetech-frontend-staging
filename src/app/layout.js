@@ -46,8 +46,8 @@ export async function generateMetadata() {
     return {
         ...meta,
         robots: {
-            index: true,
-            follow: true,
+            index: process.env.NEXT_PUBLIC_ROBOTS_INDEX === "true",
+            follow: process.env.NEXT_PUBLIC_ROBOTS_FOLLOW === "true",
         },
     };
 }
@@ -64,18 +64,22 @@ export default async function RootLayout({ children }) {
     } = response?.data || {};
 
     return (
-        <html suppressHydrationWarning>
+        <html lang="en" suppressHydrationWarning>
             <head>
+                {/* Preconnect to Google Fonts to reduce font latency */}
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                {/* CMS header scripts belong in <head> */}
+                {!!global_header_script &&
+                    parseCmsScriptsSafely(global_header_script)}
+                {!!page_header_script &&
+                    parseCmsScriptsSafely(page_header_script)}
             </head>
 
             <body
                 suppressHydrationWarning
                 className={`${primaryFont.className} antialiased`}
             >
-                {!!global_header_script &&
-                    parseCmsScriptsSafely(global_header_script)}
-                {!!page_header_script &&
-                    parseCmsScriptsSafely(page_header_script)}
                 {!!global_body_script &&
                     parseCmsScriptsSafely(global_body_script)}
                 {children}

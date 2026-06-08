@@ -207,6 +207,7 @@ export const CommonFooter = ({ data = {} }) => {
                                                         href={href}
                                                         target={target}
                                                         rel={rel}
+                                                        aria-label={link?.title || icon?.alt || "Social media link"}
                                                     >
                                                         <OptimizedImage
                                                             className="img-fluid"

@@ -151,6 +151,7 @@ export const ProductPageResource = ({ data = {} }) => {
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Previous slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -193,6 +194,7 @@ export const ProductPageResource = ({ data = {} }) => {
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Next slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -259,7 +261,7 @@ const RenderBlog = ({ item }) => {
                             imgObj?.src ||
                                 "/upload/media/resources_1_1748408224.png",
                         )}
-                        alt={imgObj?.alt}
+                        alt={imgObj?.alt || item?.name?.replace(/<[^>]*>/g, "") || "Resource"}
                     />
                 </div>
                 <div className="content_block">

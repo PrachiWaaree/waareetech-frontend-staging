@@ -108,7 +108,7 @@ export const PrimePageDownloadCenter = ({ data = {}, slug = "download" }) => {
                                             <img
                                                 className="img-fluid"
                                                 src={getImageURL(image?.src)}
-                                                alt={image?.alt}
+                                                alt={image?.alt || heading?.replace(/<[^>]*>/g, "") || "Download Waaree App"}
                                             />
                                         </div>
                                     </div>

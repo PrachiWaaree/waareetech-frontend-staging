@@ -33,7 +33,7 @@ export const SolutionDetailPageGraphSection = ({
                                 <OptimizedImage
                                     className="img-fluid"
                                     src={getImageURL(image?.src)}
-                                    alt={image?.alt}/>
+                                    alt={image?.alt || heading?.replace(/<[^>]*>/g, "") || "Solution graph"}/>
                             </div>
                         </div>
                     </div>

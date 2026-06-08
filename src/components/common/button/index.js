@@ -2,17 +2,25 @@
 
 import { openLink } from "@/lib";
 import { useRef, useEffect } from "react";
-import Link from "next/link";
 
 export const Button = ({
     label = "",
     href = null,
     openNewTab = false,
+    srText = "",
     ...other
 }) => {
     const buttonRef = useRef(null);
     const arrowRef = useRef(null);
     const textRef = useRef(null);
+
+    const cleanLabel = typeof label === "string" ? label.replace(/<[^>]*>/g, "").trim() : "";
+    let autoDescriptive = "";
+    if (!srText && href && typeof href === "string") {
+        autoDescriptive = href.split("?")[0].replace(/[\/#-]/g, " ").trim();
+    }
+    const fallbackAriaLabel = cleanLabel || "Learn more";
+    const ariaLabelProp = other["aria-label"] || (srText ? `${cleanLabel} ${srText}` : autoDescriptive ? `${cleanLabel} ${autoDescriptive}` : fallbackAriaLabel);
 
     useEffect(() => {
         const btn = buttonRef.current;
@@ -48,7 +56,7 @@ export const Button = ({
 
     if (href) {
         return (
-            <Link
+            <a
                 href={
                     href
                         ? ["/", "#", "http", "https"].some((prefix) =>
@@ -61,6 +69,7 @@ export const Button = ({
                 className="primary_btn"
                 target={openNewTab ? "_blank" : "_self"}
                 ref={buttonRef}
+                aria-label={ariaLabelProp}
                 onClick={(e) => {
                     if (href?.startsWith("#")) {
                         e.preventDefault();
@@ -71,16 +80,23 @@ export const Button = ({
             >
                 <RenderComponent
                     label={label}
+                    srText={srText}
                     arrowRef={arrowRef}
                     textRef={textRef}
                 />
-            </Link>
+            </a>
         );
     } else {
         return (
-            <button className="primary_btn" ref={buttonRef} {...other}>
+            <button
+                className="primary_btn"
+                ref={buttonRef}
+                aria-label={ariaLabelProp}
+                {...other}
+            >
                 <RenderComponent
                     label={label}
+                    srText={srText}
                     arrowRef={arrowRef}
                     textRef={textRef}
                 />
@@ -89,7 +105,7 @@ export const Button = ({
     }
 };
 
-const RenderComponent = ({ label, arrowRef, textRef }) => {
+const RenderComponent = ({ label, srText, arrowRef, textRef }) => {
     return (
         <>
             <span className="btn_icon" ref={arrowRef}>
@@ -119,8 +135,10 @@ const RenderComponent = ({ label, arrowRef, textRef }) => {
             <span
                 className="btn_text"
                 ref={textRef}
-                dangerouslySetInnerHTML={{ __html: label }}
-            />
+            >
+                <span dangerouslySetInnerHTML={{ __html: label }} />
+                {srText && <span className="sr-only"> {srText}</span>}
+            </span>
         </>
     );
 };

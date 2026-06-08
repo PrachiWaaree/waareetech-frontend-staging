@@ -23,7 +23,7 @@ export const HomePageCareer = ({ data = {}, slug = "home-banner" }) => {
                             <div className="explore_img">
                                 <img
                                     src={getImageURL(image?.src)}
-                                    alt={image?.alt}
+                                    alt={image?.alt || heading?.replace(/<[^>]*>/g, "") || "Career at Waaree"}
                                     srcSet=""
                                 />
                             </div>

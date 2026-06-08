@@ -107,6 +107,7 @@ export const FoundationPageResource = ({
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Previous slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -149,6 +150,7 @@ export const FoundationPageResource = ({
                                 >
                                     <a
                                         href="#!"
+                                        aria-label="Next slide"
                                         onClick={(e) => e.preventDefault()}
                                     >
                                         <svg
@@ -202,7 +204,7 @@ const RenderBlog = ({ item = {} }) => {
                             template_fields?.thumbnail_image?.src ||
                                 "/upload/media/resources_1_1748408224.png",
                         )}
-                        alt={template_fields?.thumbnail_image?.alt}
+                        alt={template_fields?.thumbnail_image?.alt || name?.replace(/<[^>]*>/g, "") || "Resource"}
                     />
                 </div>
 

@@ -96,6 +96,7 @@ export const HomePageProductCertification = ({
                                     >
                                         <a
                                             href="#!"
+                                            aria-label="Previous slide"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 prevSlide();
@@ -143,6 +144,7 @@ export const HomePageProductCertification = ({
                                     >
                                         <a
                                             href="#!"
+                                            aria-label="Next slide"
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 nextSlide();

@@ -22,6 +22,7 @@ export const RHFCheckbox = ({
             render={({ field, fieldState: { error } }) => (
                 <div className={parentClassName}>
                     <input
+                        id={field.name}
                         className={`${inputClassName} ${error ? "error" : ""}`}
                         {...field}
                         checked={field?.value}
