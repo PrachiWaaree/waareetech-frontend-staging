@@ -5,3 +5,4 @@ export * from "./comparision";
 export * from "./related_products";
 export * from "./productdetail_form";
 export * from "./resource";
+export * from "./invertor_features";

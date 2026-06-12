@@ -141,7 +141,9 @@ import {
     ShareHolderRelationDataPage,
     InvestorDiscloser,
     HomePageWaareeStocks,
+    InvertorFeatureSection,
 } from "@/views";
+import { InvertorPageInitiatives } from "@/views/pages/foundation/invertor_initiatives";
 
 export const ALL_SECTIONS = {
     ["home-banner"]: (data, slug) => <HomePageBanner data={data} slug={slug} />,
@@ -290,6 +292,9 @@ export const ALL_SECTIONS = {
     ),
     ["foundation_initiatives"]: (data, slug) => (
         <FoundationPageInitiatives data={data} slug={slug} />
+    ),
+    ["invertor_initiatives"]: (data, slug) => (
+        <InvertorPageInitiatives data={data} slug={slug} />
     ),
     ["foundation_resource"]: (data, slug) => (
         <FoundationPageResource data={data} slug={slug} />
@@ -504,6 +509,9 @@ export const ALL_SECTIONS = {
 
     ["product_features"]: (data, slug) => (
         <ProductFeatureSection data={data} slug={slug} />
+    ),
+    ["invertor_features"]: (data, slug) => (
+        <InvertorFeatureSection data={data} slug={slug} />
     ),
     ["product_efficiency_card"]: (data, slug) => (
         <ProductPageEfficiencySection data={data} slug={slug} />
