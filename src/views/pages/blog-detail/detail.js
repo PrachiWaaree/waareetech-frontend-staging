@@ -249,37 +249,39 @@ export const BlogDetailPageDetailSection = ({
                                     {faq?.length > 0 && (
                                         <>
                                             <h2>FAQs </h2>
-                                            {faq.map((section, idx) => (
-                                                <li key={idx}>
-                                                    <strong>
-                                                        {section.question && (
+                                            <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+                                                {faq.map((section, idx) => (
+                                                    <li key={idx} style={{ listStyle: "none" }}>
+                                                        <strong>
+                                                            {section.question && (
+                                                                <div
+                                                                    dangerouslySetInnerHTML={{
+                                                                        __html: cleanSEOTags(
+                                                                            updateMediaUrls(
+                                                                                idx +
+                                                                                    1 +
+                                                                                    ". " +
+                                                                                    section.question,
+                                                                            ),
+                                                                        ),
+                                                                    }}
+                                                                />
+                                                            )}
+                                                        </strong>
+                                                        {section.answer && (
                                                             <div
                                                                 dangerouslySetInnerHTML={{
                                                                     __html: cleanSEOTags(
                                                                         updateMediaUrls(
-                                                                            idx +
-                                                                                1 +
-                                                                                ". " +
-                                                                                section.question,
+                                                                            section.answer,
                                                                         ),
                                                                     ),
                                                                 }}
                                                             />
                                                         )}
-                                                    </strong>
-                                                    {section.answer && (
-                                                        <div
-                                                            dangerouslySetInnerHTML={{
-                                                                __html: cleanSEOTags(
-                                                                    updateMediaUrls(
-                                                                        section.answer,
-                                                                    ),
-                                                                ),
-                                                            }}
-                                                        />
-                                                    )}
-                                                </li>
-                                            ))}
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         </>
                                     )}
                                 </div>
