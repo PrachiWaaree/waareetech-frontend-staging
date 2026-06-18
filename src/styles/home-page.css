@@ -3221,23 +3221,23 @@ background: linear-gradient(270deg, #0DB02B 0%, #28A9E2 100%);
     font-size: 13px;
     font-weight: 700;
     text-align: center;
-    color: #0F0F0F;
+    color: #0f0f0f;
     border-radius: 5px;
     box-shadow: none;
     border: none;
     outline: none;
 }
 .chart__wrapper .exchange-toggle button.active {
-    background-color: #F2F2F2;
+    background-color: #f2f2f2;
 }
 .chart__wrapper .tradingview-attribution {
     padding: 10px 16px 0;
-    color: #B2B5BE;
+    color: #b2b5be;
     font-size: 12px;
     margin-bottom: 8px;
 }
 .chart__wrapper .tradingview-attribution .blue-text {
-    color: #2962FF;
+    color: #2962ff;
 }
 .chart__wrapper .tradingview-disclaimer {
     padding: 0 16px 10px;
@@ -3282,7 +3282,7 @@ background: linear-gradient(270deg, #0DB02B 0%, #28A9E2 100%);
     }
 }
 @media (max-width: 767px) {
-    .investor_doc ul li .content_doc  {
+    .investor_doc ul li .content_doc {
         width: 100%;
     }
     .stock_chart .section_header {
@@ -3294,3 +3294,26 @@ background: linear-gradient(270deg, #0DB02B 0%, #28A9E2 100%);
     }
 }
 /* trading chart css end */
+
+/* item less product css start */
+.items_less .swiper-slide {
+    height: auto;
+}
+.items_less .swiper-slide .item__wrap {
+    display: flex;
+    height: 100%;
+}
+@media (min-width: 992px) {
+    .items_less .swiper-slide .item__wrap .content_head {
+        min-height: 60px;
+    }
+    .items_less .swiper-slide .item__wrap .content_wrap {
+        min-height: 65px !important;
+    }
+}
+@media (min-width: 1200px) {
+    .items_less .swiper-slide .item__wrap .content_head {
+        min-height: 30px;
+    }
+}
+/* item less product css end */

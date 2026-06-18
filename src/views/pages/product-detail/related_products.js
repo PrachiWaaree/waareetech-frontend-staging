@@ -120,7 +120,7 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                     </div>
                     <div className="col-12 col-md-7 col-lg-8 col-xl-9">
                         {!isSliderActive && !showOnlySmallSlider ? (
-                            <div className="product__slider_nav product__slider_nav_1">
+                            <div className={`product__slider_nav product__slider_nav_1 ${showOnlySmallSlider ? "items_less" : ""}`}>
                                 <div className="row g-3">
                                     {related_products?.map((item, idx) => (
                                         <div
@@ -205,50 +205,52 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                                         {/* Desktop View: Show only Small (nav) Slider (without arrows/buttons) */}
                                         <div className="col-12 d-none d-lg-block">
                                             <div
-                                                className="product__slider_nav product__slider_nav_1"
+                                                className={`product__slider_nav product__slider_nav_1 ${showOnlySmallSlider ? "items_less" : ""}`}
                                                 style={{ display: "block" }}
                                             >
                                                 <Swiper {...secondSliderOptions}>
                                                     {related_products?.map((item, idx) => (
                                                         <SwiperSlide key={item.id || idx}>
-                                                            <div className="item__wrap">
-                                                                <div className="single__item">
-                                                                    <div className="img_wrap">
-                                                                        <OptimizedImage
-                                                                            className="img-fluid"
-                                                                            src={getImageURL(
-                                                                                item?.template_fields?.product_image?.src ||
-                                                                                item?.template_fields?.thumbnail_image?.src,
-                                                                            )}
-                                                                            alt={
-                                                                                item?.template_fields?.product_image?.alt ||
-                                                                                item?.template_fields?.thumbnail_image?.alt ||
-                                                                                item?.name
-                                                                            }
-                                                                        />
-                                                                    </div>
-                                                                    <div className="content_block text-center">
-                                                                        <div className="content_head">
-                                                                            <h3 className="h3 heading fs-28 fw-500">
-                                                                                {item?.name}
-                                                                            </h3>
-                                                                        </div>
-                                                                        <div className="content_wrap fw-500">
-                                                                            <p>
-                                                                                {item?.template_fields?.description ||
-                                                                                    item?.meta?.description}
-                                                                            </p>
-                                                                        </div>
-                                                                        {item?.template_fields?.button?.title && (
-                                                                            <Button
-                                                                                label={item.template_fields.button.title}
-                                                                                href={getButtonHref(item.template_fields.button)}
-                                                                                target={getButtonTarget(item.template_fields.button)}
+                                                            {({ isActive }) => (
+                                                                <div className={`item__wrap product__slider_nav_item_${idx + 1} ${isActive ? "active" : ""}`}>
+                                                                    <div className="single__item">
+                                                                        <div className="img_wrap">
+                                                                            <OptimizedImage
+                                                                                className="img-fluid"
+                                                                                src={getImageURL(
+                                                                                    item?.template_fields?.product_image?.src ||
+                                                                                    item?.template_fields?.thumbnail_image?.src,
+                                                                                )}
+                                                                                alt={
+                                                                                    item?.template_fields?.product_image?.alt ||
+                                                                                    item?.template_fields?.thumbnail_image?.alt ||
+                                                                                    item?.name
+                                                                                }
                                                                             />
-                                                                        )}
+                                                                        </div>
+                                                                        <div className="content_block text-center">
+                                                                            <div className="content_head">
+                                                                                <h3 className="h3 heading fs-28 fw-500">
+                                                                                    {item?.name}
+                                                                                </h3>
+                                                                            </div>
+                                                                            <div className="content_wrap fw-500">
+                                                                                <p>
+                                                                                    {item?.template_fields?.description ||
+                                                                                        item?.meta?.description}
+                                                                                </p>
+                                                                            </div>
+                                                                            {item?.template_fields?.button?.title && (
+                                                                                <Button
+                                                                                    label={item.template_fields.button.title}
+                                                                                    href={getButtonHref(item.template_fields.button)}
+                                                                                    target={getButtonTarget(item.template_fields.button)}
+                                                                                />
+                                                                            )}
+                                                                        </div>
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            )}
                                                         </SwiperSlide>
                                                     ))}
                                                 </Swiper>
@@ -512,48 +514,50 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                                             </div>
                                         </div>
                                         <div className="col-12 col-md-4 col-lg-5 col-xl-6 slider__right">
-                                            <div className="product__slider_nav product__slider_nav_1">
+                                            <div className={`product__slider_nav product__slider_nav_1 ${showOnlySmallSlider ? "items_less" : ""}`}>
                                                 <Swiper {...secondSliderOptions}>
                                                     {related_products?.map((item, idx) => (
                                                         <SwiperSlide key={item.id || idx}>
-                                                            <div className="item__wrap">
-                                                                <div className="single__item">
-                                                                    <div className="img_wrap">
-                                                                        <OptimizedImage
-                                                                            className="img-fluid"
-                                                                            src={getImageURL(
-                                                                                item?.template_fields?.product_image?.src ||
-                                                                                item?.template_fields?.thumbnail_image?.src,
-                                                                            )}
-                                                                            alt={
-                                                                                item?.template_fields?.product_image?.alt ||
-                                                                                item?.template_fields?.thumbnail_image?.alt ||
-                                                                                item?.name
-                                                                            }
-                                                                        />
-                                                                    </div>
-                                                                    <div className="content_block text-center">
-                                                                        <div className="content_head">
-                                                                            <h3 className="h3 heading fs-28 fw-500">
-                                                                                {item?.name}
-                                                                            </h3>
-                                                                        </div>
-                                                                        <div className="content_wrap fw-500">
-                                                                            <p>
-                                                                                {item?.template_fields?.description ||
-                                                                                    item?.meta?.description}
-                                                                            </p>
-                                                                        </div>
-                                                                        {item?.template_fields?.button?.title && (
-                                                                            <Button
-                                                                                label={item.template_fields.button.title}
-                                                                                href={getButtonHref(item.template_fields.button)}
-                                                                                target={getButtonTarget(item.template_fields.button)}
+                                                            {({ isActive }) => (
+                                                                <div className={`item__wrap product__slider_nav_item_${idx + 1} ${isActive ? "active" : ""}`}>
+                                                                    <div className="single__item">
+                                                                        <div className="img_wrap">
+                                                                            <OptimizedImage
+                                                                                className="img-fluid"
+                                                                                src={getImageURL(
+                                                                                    item?.template_fields?.product_image?.src ||
+                                                                                    item?.template_fields?.thumbnail_image?.src,
+                                                                                )}
+                                                                                alt={
+                                                                                    item?.template_fields?.product_image?.alt ||
+                                                                                    item?.template_fields?.thumbnail_image?.alt ||
+                                                                                    item?.name
+                                                                                }
                                                                             />
-                                                                        )}
+                                                                        </div>
+                                                                        <div className="content_block text-center">
+                                                                            <div className="content_head">
+                                                                                <h3 className="h3 heading fs-28 fw-500">
+                                                                                    {item?.name}
+                                                                                </h3>
+                                                                            </div>
+                                                                            <div className="content_wrap fw-500">
+                                                                                <p>
+                                                                                    {item?.template_fields?.description ||
+                                                                                        item?.meta?.description}
+                                                                                </p>
+                                                                            </div>
+                                                                            {item?.template_fields?.button?.title && (
+                                                                                <Button
+                                                                                    label={item.template_fields.button.title}
+                                                                                    href={getButtonHref(item.template_fields.button)}
+                                                                                    target={getButtonTarget(item.template_fields.button)}
+                                                                                />
+                                                                            )}
+                                                                        </div>
                                                                     </div>
                                                                 </div>
-                                                            </div>
+                                                            )}
                                                         </SwiperSlide>
                                                     ))}
                                                 </Swiper>
