@@ -342,17 +342,19 @@ export const CommonHeader = ({ data = {} }) => {
                                             levelActive={levelActive}
                                         />
                                     ))}
-                                    <li className="menu_item contact-btn">
-                                        <Button
-                                            label={button?.title}
-                                            href={button?.url}
-                                            target={
-                                                button?.open_new_tab === "yes"
-                                                    ? "_blank"
-                                                    : undefined
-                                            }
-                                        />
-                                    </li>
+                                    {button?.title && (
+                                        <li className="menu_item contact-btn">
+                                            <Button
+                                                label={button?.title}
+                                                href={button?.url}
+                                                target={
+                                                    button?.open_new_tab === "yes"
+                                                        ? "_blank"
+                                                        : undefined
+                                                }
+                                            />
+                                        </li>
+                                    )}
                                 </ul>
                             </div>
                         </div>
