@@ -3,7 +3,6 @@
 import { isEmpty } from "lodash";
 import { useForm } from "react-hook-form";
 import { useEffect, useState, useRef } from "react";
-import Image from 'next/image';
 import { Button, OptimizedImage } from "@/components";
 import { POST_REQUEST } from "@/utilities";
 import { getImageURL, usePagintation, getAbsoluteURL } from "@/lib";
@@ -177,23 +176,15 @@ export const ProductPageDetails = ({ data = {}, slug = "product" }) => {
                       <div className="row">
                         <div className="col-12 col-md-4 col-lg-5 col-xl-5">
                           <div className="module__img">
-                            {/* <OptimizedImage
-                                                            className="img-fluid"
-                                                            src={getImageURL(
-                                                                tf
-                                                                    ?.thumbnail_image
-                                                                    ?.src,
-                                                            )}
-                                                            alt={
-                                                                tf
-                                                                    ?.thumbnail_image
-                                                                    ?.alt
-                                                            }/> */}
-                            <img
-                              className="img-fluid"
-                              src={getImageURL(tf?.thumbnail_image?.src)}
-                              alt={tf?.thumbnail_image?.alt}
-                            />
+                            <div className="module__img">
+                              <OptimizedImage
+                                className="img-fluid"
+                                src={getImageURL(tf?.thumbnail_image?.src)}
+                                alt={tf?.thumbnail_image?.alt}
+                                objectFit="contain"
+                                objectPosition="center"
+                              />
+                            </div>
                           </div>
                         </div>
                         <div className="col-12 col-md-8 col-lg-7 col-xl-7">
