@@ -59,11 +59,13 @@ export const ProductPageExploreModule = ({
             <div className="single__item">
                 {item?.image?.src && (
                     <div className="img_wrap">
-                        <OptimizedImage
+                        {/* <OptimizedImage
                             className="img-fluid"
                             src={getImageURL(item.image.src)}
                             alt={item.image.alt || item.title || ""}
-                        />
+                        /> */}
+
+                        <img className="img-fluid" src={getImageURL(item.image.src)} alt={item.image.alt || item.title || ""}/>
                     </div>
                 )}
                 {(item?.title || item?.one_liner) && (

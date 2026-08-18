@@ -134,22 +134,23 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                                                             className="img-fluid"
                                                             src={getImageURL(
                                                                 item
-                                                                    ?.template_fields
-                                                                    ?.product_image
-                                                                    ?.src ||
-                                                                    item
                                                                         ?.template_fields
                                                                         ?.thumbnail_image
-                                                                        ?.src,
+                                                                        ?.src ||
+                                                                item
+                                                                    ?.template_fields
+                                                                    ?.product_image
+                                                                    ?.src 
+                                                                    
                                                             )}
                                                             alt={
                                                                 item
                                                                     ?.template_fields
-                                                                    ?.product_image
-                                                                    ?.alt ||
+                                                                    ?.thumbnail_image
+                                                                    ?.alt || 
                                                                 item
                                                                     ?.template_fields
-                                                                    ?.thumbnail_image
+                                                                    ?.product_image
                                                                     ?.alt ||
                                                                 item?.name
                                                             }
@@ -218,12 +219,12 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                                                                             <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
-                                                                                    item?.template_fields?.product_image?.src ||
-                                                                                    item?.template_fields?.thumbnail_image?.src,
+                                                                                    item?.template_fields?.thumbnail_image?.src ||
+                                                                                    item?.template_fields?.product_image?.src,
                                                                                 )}
                                                                                 alt={
-                                                                                    item?.template_fields?.product_image?.alt ||
                                                                                     item?.template_fields?.thumbnail_image?.alt ||
+                                                                                    item?.template_fields?.product_image?.alt ||
                                                                                     item?.name
                                                                                 }
                                                                             />
@@ -525,12 +526,12 @@ export const ProductPagerelatedProducts = ({ data = {} }) => {
                                                                             <OptimizedImage
                                                                                 className="img-fluid"
                                                                                 src={getImageURL(
-                                                                                    item?.template_fields?.product_image?.src ||
-                                                                                    item?.template_fields?.thumbnail_image?.src,
+                                                                                    item?.template_fields?.thumbnail_image?.src ||
+                                                                                    item?.template_fields?.product_image?.src,
                                                                                 )}
                                                                                 alt={
-                                                                                    item?.template_fields?.product_image?.alt ||
                                                                                     item?.template_fields?.thumbnail_image?.alt ||
+                                                                                    item?.template_fields?.product_image?.alt ||
                                                                                     item?.name
                                                                                 }
                                                                             />

@@ -198,7 +198,7 @@
     margin-top: min(1.8229vw, 2.1875rem);
 }
 .module__listing_section .module__list .module__img {
-    max-height: 540px;
+    max-height: 600px;
     overflow: hidden;
 }
 .module__listing_section .module__list .module__img img {

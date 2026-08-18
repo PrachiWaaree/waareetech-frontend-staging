@@ -1,38 +1,50 @@
 "use client";
 
 export const WhatsAppFloat = ({ whatssAppConfig = {} }) => {
-    const {
-        enabled = true,
-        phoneNumber = "+918097155300",
-        message = "Hello! I'm interested in your services.",
-        position = "bottom-right",
-        tooltip = "Chat With Us",
-    } = whatssAppConfig || {};
+  const {
+    enabled = true,
+    phoneNumber = "+918097155300",
+    message = "Hello! I'm interested in your services.",
+    position = "bottom-right",
+    tooltip = "Chat With Us",
+  } = whatssAppConfig || {};
 
-    if (!enabled) return null;
+  if (!enabled) return null;
 
-    const href = `https://wa.me/${phoneNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-        message
-    )}`;
+  const href = `https://wa.me/${phoneNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
+    message,
+  )}`;
 
-    const style = {
-        position: "fixed",
-        zIndex: 1000,
-        bottom: 20,
-        right: position === "bottom-right" ? 20 : undefined,
-        left: position === "bottom-left" ? 20 : undefined,
-    };
+  const style = {
+    position: "fixed",
+    zIndex: 1000,
+    bottom: 20,
+    right: position === "bottom-right" ? 20 : undefined,
+    left: position === "bottom-left" ? 20 : undefined,
+  };
 
-    return (
-        <a href={href} target="_blank" rel="noopener noreferrer" style={style} aria-label={tooltip}>
-            <svg width={56} height={56} viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="28" cy="28" r="28" fill="#25D366" />
-                <path
-                    d="M37.9 18.1C35.5 15.7 32.4 14.4 29.1 14.4C22.2 14.4 16.6 19.9 16.6 26.8C16.6 28.8 17.1 30.7 18 32.4L16 40L23.8 38C25.4 38.9 27.2 39.4 29.1 39.4C36 39.4 41.6 33.9 41.6 27C41.6 23.7 40.3 20.6 37.9 18.1ZM29.1 36.9C27.5 36.9 26 36.5 24.6 35.8L24.2 35.6L20.1 36.8L21.3 32.8L21.1 32.4C20.3 30.9 19.8 28.9 19.8 26.8C19.8 21.7 24 17.5 29.1 17.5C31.4 17.5 33.6 18.4 35.2 20C36.8 21.6 37.7 23.8 37.7 26.1C37.7 31.2 33.5 35.4 28.4 35.4H28.3C28.3 35.4 28.3 35.4 28.2 35.4C28.2 35.4 28.2 35.4 28.1 35.4C28.1 35.4 28.1 35.4 28 35.4C28 35.4 28 35.4 27.9 35.4C27.1 35.4 26.4 35.2 25.7 34.9L25.7 34.9C25.5 34.8 25.3 34.7 25.1 34.6C24.9 34.4 24.8 34.3 24.6 34.2C24.6 34.2 24.6 34.2 24.6 34.2C24.6 34.2 24.6 34.2 24.5 34.2C24.5 34.2 24.5 34.2 24.5 34.2C24.5 34.2 24.5 34.2 24.4 34.1L24.4 34.1C22.9 33.3 21.7 32.1 20.9 30.6C20.9 30.6 20.9 30.6 20.9 30.6C20.8 30.5 20.8 30.4 20.7 30.3C20.6 30.1 20.5 29.9 20.4 29.7C20.3 29.4 20.2 29.1 20.2 28.8C20.2 28.3 20.4 27.8 20.8 27.4C21.2 27 21.7 26.8 22.2 26.8C22.6 26.8 23 27 23.3 27.3C23.5 27.5 23.7 27.8 23.9 28C24.1 28.2 24.3 28.5 24.5 28.7C24.5 28.7 24.5 28.7 24.5 28.7C24.6 28.8 24.7 28.9 24.8 29C25.3 29.5 25.8 29.9 26.3 30.2C26.7 30.5 27.2 30.7 27.8 30.7C28.2 30.7 28.7 30.6 29 30.3C29.4 29 29.9 28.2 30.4 27.7C30.9 27.3 31.4 27.4 31.8 27.9C32.1 28.4 32.3 29 32.3 29.6C32.3 30.6 31.9 31.4 31.3 32C30.7 32.5 29.9 32.8 29.1 32.8Z"
-                    fill="#fff"
-                />
-            </svg>
-        </a>
-    );
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={style}
+      aria-label={tooltip}
+    >
+      <svg
+        width="56"
+        height="56"
+        viewBox="0 0 56 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="28" cy="28" r="28" fill="#25D366"></circle>
+
+        <path
+          d="M39.1 16.9C36.2 14 32.4 12.4 28.4 12.4C20.1 12.4 13.4 19.1 13.4 27.4C13.4 30 14.1 32.5 15.3 34.7L13.2 42.4L21.1 40.3C23.3 41.5 25.8 42.1 28.4 42.1C36.7 42.1 43.4 35.4 43.4 27.1C43.4 23.1 41.9 19.3 39.1 16.9ZM28.4 39.6C26 39.6 23.7 39 21.7 37.9L21.2 37.6L16.5 38.9L17.8 34.3L17.5 33.8C16.3 31.8 15.7 29.6 15.7 27.3C15.7 20.3 21.4 14.7 28.4 14.7C31.8 14.7 35 16 37.4 18.4C39.8 20.8 41.1 24 41.1 27.4C41.1 34.3 35.4 39.6 28.4 39.6ZM35.4 30.5C35 30.3 32.9 29.3 32.5 29.1C32.1 29 31.8 28.9 31.5 29.3C31.2 29.8 30.4 30.7 30.1 31C29.8 31.3 29.5 31.4 29.1 31.2C28.7 31 27.4 30.6 25.9 29.3C24.7 28.2 23.9 26.9 23.6 26.5C23.3 26.1 23.6 25.8 23.8 25.5C24 25.3 24.2 25 24.4 24.8C24.6 24.5 24.7 24.3 24.8 24C24.9 23.7 24.9 23.5 24.8 23.2C24.7 23 23.9 20.9 23.6 20.1C23.3 19.3 23 19.4 22.7 19.4H21.9C21.6 19.4 21.1 19.5 20.7 19.9C20.3 20.3 19.2 21.3 19.2 23.4C19.2 25.5 20.7 27.5 20.9 27.8C21.1 28.1 23.9 32.4 28.2 34.2C29.2 34.6 30 34.9 30.6 35.1C31.6 35.4 32.5 35.3 33.2 35.2C34 35.1 35.7 34.2 36 33.2C36.4 32.2 36.4 31.3 36.3 31.1C36.1 30.9 35.8 30.7 35.4 30.5Z"
+          fill="white"
+        ></path>
+      </svg>
+    </a>
+  );
 };
-
