@@ -1142,6 +1142,17 @@ html {
     outline: none;
     border-color: none;
 }
+.cta__form .form-field .file-label {
+    padding: 0;
+    margin-bottom: 0;
+    border: none;
+    height: 100%;
+}
+.cta__form .form-field span.file-button {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
 .cta__form .form-field:focus {
     border-color: var(--theme-body-color) !important;
 }
