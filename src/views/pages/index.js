@@ -69,7 +69,6 @@ export * from "./waaree_prime";
 export * from "./our_project";
 export * from "./grievance";
 export * from "./solution-detail";
-export * from "./search";
 export * from "./privacy_policy";
 export * from "./shareholders";
 export * from "./investor_discloser";

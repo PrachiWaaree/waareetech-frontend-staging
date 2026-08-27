@@ -270,44 +270,12 @@ export const CommonHeader = ({ data = {} }) => {
     const handleRecentSearchClick = async (searchTerm) => {
         if (redirecting) return;
 
-        setRedirecting(true);
         methods.setValue("search", searchTerm);
         saveRecentSearch(searchTerm);
         setShowRecentSearches(false);
-
-        const query = new URLSearchParams({
-            search: searchTerm.trim(),
-            page: 1,
-        });
-
-        const url = `/search/?${query}`;
-        setSearchActive(false);
-        router.push(url);
-
-        setTimeout(() => {
-            setRedirecting(false);
-        }, 1000);
+        setShowSuggestions(true);
+        fetchSearchSuggestions(searchTerm);
     };
-
-    const handleSearchSubmit = methods["handleSubmit"](async (data) => {
-        if (redirecting) return;
-
-        const searchTerm = data?.search?.trim();
-        if (!searchTerm) return;
-
-        saveRecentSearch(searchTerm);
-
-        const query = new URLSearchParams({
-            search: searchTerm,
-            page: 1,
-        });
-
-        const url = `/search/?${query}`;
-
-        router.push(url);
-
-        setSearchActive(false);
-    });
 
     return (
         <header className="header_tech">
@@ -348,7 +316,8 @@ export const CommonHeader = ({ data = {} }) => {
                                                 label={button?.title}
                                                 href={button?.url}
                                                 target={
-                                                    button?.open_new_tab === "yes"
+                                                    button?.open_new_tab ===
+                                                    "yes"
                                                         ? "_blank"
                                                         : undefined
                                                 }
@@ -503,7 +472,7 @@ export const CommonHeader = ({ data = {} }) => {
                         </h3>
                         <div style={{ position: "relative" }}>
                             <form
-                                onSubmit={handleSearchSubmit}
+                                onSubmit={(e) => e.preventDefault()}
                                 className="search-form"
                             >
                                 <input
@@ -512,6 +481,11 @@ export const CommonHeader = ({ data = {} }) => {
                                     placeholder="Search ..."
                                     className="form-control"
                                     autoComplete="off"
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                        }
+                                    }}
                                     onChange={handleSearchInputChange}
                                     onBlur={handleSearchBlur}
                                     onFocus={() => {
@@ -661,7 +635,9 @@ export const CommonHeader = ({ data = {} }) => {
                                                     const isDocument =
                                                         !!suggestion.document;
                                                     const url = isDocument
-                                                        ? getAbsoluteURL(suggestion.document)
+                                                        ? getAbsoluteURL(
+                                                              suggestion.document,
+                                                          )
                                                         : suggestion.slug?.startsWith(
                                                                 "/",
                                                             )
@@ -856,7 +832,9 @@ const RenderMenu = ({
     if (!item?.link?.title && !item?.link?.url) {
         return null;
     }
-    const validSubmenuItems = item?.submenu?.filter(subItem => subItem?.link?.title || subItem?.link?.url);
+    const validSubmenuItems = item?.submenu?.filter(
+        (subItem) => subItem?.link?.title || subItem?.link?.url,
+    );
     const hasSubmenu = !!validSubmenuItems?.length;
 
     return (
@@ -876,10 +854,7 @@ const RenderMenu = ({
                 onClick={(e) => {
                     if (is1200 && hasSubmenu) {
                         e.preventDefault();
-                        // setIsActive(!isActive);
                         activeInactiveMenu(level, item?.link?.title);
-
-                        // console.log(level, 'level')
                     }
 
                     if (!item?.link?.url) {
@@ -986,141 +961,4 @@ const RenderMenu = ({
             ) : null}
         </li>
     );
-    // return (
-    //     <li
-    //         className={`${level === 1 ? "menu_item" : ""} ${
-    //             hasSubmenu ? "has-dropdown" : ""
-    //         }`}
-    //     >
-    //         <a
-    //             href={
-    //                 item?.link?.url
-    //                     ? item?.link?.url?.startsWith("/")
-    //                         ? item?.link?.url
-    //                         : `/${item?.link?.url}`
-    //                     : "#"
-    //             }
-    //             onClick={(e) => {
-    //                 if (is1200 && hasSubmenu) {
-    //                     e.preventDefault();
-    //                     setIsActive(!isActive);
-    //                     alert("test")
-    //                 }
-
-    //                 if (!item?.link?.url) {
-    //                     e.preventDefault();
-    //                 }
-    //             }}
-    //             style={{ cursor: "pointer" }}
-    //         >
-    //             {item?.link?.title}
-    //             {hasSubmenu && !is1199 && (
-    //                 <span
-    //                     className="nav_icon"
-    //                     style={{
-    //                         ...(level > 1 &&
-    //                             !is1200 && {
-    //                                 transform: "rotate(270deg)",
-    //                             }),
-    //                         ...(is1200 && {
-    //                             transform: `rotate(${
-    //                                 isActive ? "180deg" : "0deg"
-    //                             })`,
-    //                         }),
-    //                     }}
-    //                 >
-    //                     <svg
-    //                         xmlns="http://www.w3.org/2000/svg"
-    //                         width={10}
-    //                         height={7}
-    //                         viewBox="0 0 10 7"
-    //                         fill="none"
-    //                     >
-    //                         <path
-    //                             d="M1 1.5L5 5.5L9 1.5"
-    //                             stroke="#5B5B5B"
-    //                             strokeWidth={2}
-    //                         />
-    //                     </svg>
-    //                 </span>
-    //             )}
-    //         </a>
-
-    //         {hasSubmenu && is1199 && (
-    //             <span
-    //                 class={`arrow-btn ${isActive ? "active" : ""}`}
-    //                 onClick={(e) => {
-    //                     if (is1199 && hasSubmenu) {
-    //                         e.preventDefault();
-    //                         setIsActive(!isActive);
-    //                         activeInactiveMenu(level, item?.link?.title)
-    //                     }
-
-    //                     if (!item?.link?.url) {
-    //                         e.preventDefault();
-    //                     }
-    //                 }}
-    //                 style={{
-    //                     ...(level > 1 &&
-    //                         !is1199 && {
-    //                             transform: "rotate(270deg)",
-    //                         }),
-    //                     ...(is1199 && {
-    //                         transform: `rotate(${
-    //                             levelActive[level] == item?.link?.title ? "180deg" : "0deg"
-    //                         })`,
-    //                     }),
-    //                 }}
-    //             >
-    //                 <svg
-    //                     width="24px"
-    //                     height="24px"
-    //                     viewBox="0 0 24 24"
-    //                     fill="none"
-    //                     xmlns="http://www.w3.org/2000/svg"
-    //                 >
-    //                     <path
-    //                         d="M7 10L12 15L17 10"
-    //                         stroke="currentColor"
-    //                         stroke-width="1.5"
-    //                         stroke-linecap="round"
-    //                         stroke-linejoin="round"
-    //                     ></path>
-    //                 </svg>
-    //             </span>
-    //         )}
-
-    //         {hasSubmenu && level === 1 ? (
-    //             is1200 ? (
-    //                 <Collapse show={levelActive[level] == item?.link?.title ? true : false}>
-    //                     <RenderLevel1  activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive} />
-    //                 </Collapse>
-    //             ) : (
-    //                 <RenderLevel1  activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive}/>
-    //             )
-    //         ) : hasSubmenu ? (
-    //             is1200 ? (
-    //                 <Collapse show={levelActive[level] == item?.link?.title ? true : false}>
-    //                     <RenderLevel2   activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive}/>
-    //                 </Collapse>
-    //             ) : (
-    //                 <RenderLevel2  activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive}/>
-    //             )
-    //         ) : hasSubmenu ? (
-    //             is1199 ? (
-    //                 <Collapse show={levelActive[level] == item?.link?.title ? true : false}>
-    //                     <RenderLevel2  activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive}/>
-    //                 </Collapse>
-    //             ) : (
-    //                 <RenderLevel2  activeInactiveMenu={activeInactiveMenu}
-    //                                         levelActive={levelActive}/>
-    //             )
-    //         ) : null}
-    //     </li>
-    // );
 };

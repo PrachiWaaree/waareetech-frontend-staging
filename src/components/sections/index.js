@@ -120,7 +120,6 @@ import {
     PrimePageStepSection,
     PrimePageBenefitSection,
     PrimapageForm,
-    SearchResults,
     HomePageProductCategory,
     HomePageProductHighlights,
     HomePageProductCertification,
@@ -547,11 +546,6 @@ export const ALL_SECTIONS = {
     ),
     ["waaree_prime_form"]: (data, slug) => (
         <PrimapageForm data={data} slug={slug} />
-    ),
-
-    //Search
-    ["search_results"]: (data, slug) => (
-        <SearchResults data={data} slug={slug} />
     ),
     //Client Page
     ["client-banner"]: (data, slug) => (
