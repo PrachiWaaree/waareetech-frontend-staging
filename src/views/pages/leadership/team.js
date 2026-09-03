@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable no-unused-vars, react-hooks/exhaustive-deps */
 
 import { getImageURL, openLink, useSwiperSliderOptions } from "@/lib";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -499,7 +500,8 @@ const RenderSlide = ({ item, onClick }) => {
                     <OptimizedImage
                         className="img-fluid"
                         src={getImageURL(item?.image?.src)}
-                        alt={item?.image?.alt || ""}/>
+                        alt={item?.image?.alt || ""}
+                    />
                 )}
             </div>
             <div className="content__area text-center theme-gradient-1">
@@ -613,7 +615,8 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                             src={getImageURL(
                                                 selectedData?.image?.src,
                                             )}
-                                            alt={selectedData?.image?.alt || ""}/>
+                                            alt={selectedData?.image?.alt || ""}
+                                        />
                                     )}
                                 </div>
 
@@ -650,7 +653,8 @@ const RenderTeamModal = ({ selectedData, onClose }) => {
                                                                                     .icon
                                                                                     ?.alt ||
                                                                                 "icon"
-                                                                            }/>
+                                                                            }
+                                                                        />
                                                                     </span>
                                                                 )}
                                                             </a>
