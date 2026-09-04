@@ -102,7 +102,7 @@ export const CommonFooter = ({ data = {} }) => {
                                                         Registered Office
                                                     </h5>
                                                     <div className="content_wrap fs-16">
-                                                        <p>{address}</p>
+                                                        <p dangerouslySetInnerHTML={{ __html: address }}></p>
                                                     </div>
                                                 </div>
                                             </li>
