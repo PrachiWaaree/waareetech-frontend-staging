@@ -1,6 +1,6 @@
 "use client";
 import { CommonContextProvider } from "@/contexts";
-import { CommonFooter, CommonHeader, WhatsAppFloat } from "@/components";
+import { CommonFooter, CommonHeader } from "@/components";
 
 export const PagesLayout = ({
     sectionsData,
@@ -10,13 +10,6 @@ export const PagesLayout = ({
     otherData,
     whatssAppConfig,
 }) => {
-    const whatsappConfig = otherData?.whatsapp || {
-        phoneNumber: "+918097155300",
-        message: "Hello! I'm interested in your services.",
-        position: "bottom-right",
-        tooltip: "Chat With Us",
-        enabled: true,
-    };
 
     return (
         <>
@@ -27,15 +20,7 @@ export const PagesLayout = ({
 
                 <CommonFooter data={footerData} />
 
-                {whatsappConfig.enabled && (
-                    <WhatsAppFloat
-                        // phoneNumber={whatsappConfig.phoneNumber}
-                        // message={whatsappConfig.message}
-                        // position={whatsappConfig.position}
-                        // tooltip={whatsappConfig.tooltip}
-                        whatssAppConfig={whatssAppConfig}
-                    />
-                )}
+
             </CommonContextProvider>
         </>
     );
