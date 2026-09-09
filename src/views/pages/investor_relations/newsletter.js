@@ -21,6 +21,7 @@ export const InvestorRelationPageNewsletter = ({
     const pathname = usePathname()?.split("/");
     const methods = useForm(generateFormSchema(form));
     const [successMessage, setSuccessMessage] = useState("");
+    const [isSubmitted, setIsSubmitted] = useState(false);
 
     const [error, setError] = useState(null);
 
@@ -43,6 +44,7 @@ export const InvestorRelationPageNewsletter = ({
         if (status) {
             methods["clearErrors"]();
             methods["reset"]();
+            setIsSubmitted(true);
             setSuccessMessage(message || "Form submitted successfully!");
             return true;
         } else {
@@ -70,7 +72,7 @@ export const InvestorRelationPageNewsletter = ({
                                 width: "auto",
                             }}
                         >
-                            {methods["formState"]["isSubmitSuccessful"] ? (
+                            {isSubmitted ? (
                                 <div className="success-message">
                                     <div className="d-flex">
                                         <div
