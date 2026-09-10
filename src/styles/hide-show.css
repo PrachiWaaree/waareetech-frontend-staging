@@ -1,0 +1,14 @@
+/* product page start */
+.common__space {
+    padding-top: min(max(3.125rem, 5.208vw), 6.25rem);
+}
+.banner__space {
+    min-height: 130px;
+}
+.without__legacy {
+    padding-top: 0;
+}
+.without__form {
+    padding-top: 0;
+}
+/* product page end */

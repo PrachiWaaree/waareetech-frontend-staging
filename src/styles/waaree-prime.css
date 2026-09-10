@@ -1,0 +1,771 @@
+/* waree prime leadership section start */
+.wp__section {
+    padding-bottom: 0;
+}
+.wp__section .circle.sm__circle {
+    top: -125%;
+}
+.wp__section .circle.lg__circle {
+    top: -175%;
+}
+/* waree prime leadership section end */
+
+.wp__about_section {
+    position: relative;
+    padding-top: min(max(40px, 7.8125vw), 9.375rem);
+    padding-bottom: min(max(40px, 7.8125vw), 9.375rem);
+}
+
+.wp__about_section .content__wrap > p {
+    padding-right: 7%;
+}
+.wp__about_section .col-12.col-md-12.col-lg-6 {
+    padding-right: 0;
+}
+.wp__about_section .content__slider {
+    margin-top: min(max(1.875rem, 2.6042vw), 3.125rem);
+    padding-right: 4%;
+    margin-bottom: 20px;
+}
+.wp__about_section .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: var(--theme-body-color);
+    border-radius: 12px;
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    -ms-border-radius: 12px;
+    -o-border-radius: 12px;
+}
+.wp__about_section .swiper-pagination-bullet-active {
+    background: var(--theme-primary);
+}
+
+/* Download Waare Prime Section CSS Start */
+.download__wp_section {
+    position: relative;
+    width: 100%;
+}
+.download__wp_section .section_header .heading {
+    margin-bottom: 1.458em;
+}
+.download__wp_section .sm-btn-group {
+    flex-wrap: wrap;
+    column-gap: 36px;
+    row-gap: 36px;
+}
+.app_btn {
+    padding: 16px 20px;
+    position: relative;
+    background: var(--theme-white);
+    box-shadow: 4px 4px 15px 0 rgba(18, 18, 18, 0.15);
+    border-radius: 20px;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -ms-border-radius: 20px;
+    -o-border-radius: 20px;
+    column-gap: 18px;
+    align-items: center;
+    min-width: 270px;
+}
+.app_btn::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        270deg,
+        rgba(13, 176, 43, 0.1) 0%,
+        rgba(40, 170, 226, 0.1) 100%
+    );
+}
+.app_btn .icon_wrap {
+    position: relative;
+}
+.app_btn .content_wrap {
+    position: relative;
+}
+.app_btn .btn_sm_text {
+    line-height: 1;
+    position: relative;
+    top: 5px;
+    opacity: 0.7;
+}
+.app_btn .btn_content {
+    color: var(--theme-black);
+}
+.download__wp_section .top__row {
+    z-index: 1;
+    position: relative;
+}
+.download__wp_section .top__row .img__wrapper {
+    text-align: right;
+}
+
+.download__wp_section .download__wp_inner {
+    padding-top: min(max(10px, 1.82292vw), 2.1875rem);
+    border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    position: relative;
+    -webkit-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -moz-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -ms-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -o-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+}
+
+.download__wp_section .download__wp_inner::before {
+    content: "";
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    opacity: 0.7;
+    background: var(--theme-gradient);
+    z-index: 0;
+    -webkit-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -moz-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -ms-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -o-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+}
+.download__wp_section .btn-group .primary_btn .btn_text {
+    white-space: unset;
+    line-height: 1.2;
+}
+
+@media only screen and (max-width: 1199px) {
+    .app_btn {
+        padding: 10px 15px;
+        border-radius: 10px;
+        min-width: 200px;
+    }
+    .app_btn .icon_wrap {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 auto;
+    }
+    .download__wp_section .sm-btn-group {
+        column-gap: 20px;
+    }
+}
+.download_waaree_prime_row {
+    /* z-index: 1; */
+    /* position: relative; */
+}
+
+.social_media_btn_inr {
+    /* margin-top: min(max(30px, 3.125vw), 3.75rem);
+    ; */
+}
+
+.download_waaree_prime_row .left_col {
+    /* width: 50%; */
+}
+
+.download_waaree_prime_row .right_col {
+    /* width: 50%; */
+}
+
+.download_waaree_prime_row .right_col .download_mobile_img {
+    /* width: min(max(300px, 31.25vw), 37.5rem); */
+    /* margin-left: auto; */
+}
+.download_waaree_prime_row .right_col .download_mobile_img img {
+    /* width: 100%; */
+}
+.social_media_btn_inr .google_app_icon,
+.social_media_btn_inr .app_store_icon {
+    /* width: min(max(150px, 14.32292vw), 17.1875rem); */
+}
+.social_media_btn_inr .google_app_icon img,
+.social_media_btn_inr .app_store_icon img {
+    /* width: 100% !important; */
+}
+.download__wp_section .btn-group {
+    margin-top: min(max(40px, 4.16667vw), 5rem);
+}
+/* Download Waare Prime Section CSS End */
+
+.steps__section {
+    position: relative;
+    width: 100%;
+    padding-top: min(max(35px, 2.60417vw), 3.125rem);
+    padding-bottom: min(max(80px, 7.29167vw), 8.75rem);
+}
+
+.steps__section .steps__wrapper {
+    margin-top: min(max(30px, 3.125vw), 3.75rem);
+    position: relative;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: min(max(20px, 2.08333vw), 2.5rem);
+}
+
+.steps__section .steps__wrapper .circle_wrapper {
+    width: min(max(150px, 20vw), 24rem);
+    height: min(max(150px, 20vw), 24rem);
+    position: relative;
+}
+
+.steps__section .steps__wrapper .circle_wrapper .outer_cirle {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: min(0.83333vw, 1rem);
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+}
+
+.steps__section .steps__wrapper .circle_wrapper .inner_circle {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    z-index: 1;
+    background: linear-gradient(
+        270deg,
+        rgba(13, 176, 43, 0.5) 0%,
+        rgba(40, 169, 226, 0.5) 100%
+    );
+    box-shadow: 0 14px 34px 0 rgba(0, 0, 0, 0.15);
+}
+
+.steps__section .steps__wrapper .circle_wrapper .inner_circle .step_heading {
+    color: var(--theme-body-color);
+    font-weight: 400;
+    position: relative;
+}
+
+.steps__section .steps__wrapper .circle_wrapper .inner_circle .content__wrap {
+    color: var(--theme-body-color);
+    text-align: center;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-top: min(max(25px, 2.60417vw), 3.125rem);
+    max-width: 80%;
+}
+
+.steps__section
+    .steps__wrapper
+    .circle_wrapper
+    .inner_circle
+    .step_heading::before {
+    content: "";
+    background: var(--theme-white);
+    width: min(max(25px, 1.875vw), 2.25rem);
+    height: 3px;
+    position: absolute;
+    bottom: -1.30208vw;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.steps_slider .swiper-slide::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(max(20px, 2.1875vw), 2.625rem);
+    height: min(max(15px, 1.14583vw), 1.375rem);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="47" height="24" viewBox="0 0 47 24" fill="none"><path d="M46.0607 13.0607C46.6464 12.4749 46.6464 11.5251 46.0607 10.9393L36.5147 1.3934C35.9289 0.807611 34.9792 0.807611 34.3934 1.3934C33.8076 1.97919 33.8076 2.92893 34.3934 3.51472L42.8787 12L34.3934 20.4853C33.8076 21.0711 33.8076 22.0208 34.3934 22.6066C34.9792 23.1924 35.9289 23.1924 36.5147 22.6066L46.0607 13.0607ZM0 12V13.5H45V12V10.5H0V12Z" fill="url(%23paint0_linear_7016_18425)"/><defs><linearGradient id="paint0_linear_7016_18425" x1="45" y1="12.5" x2="0" y2="12.5" gradientUnits="userSpaceOnUse"><stop stop-color="%230DB02B"/><stop offset="1" stop-color="%2328A9E2"/></linearGradient></defs></svg>');
+    z-index: 30;
+    pointer-events: none;
+}
+.steps_slider .swiper-slide:first-child:before {
+    display: none;
+}
+.steps_slider .swiper-slide.no-arrow::before {
+    display: none;
+}
+.steps_slider .swiper-slide {
+    position: relative;
+}
+.steps__section .steps__wrapper .circle_wrapper:first-child::before {
+    display: none;
+}
+.steps_slider .swiper-wrapper {
+    overflow: visible;
+    padding-bottom: 60px;
+}
+.steps_slider .swiper-slide {
+    overflow: visible;
+}
+
+.steps__section .how-work-swipper-pagination {
+    position: absolute;
+    text-align: center;
+    margin: 0 auto;
+    bottom: 0%;
+    z-index: 5;
+}
+.steps__section .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: var(--theme-body-color);
+    border-radius: 12px;
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    -ms-border-radius: 12px;
+    -o-border-radius: 12px;
+}
+.steps__section .swiper-pagination-bullet-active {
+    background: var(--theme-primary);
+}
+.steps__section .swiper-pagination-bullet.swiper-pagination-bullet-active-main {
+    opacity: 1;
+    background: var(--theme-primary);
+}
+
+/* Benefit Waaree section css start */
+.wp__section {
+    position: relative;
+    width: 100%;
+    padding-bottom: min(max(40px, 4.6875vw), 5.625rem);
+    overflow: hidden;
+}
+.wp__section .section_header .heading {
+    margin-bottom: 0.417em;
+}
+.wp__section .wp__wrapper {
+    width: 100%;
+    margin-top: min(max(55px, 5.46875vw), 6.5625rem);
+    position: relative;
+}
+
+.wp__section .wp__wrapper .benefit_waaree_box {
+    border: 1px solid var(--theme-body-color);
+    position: relative;
+    overflow: hidden;
+    border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -webkit-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -moz-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -ms-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+    -o-border-radius: min(max(10px, 1.04167vw), 1.25rem);
+}
+
+.wp__section .wp__wrapper .benefit_waaree_box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #dff2fa 0.31%, #dcf3e6 101.66%);
+    pointer-events: none;
+}
+
+.wp__section .benefit_waaree_box .benefit_waaree_box_inr {
+    width: min(max(300px, 29.94792vw), 35.9375rem);
+    padding: min(max(20px, 1.875vw), 2.25rem) 0px
+        min(max(30px, 3.125vw), 3.75rem) min(max(25px, 2.08333vw), 2.5rem);
+}
+
+.wp__section .benefit_waaree_box_inr .benefit_waaree_outer_circle {
+    border: 1px solid rgb(91, 91, 91, 0.5);
+    border-radius: 100%;
+    padding: 12px;
+    width: min(max(80px, 5.625vw), 6.75rem);
+    height: min(max(80px, 5.625vw), 6.75rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wp__section .benefit_waaree_outer_circle .benefit_waaree_inner_circle {
+    background: var(--theme-white);
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0.78125vw;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+}
+
+.wp__section .benefit_waaree_box .waaree_benefit_right_img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: min(max(250px, 26.66667vw), 32rem);
+}
+
+.wp__section .benefit_waaree_box .waaree_benefit_right_img img {
+    width: 100%;
+    height: 100%;
+}
+
+.wp__section .benefit_waaree_box_inr .benefit_waaree_content {
+    margin-top: min(max(35px, 3.38542vw), 4.0625rem);
+}
+
+.waaree_benefit__slider_btn li {
+    position: absolute;
+    top: 42%;
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.waaree_benefit__slider_btn li.prev-btn-waaree_benefit {
+    left: -6.77083vw;
+}
+
+.waaree_benefit__slider_btn li.next-btn-waaree_benefit {
+    right: -6.77083vw;
+}
+
+.waaree_benefit__slider_btn {
+    width: 100%;
+}
+
+.waaree_benefit__slider_btn li a {
+    width: min(max(45px, 4.53125vw), 5.4375rem);
+    height: min(max(45px, 4.53125vw), 5.4375rem);
+}
+
+/* .wp__section .btn-group {
+    margin-top: min(max(40px, 4.16667vw), 5rem);
+} */
+
+.benefit_waaree_box_inr,
+.waaree_benefit_right_img {
+    position: relative;
+    z-index: 3;
+}
+
+.wp__section .benefit_waaree_content .fs-36 {
+    color: var(--theme-body-color);
+    font-weight: 300;
+    /* padding-bottom: min(max(10px, 1.04167vw), 1.25rem); */
+    margin-bottom: 0.556em;
+}
+
+.wp__section .benefit_waaree_content .content__wrap {
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.wp__slider .swiper-wrapper {
+    overflow: visible;
+    position: relative;
+}
+
+.wp__slider .swiper-slide {
+    transition: all 1s ease-in-out;
+}
+
+.wp__slider .swiper {
+    aspect-ratio: auto;
+   height: 32.04167vw;
+    margin: auto;
+}
+
+.wp__slider .swiper-slide {
+    overflow: hidden;
+}
+
+.wp__slider .swiper-slide img {
+    width: 100%;
+    height: auto;
+}
+
+/* Default slide - no background overlay */
+.wp__section .wp__wrapper .benefit_waaree_box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wp__slider .swiper-slide-active .benefit_waaree_box::after {
+    background: linear-gradient(90deg, #dff2fa 0.31%, #dcf3e6 101.66%);
+    opacity: 1;
+}
+
+.wp__slider .swiper-slide {
+    z-index: 1;
+}
+
+.wp__section .swiper-button-disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+.wp__slider .swiper-slide .benefit_waaree_outer_circle {
+    opacity: 0;
+}
+
+.wp__slider .swiper-slide.swiper-slide-active .benefit_waaree_outer_circle {
+    opacity: 1;
+}
+
+/* Benefit Waaree section css start */
+/* waaree prime faq start */
+.wp__form_section {
+    padding-bottom: min(max(40px, 4.1667vw), 80px);
+}
+.wp__form_section .section_header {
+    padding-right: 0;
+}
+
+/* waaree prime faq end */
+
+/* Responsive css start  */
+
+@media (max-width: 1440px) {
+    .steps_slider .swiper-slide::before {
+        width: 50px;
+        height: 20px;
+    }
+}
+@media (max-width: 1199px) {
+    .wp__section {
+        padding-top: min(max(20px, 1.5625vw), 1.875rem);
+        padding-bottom: 0;
+    }
+    .wp__section .wp__wrapper {
+        margin-top: min(max(55px, 8.46875vw), 6.5625rem);
+    }
+    .waaree_benefit__slider_btn li.next-btn-waaree_benefit {
+        right: -8.77083vw;
+    }
+    .waaree_benefit__slider_btn li.prev-btn-waaree_benefit {
+        left: -8.77083vw;
+    }
+    .wp__slider {
+        /* height: 35vw; */
+    }
+    .wp__slider .swiper {
+        height: 35vw;
+        margin-bottom: 30px;
+    }
+    .steps__section .steps__wrapper .circle_wrapper {
+        width: 285px;
+        height: 285px;
+    }
+    .steps_slider .swiper-slide::before {
+        width: 50px;
+        height: 20px;
+    }
+    .download__wp_section .download__wp_inner {
+        padding-top: 4.5vw;
+    }
+    .social_media_btn_inr {
+        margin-bottom: 2vw;
+    }
+}
+@media (max-width: 991px) {
+    .waaree_benefit__slider_btn li.prev-btn-waaree_benefit {
+        position: relative;
+        left: unset;
+        top: unset;
+        transform: none;
+    }
+    .waaree_benefit__slider_btn li.next-btn-waaree_benefit {
+        position: relative;
+        right: unset;
+        top: unset;
+        transform: none;
+    }
+    .waaree_benefit__slider_btn {
+        justify-content: center;
+        column-gap: 30px;
+        margin-bottom: 30px;
+    }
+    .waaree_benefit__slider_btn li,
+    .waaree_benefit__slider_btn li a svg {
+        width: 40px;
+        height: 40px;
+    }
+    .wp__section .wp__wrapper {
+        margin-top: min(max(55px, 10.46875vw), 6.5625rem);
+    }
+    .wp__slider {
+        /* height: 350px; */
+    }
+    .wp__slider .swiper {
+        height: 40vw;
+    }
+    .wp__section .benefit_waaree_box .benefit_waaree_box_inr {
+        width: min(max(400px, 29.94792vw), 35.9375rem);
+    }
+    .wp__section .benefit_waaree_box .waaree_benefit_right_img {
+        width: min(max(320px, 26.66667vw), 32rem);
+    }
+    .wp__section .benefit_waaree_outer_circle .benefit_waaree_inner_circle {
+        padding: 10px;
+    }
+    .wp__section .benefit_waaree_content .content__wrap {
+        font-size: 16px;
+    }
+    .steps__section .steps__wrapper .circle_wrapper {
+        height: min(max(150px, 43vw), 24rem);
+    }
+    .steps__section .steps__wrapper .circle_wrapper .outer_cirle {
+        padding: 18px;
+    }
+    .steps__section
+        .steps__wrapper
+        .circle_wrapper
+        .inner_circle
+        .step_heading {
+        font-size: 24px;
+    }
+    .steps__section
+        .steps__wrapper
+        .circle_wrapper
+        .inner_circle
+        .content__wrap {
+        font-size: 24px;
+    }
+    .steps__section
+        .steps__wrapper
+        .circle_wrapper
+        .inner_circle
+        .step_heading::before {
+        width: min(max(42px, 1.875vw), 2.25rem);
+        height: 5px;
+        bottom: -1.6vw;
+    }
+    .steps__section .steps__wrapper .circle_wrapper .outer_cirle {
+        width: 345px;
+        height: 345px;
+    }
+    .steps_slider .swiper-slide::before {
+        width: 45px;
+        height: 18px;
+    }
+    .download__wp_section .section_header {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .download__wp_section .sm-btn-group {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .download__wp_section .top__row .img__wrapper {
+        text-align: center;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 20px;
+    }
+}
+@media (max-width: 768px) {
+    .steps__section .steps__wrapper .circle_wrapper .outer_cirle {
+        width: 325px;
+        height: 325px;
+    }
+}
+@media (max-width: 767px) {
+    .download_waaree_prime_row {
+        /* z-index: 1; */
+        /* position: relative; */
+        /* flex-wrap: wrap; */
+    }
+    .download_waaree_prime_row .left_col {
+        /* width: 100%; */
+    }
+    .download_waaree_prime_row .right_col {
+        /* width: 100%; */
+        /* margin-top: 25px; */
+    }
+    .download__wp_section .download__wp_inner {
+        padding-top: 35px;
+        padding-left: 20px;
+    }
+    .steps__section .steps__wrapper .circle_wrapper {
+        width: 100%;
+        height: auto;
+    }
+    .steps_slider .swiper-slide::before {
+        display: none;
+    }
+    .waaree_benefit__slider_btn li.prev-btn-waaree_benefit {
+        /* left: 35%; */
+        /* top: inherit; */
+    }
+    .waaree_benefit__slider_btn li.next-btn-waaree_benefit {
+        /* right: 35%; */
+        /* top: inherit; */
+    }
+    .waaree_benefit__slider_btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+    .wp__section .wp__wrapper {
+        margin-bottom: 60px;
+        margin-top: 35px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .steps__section .steps__wrapper .circle_wrapper .outer_cirle {
+        width: 300px;
+        height: 300px;
+        margin: auto;
+    }
+    .steps__section
+        .steps__wrapper
+        .circle_wrapper
+        .inner_circle
+        .content__wrap {
+        margin-top: 35px;
+    }
+    .steps__section
+        .steps__wrapper
+        .circle_wrapper
+        .inner_circle
+        .step_heading::before {
+        width: min(max(42px, 1.875vw), 2.25rem);
+        height: 4px;
+        bottom: -3.6vw;
+    }
+    .wp__slider .swiper {
+        height: 77vw;
+        height: auto;
+    }
+    .wp__section .benefit_waaree_box .benefit_waaree_box_inr {
+        width: 100%;
+        padding-right: 20px;
+    }
+    .wp__section .benefit_waaree_box .waaree_benefit_right_img {
+        display: none;
+    }
+}
+/* Responsive css end */
