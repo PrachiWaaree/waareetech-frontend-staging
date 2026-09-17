@@ -23,7 +23,7 @@
     "gsap": "^3.13.0",
     "html-react-parser": "^5.2.6",
     "lodash": "^4.17.21",
-    "next": "15.3.8",
+    "next": "15.5.25",
     "pnpm": "^10.12.2",
     "prop-types": "^15.8.1",
     "react": "^19.0.0",
@@ -41,6 +41,6 @@
   "devDependencies": {
     "@playwright/test": "^1.55.0",
     "eslint": "^9.39.2",
-    "eslint-config-next": "^16.0.10"
+    "eslint-config-next": "15.5.25"
   }
 }
