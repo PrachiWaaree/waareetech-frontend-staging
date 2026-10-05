@@ -42,7 +42,7 @@ const securityHeaders = [
               ${NEXT_PUBLIC_SITE_URL_CSP};
 
 
-            script-src-elem 'self' 'unsafe-inline' 'unsafe-eval'
+            script-src-elem 'self' 'unsafe-inline'
                 https://www.google-analytics.com
                 https://www.clarity.ms
                 https://scripts.clarity.ms
@@ -70,7 +70,7 @@ const securityHeaders = [
                 https://*.tradingview.com
                 ${NEXT_PUBLIC_SITE_URL_CSP};
 
-            img-src 'self' data: https: http:
+            img-src 'self' data: https:
                 https://maps.gstatic.com
                 https://maps.googleapis.com
                 ${NEXT_PUBLIC_SITE_URL_CSP};
@@ -162,7 +162,7 @@ const nextConfig = {
     reactStrictMode: false, // Keep match with original Tech CMS configuration
     poweredByHeader: false,
     trailingSlash: true,
-    productionBrowserSourceMaps: true,
+    productionBrowserSourceMaps: false, // VAPT CWE-540: do not ship source maps to browsers
     
     serverExternalPackages: [],
     
