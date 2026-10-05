@@ -152,7 +152,8 @@ const securityHeaders = [
         value: "camera=(), microphone=(), geolocation=()",
     },
     { key: "X-XSS-Protection", value: "1; mode=block" },
-    { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
+    // Cross-Origin-Embedder-Policy removed: "require-corp" blocks third-party
+    // widgets (e.g. TradingView) that do not send CORP headers.
     { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
     { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
     { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
