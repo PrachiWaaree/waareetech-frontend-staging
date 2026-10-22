@@ -2,18 +2,18 @@
 
 const SITE_URL = process.env.SITE_URL || "";
 const NEXT_PUBLIC_SITE_URL_CSP = process.env.NEXT_PUBLIC_SITE_URL_CSP || "";
-const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || "https://welapi.waareetech.com";
+const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.waareetech.com";
 const isDev = process.env.NODE_ENV !== "production";
 const DEV_EVAL = isDev ? "'unsafe-eval'" : "";
 
 // Safely extract hostname for image remote patterns
-let IMAGE_HOSTNAME = "welapi.waareetech.com";
+let IMAGE_HOSTNAME = "api.waareetech.com";
 try {
     if (NEXT_PUBLIC_API_URL) {
         IMAGE_HOSTNAME = new URL(NEXT_PUBLIC_API_URL).hostname;
     }
 } catch (e) {
-    IMAGE_HOSTNAME = NEXT_PUBLIC_API_URL.replace(/https?:\/\//, "").split("/")[0] || "welapi.waareetech.com";
+    IMAGE_HOSTNAME = NEXT_PUBLIC_API_URL.replace(/https?:\/\//, "").split("/")[0] || "api.waareetech.com";
 }
 
 const securityHeaders = [
