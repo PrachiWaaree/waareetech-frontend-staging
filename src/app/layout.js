@@ -69,6 +69,12 @@ export default async function RootLayout({ children }) {
                 {/* Preconnect to Google Fonts to reduce font latency */}
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+                <meta
+                    name="google-site-verification"
+                    content="HzzdTsJXuBpa9duZjJPa_un9GVqhIG-eHh7DAbfSP7A"
+                />
+
                 {/* CMS header scripts belong in <head> */}
                 {!!global_header_script &&
                     parseCmsScriptsSafely(global_header_script)}
