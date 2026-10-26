@@ -40,11 +40,13 @@ import "@/styles/hide-show.css";
 import { primaryFont } from "@/theme";
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
 import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";
+import { buildCanonicalUrl } from "@/config/canonical";
 
 export async function generateMetadata() {
     const meta = await getMetaData(["root"]);
     return {
         ...meta,
+        alternates: { canonical: buildCanonicalUrl([]) },
         robots: {
             index: process.env.NEXT_PUBLIC_ROBOTS_INDEX === "true",
             follow: process.env.NEXT_PUBLIC_ROBOTS_FOLLOW === "true",

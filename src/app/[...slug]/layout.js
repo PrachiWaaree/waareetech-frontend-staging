@@ -1,11 +1,16 @@
 //
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
 import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";
+import { buildCanonicalUrl } from "@/config/canonical";
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
+    const meta = await getMetaData(slug);
 
-    return getMetaData(slug);
+    return {
+        ...meta,
+        alternates: { canonical: buildCanonicalUrl(slug) },
+    };
 }
 
 export default async function Layout({ children, params }) {
