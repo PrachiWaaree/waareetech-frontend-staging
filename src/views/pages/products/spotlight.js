@@ -1,8 +1,24 @@
 "use client";
 import { OptimizedImage } from "@/components";
 
-import { useMediaQuery } from "@uidotdev/usehooks";
+import { useEffect, useState } from "react";
 import { getImageURL } from "@/lib";
+
+// SSR-safe media query: @uidotdev/usehooks' useMediaQuery throws during server
+// rendering, which made every page with this section return HTTP 500.
+const useIsMobile = (query) => {
+    const [matches, setMatches] = useState(false);
+
+    useEffect(() => {
+        const mql = window.matchMedia(query);
+        const update = () => setMatches(mql.matches);
+        update();
+        mql.addEventListener("change", update);
+        return () => mql.removeEventListener("change", update);
+    }, [query]);
+
+    return matches;
+};
 
 export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
     const {
@@ -12,7 +28,7 @@ export const ProductPageSpotlight = ({ data = {}, slug = "innovative" }) => {
         spotlight,
     } = data;
 
-    const is768 = useMediaQuery("only screen and (max-width : 767px)");
+    const is768 = useIsMobile("only screen and (max-width : 767px)");
 
     return (
         <section className="spotlight__section" id={slug}>
