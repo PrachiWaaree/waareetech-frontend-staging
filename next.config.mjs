@@ -355,6 +355,18 @@ const nextConfig = {
                 ],
             },
             {
+                // robots.txt must not be cached for a year like other .txt
+                // files, or edits never reach browsers/crawlers/the CDN.
+                // Listed after the rule above so it overrides it.
+                source: "/robots.txt",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: "public, max-age=3600, must-revalidate",
+                    },
+                ],
+            },
+            {
                 // Cache proxied backend media (images & videos) for 30 days
                 source: "/upload/:path*",
                 headers: [
