@@ -41,6 +41,7 @@ import { primaryFont } from "@/theme";
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
 import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";
 import { buildCanonicalUrl } from "@/config/canonical";
+import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, toJsonLd } from "@/config/schema";
 
 export async function generateMetadata() {
     const meta = await getMetaData(["root"]);
@@ -88,6 +89,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <meta
                     name="google-site-verification"
                     content="HzzdTsJXuBpa9duZjJPa_un9GVqhIG-eHh7DAbfSP7A"
+                />
+
+                {/* Site-wide schema (src/config/schema.js), as on waaree.com */}
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: toJsonLd([ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]),
+                    }}
                 />
 
                 {/* CMS header scripts belong in <head> */}
