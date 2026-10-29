@@ -104,7 +104,7 @@ export const OfficePageContact = ({ data = {}, slug="regional_contact" }) => {
                                                                         <div className="content_wrap text-white">
                                                                             <a
                                                                                 className="d-inline-flex"
-                                                                                href={`tel:${item.contact.replace(
+                                                                                href={`tel:${(item.contact ?? "").replace(
                                                                                     /[^0-9]/g,
                                                                                     ""
                                                                                 )}`}

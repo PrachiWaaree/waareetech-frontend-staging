@@ -93,4 +93,4 @@ export const getPaginationRange = (current, total, siblingCount = 1) => {
 };
 
 export const stripHtml = (text = "") =>
-    text.replace(/<\/?[^>]+(>|$)/g, "").trim();
+    (text ?? "").replace(/<\/?[^>]+(>|$)/g, "").trim();
