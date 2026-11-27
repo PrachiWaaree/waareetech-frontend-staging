@@ -2015,6 +2015,10 @@ html {
     .product_home_slider .swiper-slide {
         transform: scale(1);
     }
+    /* one slide per view on mobile: show text on the visible (active) slide */
+    .product_home_slider .swiper-slide.swiper-slide-active .product_content {
+        display: block;
+    }
     .product_home_bottome .product_home_left,
     .product_home_bottome .product_home_right {
         display: none;
@@ -2055,7 +2059,7 @@ html {
         display: flex;
         flex-direction: row-reverse;
         gap: 20px;
-        margin-top: -25px;
+        margin-top: 10px;
     }
     .product_highlight_list ul li {
         width: 100%;
