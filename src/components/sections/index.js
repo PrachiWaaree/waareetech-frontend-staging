@@ -141,6 +141,17 @@ import {
     InvestorDiscloser,
     HomePageWaareeStocks,
     InvertorFeatureSection,
+    EssHeader,
+    EssFooter,
+    EssHero,
+    EssProducts,
+    EssCellToSystem,
+    EssApplications,
+    EssUseCases,
+    EssManufacturing,
+    EssPartners,
+    EssGlobal,
+    EssEcosystem,
 } from "@/views";
 import { InvertorPageInitiatives } from "@/views/pages/foundation/invertor_initiatives";
 
@@ -587,4 +598,21 @@ export const ALL_SECTIONS = {
     ["stocks"]: (data, slug) => (
         <HomePageWaareeStocks data={data} slug={slug} />
     ),
+    ["ess_header"]: (data, slug) => <EssHeader data={data} slug={slug} />,
+    ["ess_footer"]: (data, slug) => <EssFooter data={data} slug={slug} />,
+    ["ess_hero"]: (data, slug) => <EssHero data={data} slug={slug} />,
+    ["ess_products"]: (data, slug) => <EssProducts data={data} slug={slug} />,
+    ["ess_cell_to_system"]: (data, slug) => (
+        <EssCellToSystem data={data} slug={slug} />
+    ),
+    ["ess_applications"]: (data, slug) => (
+        <EssApplications data={data} slug={slug} />
+    ),
+    ["ess_use_cases"]: (data, slug) => <EssUseCases data={data} slug={slug} />,
+    ["ess_manufacturing"]: (data, slug) => (
+        <EssManufacturing data={data} slug={slug} />
+    ),
+    ["ess_partners"]: (data, slug) => <EssPartners data={data} slug={slug} />,
+    ["ess_global"]: (data, slug) => <EssGlobal data={data} slug={slug} />,
+    ["ess_ecosystem"]: (data, slug) => <EssEcosystem data={data} slug={slug} />,
 };

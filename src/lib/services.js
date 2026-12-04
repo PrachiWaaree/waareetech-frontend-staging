@@ -49,12 +49,19 @@ const setCachedResponse = (type, slug = [], language = "en", value = null) => {
     return value;
 };
 
+// Landing pages that bring their own header/footer section (e.g. the ESS microsite)
+// are rendered without the main site header and footer.
+const STANDALONE_SECTIONS = ["ess_header"];
+
 const renderPageResponse = (response = {}, slug = []) => (
     <PagesLayout
         headerData={response?.header?.data}
         footerData={response?.footer?.data}
         whatssAppConfig={response?.whatsapp}
         otherData={response?.other_data}
+        standalone={(response?.data || []).some((s) =>
+            STANDALONE_SECTIONS.includes(s?.component),
+        )}
     >
         <PagesSectionsView sectionsData={response?.data} slug={slug} />
     </PagesLayout>

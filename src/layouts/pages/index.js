@@ -9,16 +9,17 @@ export const PagesLayout = ({
     children,
     otherData,
     whatssAppConfig,
+    standalone = false,
 }) => {
 
     return (
         <>
             <CommonContextProvider {...otherData}>
-                <CommonHeader data={headerData} />
+                {!standalone && <CommonHeader data={headerData} />}
 
                 {children}
 
-                <CommonFooter data={footerData} />
+                {!standalone && <CommonFooter data={footerData} />}
 
 
             </CommonContextProvider>

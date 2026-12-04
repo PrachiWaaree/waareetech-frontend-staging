@@ -72,3 +72,4 @@ export * from "./solution-detail";
 export * from "./privacy_policy";
 export * from "./shareholders";
 export * from "./investor_discloser";
+export * from "./ess";

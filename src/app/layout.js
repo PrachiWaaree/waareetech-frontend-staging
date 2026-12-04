@@ -37,6 +37,7 @@ import "@/styles/our-project.css";
 import "@/styles/grievance.css";
 import "@/styles/solution-details.css";
 import "@/styles/hide-show.css";
+import "@/styles/ess-experience-centre.css";
 import { primaryFont } from "@/theme";
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
 import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";
