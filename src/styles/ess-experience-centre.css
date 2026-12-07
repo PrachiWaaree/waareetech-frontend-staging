@@ -189,7 +189,7 @@
     flex: 0 0 auto;
 }
 .ess_brand img {
-    height: 34px;
+    height: 46px;
     width: auto;
     display: block;
 }
@@ -1236,7 +1236,7 @@ html.ess-app .ess_hero > .custom-container {
         gap: 8px;
     }
     .ess_brand img {
-        height: 18px;
+        height: 26px;
     }
     .ess_brand_text {
         padding-left: 8px;
