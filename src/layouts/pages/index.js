@@ -1,6 +1,7 @@
 "use client";
 import { CommonContextProvider } from "@/contexts";
 import { CommonFooter, CommonHeader } from "@/components";
+import { EssDisplayContext } from "@/views/pages/ess/mode";
 
 export const PagesLayout = ({
     sectionsData,
@@ -10,6 +11,7 @@ export const PagesLayout = ({
     otherData,
     whatssAppConfig,
     standalone = false,
+    essDisplay = false,
 }) => {
 
     return (
@@ -17,7 +19,7 @@ export const PagesLayout = ({
             <CommonContextProvider {...otherData}>
                 {!standalone && <CommonHeader data={headerData} />}
 
-                {children}
+                <EssDisplayContext.Provider value={essDisplay}>{children}</EssDisplayContext.Provider>
 
                 {!standalone && <CommonFooter data={footerData} />}
 

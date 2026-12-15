@@ -38,6 +38,7 @@ import "@/styles/grievance.css";
 import "@/styles/solution-details.css";
 import "@/styles/hide-show.css";
 import "@/styles/ess-experience-centre.css";
+import "@/styles/ess-display.css";
 import { primaryFont } from "@/theme";
 import { getMetaData, getMetaDetailsAPI } from "@/lib";
 import { parseCmsScriptsSafely } from "@/lib/script-sanitizer";

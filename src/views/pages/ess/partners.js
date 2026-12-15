@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { EssIcon } from "./ess-icons";
 import { ESS_MAP_URLS, EssMap, escAttr, useMapData, useSeen } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, parseLines } from "./utils";
+import { useEssDisplay } from "./mode";
+import { EssMediaPanel, parseGallery } from "./media-panel";
 
 const fmt = (n) => Number(n || 0).toLocaleString("en-IN");
 
@@ -30,6 +32,8 @@ export const EssPartners = ({ data = {}, slug = "ess_partners" }) => {
     const geo = useMapData(ESS_MAP_URLS.india, seen);
     const [channel, setChannel] = useState("all");
     const [picked, setPicked] = useState(null);
+    const display = useEssDisplay();
+    const { panel_title = "", panel_subtitle = "" } = data;
 
     const valueOf = (state) => {
         const r = rows[state];
@@ -120,7 +124,52 @@ export const EssPartners = ({ data = {}, slug = "ess_partners" }) => {
                         {map_note && <p className="ess_map_note">{map_note}</p>}
                     </div>
 
-                    {channels.length > 0 && (
+                    {display && (
+                        <div className="ess_card essd_side">
+                            {(panel_title || panel_subtitle) && (
+                                <div className="essd_panel_head">
+                                    <div>
+                                        {panel_title && <h3>{panel_title}</h3>}
+                                        {panel_subtitle && <span>{panel_subtitle}</span>}
+                                    </div>
+                                </div>
+                            )}
+                            <EssMediaPanel items={parseGallery(data?.gallery)} />
+                            {channels.length > 0 && (
+                                <div className="essd_rows">
+                                    {channels.map((c, i) => (
+                                        <button
+                                            type="button"
+                                            className="essd_row"
+                                            key={i}
+                                            aria-pressed={channel === i}
+                                            onClick={() => setChannel(channel === i ? "all" : i)}
+                                        >
+                                            <span className="essd_row_icon">
+                                                <EssIcon name={c.icon} />
+                                            </span>
+                                            <span className="essd_row_text">
+                                                <b>{c.name}</b>
+                                                {c.description && <small>{c.description}</small>}
+                                            </span>
+                                            {c.count && <b className="ess_chan_num">{String(c.count).split(" ")[0]}</b>}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                            {advantages.length > 0 && (
+                                <div className="essd_tags">
+                                    {advantages.map(([icon, text], i) => (
+                                        <span key={i}>
+                                            <EssIcon name={icon} />
+                                            {text}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                    {!display && channels.length > 0 && (
                         <div className="ess_channels">
                             {channels.map((c, i) => (
                                 <div className="ess_card ess_channel" key={i}>
@@ -138,7 +187,7 @@ export const EssPartners = ({ data = {}, slug = "ess_partners" }) => {
                     )}
                 </div>
 
-                {advantages.length > 0 && (
+                {!display && advantages.length > 0 && (
                     <div className="ess_card ess_strip">
                         {adv_title && <h4>{adv_title}</h4>}
                         {advantages.map(([icon, text], i) => (

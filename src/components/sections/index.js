@@ -152,6 +152,7 @@ import {
     EssPartners,
     EssGlobal,
     EssEcosystem,
+    EssDisplay,
 } from "@/views";
 import { InvertorPageInitiatives } from "@/views/pages/foundation/invertor_initiatives";
 
@@ -615,4 +616,5 @@ export const ALL_SECTIONS = {
     ["ess_partners"]: (data, slug) => <EssPartners data={data} slug={slug} />,
     ["ess_global"]: (data, slug) => <EssGlobal data={data} slug={slug} />,
     ["ess_ecosystem"]: (data, slug) => <EssEcosystem data={data} slug={slug} />,
+    ["ess_display"]: (data, slug) => <EssDisplay data={data} slug={slug} />,
 };

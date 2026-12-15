@@ -15,6 +15,8 @@ import {
     useSeen,
 } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, isYes, parseLines } from "./utils";
+import { useEssDisplay } from "./mode";
+import { EssMediaPanel, parseGallery, toMediaItem } from "./media-panel";
 
 const FACTS = [
     ["factory", "Plant type", "type"],
@@ -54,6 +56,7 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
     });
     const [chip, setChip] = useState("all");
     const [light, setLight] = useState(null);
+    const display = useEssDisplay();
 
     const proj = useMemo(() => (geo ? mercator(geo) : null), [geo]);
     const byState = useMemo(() => {
@@ -233,7 +236,53 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
                         </div>
                     </div>
 
-                    {plant && (
+                    {plant && display && (
+                        <div className="ess_card ess_plant essd_plant" aria-live="polite">
+                            <div className="essd_panel_head">
+                                <div>
+                                    <h3>{placeName(plant)}</h3>
+                                    <span>{plant.title || "Manufacturing facility"}</span>
+                                </div>
+                                {plants.length > 1 && (
+                                    <div className="essd_pager">
+                                        <button
+                                            type="button"
+                                            aria-label="Previous facility"
+                                            onClick={() => pickPlant((current - 1 + plants.length) % plants.length)}
+                                        >
+                                            <EssIcon name="left" />
+                                        </button>
+                                        <span>
+                                            {current + 1} of {plants.length}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            aria-label="Next facility"
+                                            onClick={() => pickPlant((current + 1) % plants.length)}
+                                        >
+                                            <EssIcon name="arrow" />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                            <EssMediaPanel
+                                items={[toMediaItem("Plant walkthrough", plant.video, "play"), ...parseGallery(plant.gallery)]}
+                            />
+                            <div className="essd_facts">
+                                {FACTS.map(([icon, label, key]) => (
+                                    <div className={`essd_fact${key === "products" ? " wide" : ""}`} key={key}>
+                                        <EssIcon name={icon} />
+                                        <div>
+                                            <small>{label}</small>
+                                            <b className={plant[key] ? "" : "tbc"}>{plant[key] || "To be added"}</b>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {plant && !display && (
                         <div className="ess_card ess_plant" aria-live="polite">
                             <div className="ess_plant_head">
                                 <h3>{placeName(plant)}</h3>

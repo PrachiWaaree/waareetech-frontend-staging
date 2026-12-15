@@ -9,3 +9,4 @@ export * from "./manufacturing";
 export * from "./partners";
 export * from "./global";
 export * from "./ecosystem";
+export * from "./display";

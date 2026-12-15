@@ -5,6 +5,7 @@ import { getImageURL } from "@/lib";
 import { EssIcon } from "./ess-icons";
 import { essArt } from "./ess-art";
 import { ESS_ANCHORS, asList, parseLines } from "./utils";
+import { EssMediaPanel, mediaSrc, toMediaItem } from "./media-panel";
 
 const TABS = [
     { id: "overview", label: "Overview" },
@@ -26,7 +27,7 @@ const ProductVisual = ({ product, small = false }) => {
 };
 
 // CMS: { title, description, list: [product], powers_title, powers }
-// product: { name, short, tagline, image, art, summary, key_values, features, specs, applications }
+// product: { name, short, tagline, image, art, video, summary, key_values, features, specs, applications }
 export const EssProducts = ({ data = {}, slug = "ess_products" }) => {
     const { title = "", description = "", powers_title = "" } = data;
     const products = asList(data?.list).filter((p) => p?.name);
@@ -126,6 +127,12 @@ export const EssProducts = ({ data = {}, slug = "ess_products" }) => {
                                             </div>
                                         ))}
                                     </div>
+                                    {mediaSrc(product.video) && (
+                                        <EssMediaPanel
+                                            className="ess_product_video"
+                                            items={[toMediaItem(`${product.name}: product video`, product.video, "play")]}
+                                        />
+                                    )}
                                 </div>
                             )}
 

@@ -51,7 +51,7 @@ const setCachedResponse = (type, slug = [], language = "en", value = null) => {
 
 // Landing pages that bring their own header/footer section (e.g. the ESS microsite)
 // are rendered without the main site header and footer.
-const STANDALONE_SECTIONS = ["ess_header"];
+const STANDALONE_SECTIONS = ["ess_header", "ess_display"];
 
 const renderPageResponse = (response = {}, slug = []) => (
     <PagesLayout
@@ -62,6 +62,7 @@ const renderPageResponse = (response = {}, slug = []) => (
         standalone={(response?.data || []).some((s) =>
             STANDALONE_SECTIONS.includes(s?.component),
         )}
+        essDisplay={(response?.data || []).some((s) => s?.component === "ess_display")}
     >
         <PagesSectionsView sectionsData={response?.data} slug={slug} />
     </PagesLayout>

@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { EssIcon } from "./ess-icons";
 import { ESS_MAP_URLS, EssMap, MapLabel, escAttr, naturalEarth, placeLabels, useMapData, useSeen } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, parseLines, parseNumbers } from "./utils";
+import { useEssDisplay } from "./mode";
+import { EssMediaPanel, parseGallery } from "./media-panel";
 
 const HUB = [21, 78]; // India
 
@@ -33,6 +35,8 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
     const geo = useMapData(ESS_MAP_URLS.world, seen);
     const [current, setCurrent] = useState(-1);
     const [focusIdx, setFocusIdx] = useState(-1);
+    const display = useEssDisplay();
+    const { panel_title = "", panel_subtitle = "" } = data;
     const proj = useMemo(() => (geo ? naturalEarth(geo) : null), [geo]);
 
     const base = useMemo(() => {
@@ -175,7 +179,35 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
                         </div>
                     </div>
 
-                    {footprint.length > 0 && (
+                    {display && (
+                        <div className="ess_card essd_side">
+                            {(panel_title || panel_subtitle) && (
+                                <div className="essd_panel_head">
+                                    <div>
+                                        {panel_title && <h3>{panel_title}</h3>}
+                                        {panel_subtitle && <span>{panel_subtitle}</span>}
+                                    </div>
+                                </div>
+                            )}
+                            <StatList text={stats} className="ess_stats essd_statrow" />
+                            <EssMediaPanel items={parseGallery(data?.gallery)} />
+                            {footprint.length > 0 && (
+                                <div className="essd_fp">
+                                    {footprint.map((f, i) => (
+                                        <button type="button" key={i} aria-pressed={i === current} onClick={() => pickSite(i)}>
+                                            <span className="ess_flag">{f.code}</span>
+                                            <span>
+                                                <b>{f.name}</b>
+                                                <span className="ess_big">{f.value}</span>
+                                                {f.note && <small>{f.note}</small>}
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                    {!display && footprint.length > 0 && (
                         <div className="ess_card ess_fp">
                             {footprint_title && <h3>{footprint_title}</h3>}
                             {footprint.map((f, i) => (
@@ -192,7 +224,7 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
                     )}
                 </div>
 
-                {advantages.length > 0 && (
+                {!display && advantages.length > 0 && (
                     <div className="ess_card ess_strip">
                         {adv_title && <h4>{adv_title}</h4>}
                         {advantages.map(([icon, text], i) => (
