@@ -527,37 +527,6 @@ html.ess-display .essd_home.ess_view_on {
     }
 }
 
-/* attract tour hint */
-.essd_touch {
-    position: fixed;
-    left: 50%;
-    bottom: calc(var(--ess-foot-h, 90px) + 18px);
-    z-index: 40;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    background: var(--essd-btn);
-    color: #fff;
-    font-weight: 700;
-    font-size: 17px;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
-    animation: essd-bob 2.4s ease-in-out infinite;
-    pointer-events: none;
-}
-.essd_touch .ess-icon {
-    width: 22px;
-    height: 22px;
-    color: #fff;
-}
-@keyframes essd-bob {
-    50% {
-        transform: translate(-50%, -6px);
-    }
-}
-
 /* ---------- tile pictures: motion ---------- */
 .da-float {
     animation: da-float 5s var(--d, 0s) ease-in-out infinite;
@@ -1281,4 +1250,22 @@ html.ess-display .ess_view_on .ess_arc {
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* ---------- products view: no repeated name/tagline on the right; selected product in brand gradient ---------- */
+html.ess-display .ess_product_info > h3,
+html.ess-display .ess_product_info > .ess_tagline {
+    display: none;
+}
+html.ess-display .ess_product_pick[aria-selected="true"] {
+    background: var(--essd-btn);
+    border-color: transparent;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+html.ess-display .ess_product_pick[aria-selected="true"] b,
+html.ess-display .ess_product_pick[aria-selected="true"] small {
+    color: #fff;
+}
+html.ess-display .ess_product_pick[aria-selected="true"] .ess_product_thumb {
+    background: rgba(255, 255, 255, 0.18);
 }

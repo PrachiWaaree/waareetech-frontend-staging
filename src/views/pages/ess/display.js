@@ -6,7 +6,7 @@ import { EssIcon } from "./ess-icons";
 import { EssArtDefs } from "./ess-art";
 import { doorArt } from "./display-art";
 import { ESSD_SKYLINE } from "./display-skyline";
-import { asList, isYes, toAnchor } from "./utils";
+import { asList, toAnchor } from "./utils";
 
 const THEME_KEY = "ess-display-theme";
 const HOME_ID = "ess-display-home";
@@ -39,7 +39,9 @@ const countUp = (el) => {
 // Experience Centre display (kiosk screen). One per page, as the first section.
 // It draws the screen frame (top bar, living background, skyline), the home
 // screen with picture tiles, and switches the other ESS sections as views.
-// CMS: { logo, title, description, idle_seconds, attract,
+// Sections change only when a visitor taps; after a quiet spell the screen
+// goes back home for the next visitor (it never moves between sections on its own).
+// CMS: { logo, title, description, idle_seconds,
 //        tiles: [{ title, note, view, art }] }   view = the section's id, e.g. ess-products
 export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
     const { logo, title = "", description = "" } = data;
@@ -51,7 +53,6 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
         [data?.tiles]
     );
     const idleMs = Math.max(20, parseInt(data?.idle_seconds, 10) || 90) * 1000;
-    const attract = data?.attract === undefined || data?.attract === "" ? true : isYes(data.attract);
     const logoSrc = logo?.src ? getImageURL(logo.src) : "";
 
     const topRef = useRef(null);
@@ -59,7 +60,6 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
     const [active, setActive] = useState(HOME_ID);
     const [head, setHead] = useState({ title: "", lead: "" });
     const [dark, setDark] = useState(true);
-    const [touring, setTouring] = useState(false);
 
     // screen mode, theme (dark by default on the display) and frame sizes
     useEffect(() => {
@@ -82,7 +82,7 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
         return () => {
             observer.disconnect();
             root.removeEventListener("contextmenu", noMenu);
-            root.classList.remove("ess-app", "ess-display", "essd-at-home", "essd-touring");
+            root.classList.remove("ess-app", "ess-display", "essd-at-home");
             root.removeAttribute("data-ess-theme");
         };
     }, []);
@@ -164,52 +164,28 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
         }
     }, []);
 
-    // kiosk: after a quiet spell go back home (fresh start for the next visitor),
-    // then play an attract tour through the tiles until someone touches the screen
+    // idle: close any open popup, pause videos and go back home
     useEffect(() => {
-        let idleTimer = null;
-        let tourTimer = null;
-        let step = 0;
-        const stopTour = () => {
-            clearInterval(tourTimer);
-            tourTimer = null;
-            setTouring(false);
-        };
-        const startTour = () => {
-            if (!attract || !tiles.length || tourTimer) return;
-            setTouring(true);
-            step = 0;
-            const next = () => {
-                const tile = tiles[step % (tiles.length + 1)];
-                step += 1;
-                if (tile) showView(tile.view, document.querySelector(`[data-door="${tile.view}"]`));
-                else goHome();
-            };
-            tourTimer = setInterval(next, 11000);
-        };
-        const wake = () => {
-            if (tourTimer) stopTour();
-            clearTimeout(idleTimer);
-            idleTimer = setTimeout(() => {
+        let timer = null;
+        const wake = (e) => {
+            // ignore the Escape this code sends itself
+            if (e && !e.isTrusted) return;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
                 window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
                 document.querySelectorAll(".ess_section video").forEach((v) => v.pause());
                 goHome();
-                idleTimer = setTimeout(startTour, 20000);
             }, idleMs);
         };
-        const events = ["pointerdown", "keydown", "wheel", "touchstart"];
+        // taps, keys, scrolling and mouse movement all count as someone using the screen
+        const events = ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"];
         events.forEach((e) => window.addEventListener(e, wake, { passive: true }));
         wake();
         return () => {
             events.forEach((e) => window.removeEventListener(e, wake));
-            clearTimeout(idleTimer);
-            clearInterval(tourTimer);
+            clearTimeout(timer);
         };
-    }, [attract, goHome, idleMs, showView, tiles]);
-
-    useEffect(() => {
-        document.documentElement.classList.toggle("essd-touring", touring);
-    }, [touring]);
+    }, [goHome, idleMs]);
 
     return (
         <>
@@ -309,12 +285,6 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
             </section>
 
             <div className="essd_band" ref={bandRef} aria-hidden="true" dangerouslySetInnerHTML={{ __html: ESSD_SKYLINE }} />
-            {touring && (
-                <div className="essd_touch" aria-hidden="true">
-                    <EssIcon name="hand" />
-                    Touch the screen to explore
-                </div>
-            )}
         </>
     );
 };
