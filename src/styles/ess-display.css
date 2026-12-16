@@ -730,7 +730,8 @@ html.ess-display .essd_home.ess_view_on {
     background: var(--essd-placeholder, var(--ess-tint));
 }
 .ess_media > img,
-.ess_media > video {
+.ess_media > video,
+.ess_media > iframe {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -740,6 +741,9 @@ html.ess-display .essd_home.ess_view_on {
 }
 .ess_media.playing > video {
     object-fit: contain;
+}
+.ess_media > iframe {
+    border: 0;
 }
 .ess_media_ph {
     position: absolute;
@@ -1268,4 +1272,108 @@ html.ess-display .ess_product_pick[aria-selected="true"] small {
 }
 html.ess-display .ess_product_pick[aria-selected="true"] .ess_product_thumb {
     background: rgba(255, 255, 255, 0.18);
+}
+
+/* product photo: scaled to fit the box with the same gap on every side, never cropped */
+html.ess-display .ess_product_visual > img {
+    position: absolute;
+    inset: 5%;
+    width: 90%;
+    height: 90%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ---------- cell to system: video on the left, the part now playing on the right (kiosk) ---------- */
+html.ess-display .essd_video_inside {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+    flex: 1;
+    min-height: 260px;
+}
+html.ess-display .essd_video_inside > .ess_card {
+    min-height: 0;
+}
+html.ess-display .essd_bess_video {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+html.ess-display .essd_bess_video .ess_media_panel {
+    flex: 1;
+    min-height: 0;
+}
+html.ess-display .essd_part_panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(14px, 1.6vw, 26px);
+    overflow: hidden;
+}
+html.ess-display .essd_part_panel h3 {
+    margin: 0;
+    font-size: clamp(22px, 2vw, 36px);
+    animation: essdPartIn 0.45s ease both;
+}
+html.ess-display .essd_part_panel .ess_checks {
+    margin: 0;
+    animation: essdPartIn 0.45s 0.08s ease both;
+    font-size: clamp(14px, 1.05vw, 19px);
+}
+html.ess-display .essd_part_list {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+html.ess-display .essd_part_list button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--essd-line);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font-size: clamp(12px, 0.85vw, 15px);
+}
+html.ess-display .essd_part_list button small {
+    opacity: 0.7;
+}
+html.ess-display .essd_part_list button[aria-pressed="true"] {
+    background: var(--essd-btn);
+    border-color: transparent;
+    color: #fff;
+}
+@keyframes essdPartIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ess-display .essd_part_panel h3,
+    html.ess-display .essd_part_panel .ess_checks { animation: none; }
+}
+html.ess-display .essd_part_panel .ess_checks {
+    display: grid;
+    grid-auto-rows: auto;
+    align-content: start;
+    gap: clamp(4px, 0.6vh, 10px);
+    flex: 0 1 auto;
+    min-height: 0;
+}
+html.ess-display .essd_part_panel .ess_checks li {
+    height: auto;
+    min-height: 0;
+    padding-top: clamp(6px, 1.1vh, 14px);
+    padding-bottom: clamp(6px, 1.1vh, 14px);
+}
+html.ess-display .essd_part_list button {
+    padding: clamp(6px, 0.9vh, 10px) 12px;
 }

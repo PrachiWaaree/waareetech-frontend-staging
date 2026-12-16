@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getImageURL } from "@/lib";
 import { EssIcon } from "./ess-icons";
 import { essArt } from "./ess-art";
 import { ESS_ANCHORS, asList, parseLines } from "./utils";
+import { useEssDisplay } from "./mode";
+import { EssMediaPanel, toMediaItem } from "./media-panel";
 
 // hotspot position of each BESS part on the diagram
 const HOTSPOTS = { rack: [300, 180], bms: [150, 150], pcs: [520, 170], thermal: [70, 120], ems: [205, 215] };
@@ -97,9 +99,18 @@ const BessDiagram = ({ components, current, onSelect }) => {
     );
 };
 
+// "0:12", "0.12", "1:05" or "12" -> seconds
+const toSeconds = (v = "") => {
+    const bits = String(v).trim().split(/[:.]/).map((n) => parseInt(n, 10) || 0);
+    return bits.length > 1 ? bits[bits.length - 2] * 60 + bits[bits.length - 1] : bits[0] || 0;
+};
+
 // CMS: { title, description, stages: [{ name, note, art, image }],
 //        ecosystem_title, ecosystem, bess_title, bess_description,
-//        components: [{ name, full, part, what, points }] }
+//        components: [{ name, full, part, what, points }], youtube,
+//        video_parts: [{ name, from, points }] }
+// kiosk screen: the video replaces the "Inside the BESS" diagram on the left and the
+// right panel shows the video part playing now (video_parts, by start time)
 export const EssCellToSystem = ({ data = {}, slug = "ess_cell_to_system" }) => {
     const { title = "", description = "", ecosystem_title = "", bess_title = "", bess_description = "" } = data;
     const stages = asList(data?.stages).filter((s) => s?.name);
@@ -120,6 +131,17 @@ export const EssCellToSystem = ({ data = {}, slug = "ess_cell_to_system" }) => {
     };
     const step = (dir) => select((current + dir + components.length) % components.length);
     const comp = components[current];
+    const display = useEssDisplay();
+
+    // kiosk: the right panel follows the video, part by part, from each part's start time
+    const parts = asList(data?.video_parts)
+        .filter((p) => p?.name)
+        .map((p) => ({ ...p, at: toSeconds(p.from) }))
+        .sort((a, b) => a.at - b.at);
+    const [time, setTime] = useState(0);
+    const seekRef = useRef(null);
+    const partAt = Math.max(0, parts.reduce((found, p, i) => (time + 0.25 >= p.at ? i : found), 0));
+    const part = parts[partAt];
 
     return (
         <section className="ess_section ess_section_alt ess_cell" id={ESS_ANCHORS.cellToSystem} data-slug={slug}>
@@ -164,7 +186,46 @@ export const EssCellToSystem = ({ data = {}, slug = "ess_cell_to_system" }) => {
                     </div>
                 )}
 
-                {components.length > 0 && (
+                {display && (
+                    <div className="ess_inside essd_video_inside">
+                        <div className="ess_card essd_bess_video">
+                            <EssMediaPanel
+                                className="essd_video_only"
+                                autoPlay
+                                onTime={parts.length ? setTime : undefined}
+                                seekRef={seekRef}
+                                items={[toMediaItem(bess_title || "Inside the BESS", data?.youtube, "play")]}
+                                emptyText="Video to be added"
+                            />
+                        </div>
+                        {part && (
+                            <div className="ess_card ess_comp_panel essd_part_panel" aria-live="polite">
+                                <span className="ess_eyebrow">
+                                    {partAt + 1} of {parts.length}
+                                </span>
+                                <h3 key={partAt}>{part.name}</h3>
+                                <ul className="ess_checks" key={`p${partAt}`}>
+                                    {parseLines(part.points).map(([point], idx) => (
+                                        <li key={idx}>
+                                            <EssIcon name="check" />
+                                            {point}
+                                        </li>
+                                    ))}
+                                </ul>
+                                <div className="essd_part_list">
+                                    {parts.map((p, i) => (
+                                        <button key={i} aria-pressed={i === partAt} onClick={() => seekRef.current?.(p.at)}>
+                                            <b>{p.name}</b>
+                                            <small>{p.from}</small>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {!display && components.length > 0 && (
                     <div className="ess_inside">
                         <div className="ess_card ess_inside_stage">
                             <div className="ess_inside_head">

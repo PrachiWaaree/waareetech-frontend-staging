@@ -16,7 +16,7 @@ import {
 } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, isYes, parseLines } from "./utils";
 import { useEssDisplay } from "./mode";
-import { EssMediaPanel, parseGallery, toMediaItem } from "./media-panel";
+import { EssMediaPanel, toMediaItem } from "./media-panel";
 
 const FACTS = [
     ["factory", "Plant type", "type"],
@@ -28,7 +28,8 @@ const FACTS = [
 
 // CMS: { title, description, stats, others_title,
 //        plants: [{ name, state, latitude, longitude, featured, title, type, capacity,
-//                   products, area, year, video, gallery }] }
+//                   products, area, year, video, youtube, gallery }] }
+// youtube: a YouTube link; on the kiosk screen it is the only thing shown for the plant
 // gallery: one per line, "icon | caption | image path"
 export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
     const { title = "", description = "", stats, others_title = "" } = data;
@@ -265,20 +266,13 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
                                     </div>
                                 )}
                             </div>
+                            {/* kiosk: just the plant video (YouTube link, or an uploaded video) */}
                             <EssMediaPanel
-                                items={[toMediaItem("Plant walkthrough", plant.video, "play"), ...parseGallery(plant.gallery)]}
+                                className="essd_video_only"
+                                autoPlay
+                                items={[toMediaItem(`${placeName(plant)}: plant video`, plant.youtube || plant.video, "play")]}
+                                emptyText="Video to be added"
                             />
-                            <div className="essd_facts">
-                                {FACTS.map(([icon, label, key]) => (
-                                    <div className={`essd_fact${key === "products" ? " wide" : ""}`} key={key}>
-                                        <EssIcon name={icon} />
-                                        <div>
-                                            <small>{label}</small>
-                                            <b className={plant[key] ? "" : "tbc"}>{plant[key] || "To be added"}</b>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
                         </div>
                     )}
 

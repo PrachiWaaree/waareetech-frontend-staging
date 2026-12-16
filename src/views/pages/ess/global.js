@@ -5,12 +5,13 @@ import { EssIcon } from "./ess-icons";
 import { ESS_MAP_URLS, EssMap, MapLabel, escAttr, naturalEarth, placeLabels, useMapData, useSeen } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, parseLines, parseNumbers } from "./utils";
 import { useEssDisplay } from "./mode";
-import { EssMediaPanel, parseGallery } from "./media-panel";
+import { EssMediaPanel, toMediaItem } from "./media-panel";
 
 const HUB = [21, 78]; // India
 
 // CMS: { title, description, stats, footprint_title, hub_note, adv_title, advantages,
-//        footprint: [{ name, code, value, note, latitude, longitude }],
+//        footprint: [{ name, code, value, note, latitude, longitude, youtube }],
+//        youtube: a YouTube link; on the kiosk screen it plays when the location is selected
 //        regions    "Name | lat | lon | note"            (routes drawn from India)
 //        presence   "Country | manufacturing|network | note"  (highlighted countries)
 //        focus      "Label | north lat | west lon | south lat | east lon" (zoom buttons) }
@@ -190,11 +191,10 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
                                 </div>
                             )}
                             <StatList text={stats} className="ess_stats essd_statrow" />
-                            <EssMediaPanel items={parseGallery(data?.gallery)} />
                             {footprint.length > 0 && (
                                 <div className="essd_fp">
                                     {footprint.map((f, i) => (
-                                        <button type="button" key={i} aria-pressed={i === current} onClick={() => pickSite(i)}>
+                                        <button type="button" key={i} aria-pressed={i === Math.max(current, 0)} onClick={() => pickSite(i)}>
                                             <span className="ess_flag">{f.code}</span>
                                             <span>
                                                 <b>{f.name}</b>
@@ -204,6 +204,21 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
                                         </button>
                                     ))}
                                 </div>
+                            )}
+                            {/* kiosk: the selected location's video plays under the location cards */}
+                            {footprint.length > 0 && (
+                                <EssMediaPanel
+                                    className="essd_video_only"
+                                autoPlay
+                                    items={[
+                                        toMediaItem(
+                                            `${footprint[Math.max(current, 0)].name}: video`,
+                                            footprint[Math.max(current, 0)].youtube || footprint[Math.max(current, 0)].video,
+                                            "play"
+                                        ),
+                                    ]}
+                                    emptyText="Video to be added"
+                                />
                             )}
                         </div>
                     )}
