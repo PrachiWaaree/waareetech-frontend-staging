@@ -138,10 +138,22 @@ export const EssCellToSystem = ({ data = {}, slug = "ess_cell_to_system" }) => {
         .filter((p) => p?.name)
         .map((p) => ({ ...p, at: toSeconds(p.from) }))
         .sort((a, b) => a.at - b.at);
-    const [time, setTime] = useState(0);
+    const [clock, setClock] = useState({ t: 0, d: 0 });
+    const setTime = (t, d = 0) => setClock({ t, d });
+    const time = clock.t;
     const seekRef = useRef(null);
     const partAt = Math.max(0, parts.reduce((found, p, i) => (time + 0.25 >= p.at ? i : found), 0));
     const part = parts[partAt];
+    // stage row as a progress tracker: stage i goes with video part i
+    const tracking = display && parts.length > 0;
+    const stageFill = (i) => {
+        if (!tracking || i >= parts.length || time <= 0) return 0;
+        if (i < partAt) return 100;
+        if (i > partAt) return 0;
+        const start = parts[i].at;
+        const end = parts[i + 1]?.at ?? (clock.d || start + 15);
+        return Math.max(0, Math.min(100, ((time - start) / Math.max(1, end - start)) * 100));
+    };
 
     return (
         <section className="ess_section ess_section_alt ess_cell" id={ESS_ANCHORS.cellToSystem} data-slug={slug}>
@@ -153,11 +165,24 @@ export const EssCellToSystem = ({ data = {}, slug = "ess_cell_to_system" }) => {
 
                 {stages.length > 0 && (
                     <div className="ess_card ess_chain_card">
-                        <ol className="ess_chain">
+                        <ol className={`ess_chain${tracking ? " essd_tracking" : ""}${tracking && time > 0 ? " essd_started" : ""}`}>
                             {stages.map((s, idx) => {
                                 const src = s.image?.src ? getImageURL(s.image.src) : "";
+                                const fill = stageFill(idx);
+                                const cls = !tracking
+                                    ? undefined
+                                    : idx === partAt && time > 0
+                                      ? "essd_stage_on"
+                                      : fill >= 100
+                                        ? "essd_stage_done"
+                                        : undefined;
                                 return (
-                                    <li key={idx}>
+                                    <li key={idx} className={cls}>
+                                        {tracking && idx < parts.length && (
+                                            <i className="essd_stage_bar" aria-hidden="true">
+                                                <i style={{ width: `${fill}%` }} />
+                                            </i>
+                                        )}
                                         <span className="ess_chain_visual">
                                             {src ? (
                                                 <img src={src} alt={s.image?.alt || s.name} />

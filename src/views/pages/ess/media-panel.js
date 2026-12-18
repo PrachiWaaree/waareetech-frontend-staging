@@ -71,6 +71,7 @@ export const EssMediaPanel = ({
     const wrapRef = useRef(null);
     const frameRef = useRef(null);
     const startAt = useRef(0);
+    const duration = useRef(0);
     const [onView, setOnView] = useState(false);
     const key = list.map((i) => i.title + i.src).join("|");
     const tracked = typeof onTime === "function";
@@ -89,8 +90,9 @@ export const EssMediaPanel = ({
             } catch {
                 return;
             }
+            if (typeof d?.info?.duration === "number" && d.info.duration > 0) duration.current = d.info.duration;
             const t = d?.info?.currentTime;
-            if (typeof t === "number") timeCb.current?.(t);
+            if (typeof t === "number") timeCb.current?.(t, duration.current);
         };
         window.addEventListener("message", onMsg);
         return () => window.removeEventListener("message", onMsg);
@@ -104,7 +106,7 @@ export const EssMediaPanel = ({
             if (playing && frameRef.current) {
                 ytSend("seekTo", [s, true]);
                 ytSend("playVideo");
-                timeCb.current?.(s);
+                timeCb.current?.(s, duration.current);
             } else {
                 startAt.current = Math.floor(s);
                 setPlaying(true);

@@ -189,6 +189,13 @@ export const EssDisplay = ({ data = {}, slug = "ess_display" }) => {
 
     return (
         <>
+            {/* switch the page to screen mode while it is still loading, so it never shows
+                the normal website layout (small, then big) before the app starts */}
+            <script
+                dangerouslySetInnerHTML={{
+                    __html: `(function(){var r=document.documentElement;r.classList.add("ess-app","ess-display");try{r.setAttribute("data-ess-theme",localStorage.getItem("${THEME_KEY}")==="light"?"light":"dark")}catch(e){r.setAttribute("data-ess-theme","dark")}})();`,
+                }}
+            />
             <div className="essd_bg" aria-hidden="true">
                 <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
                     <defs>

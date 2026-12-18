@@ -81,8 +81,9 @@ html.ess-display body {
 html.ess-display button {
     font-family: inherit;
 }
-/* before the script runs only the home screen shows */
-body:has(.essd_top) .ess_section:not(.essd_home) {
+/* before the script runs only the home screen shows (only until screen mode is on,
+   or it would also hide the open view on phones) */
+html:not(.ess-display) body:has(.essd_top) .ess_section:not(.essd_home) {
     display: none;
 }
 
@@ -1376,4 +1377,143 @@ html.ess-display .essd_part_panel .ess_checks li {
 }
 html.ess-display .essd_part_list button {
     padding: clamp(6px, 0.9vh, 10px) 12px;
+}
+
+/* ---------- cell to system: stage row follows the video like a progress tracker ---------- */
+html.ess-display .ess_chain li {
+    border-radius: 14px;
+    padding-bottom: 10px;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+html.ess-display .ess_chain li.essd_stage_on {
+    background: rgba(13, 176, 43, 0.14);
+    box-shadow: inset 0 0 0 1.5px var(--essd-accent-ink, #3ddc84);
+}
+html.ess-display .ess_chain li.essd_stage_on .ess_chain_stage,
+html.ess-display .ess_chain li.essd_stage_done .ess_chain_stage {
+    color: var(--essd-accent-ink, #3ddc84);
+}
+html.ess-display .ess_chain li.essd_stage_on .ess_chain_visual {
+    animation: essdStagePulse 1.8s ease-in-out infinite;
+}
+html.ess-display .essd_stage_bar {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 3px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+html.ess-display .essd_stage_bar > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--essd-btn);
+    transition: width 0.35s linear;
+}
+@keyframes essdStagePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ess-display .ess_chain li.essd_stage_on .ess_chain_visual { animation: none; }
+}
+/* the ">" arrows between stages: dim until the video reaches them, then green; the one leading into the stage playing now moves */
+html.ess-display .ess_chain.essd_tracking li + li::before {
+    opacity: 0.3;
+    border-color: rgba(255, 255, 255, 0.6);
+    transition: opacity 0.4s ease, border-color 0.4s ease;
+}
+html.ess-display .ess_chain.essd_tracking li.essd_stage_done + li::before,
+html.ess-display .ess_chain.essd_tracking li.essd_stage_on + li::before {
+    opacity: 1;
+    border-color: var(--essd-accent-ink, #3ddc84);
+}
+html.ess-display .ess_chain.essd_tracking li.essd_stage_done + li.essd_stage_on::before {
+    filter: drop-shadow(0 0 6px var(--essd-accent-ink, #3ddc84));
+}
+html.ess-display .ess_chain.essd_tracking li.essd_stage_on + li::before {
+    animation: essdArrowGo 1s ease-in-out infinite;
+    opacity: 0.75;
+}
+@keyframes essdArrowGo {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ess-display .ess_chain.essd_tracking li::before { animation: none !important; }
+}
+/* stages the video has not reached yet stay dim */
+html.ess-display .ess_chain.essd_started li:not(.essd_stage_on):not(.essd_stage_done) > :not(.essd_stage_bar) {
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+html.ess-display .ess_chain.essd_started li:not(.essd_stage_on):not(.essd_stage_done) .ess_chain_stage {
+    color: inherit;
+}
+
+/* ---------- global presence, Global view: all the stats fill the side panel (kiosk) ---------- */
+.essd_statgrid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 10px;
+}
+html.ess-display .essd_statgrid .ess_stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: clamp(12px, 1.4vw, 22px);
+    border-radius: 16px;
+    background: var(--essd-surface-2);
+    animation: essdPartIn 0.45s ease both;
+}
+html.ess-display .essd_statgrid .ess_stat:nth-child(2) { animation-delay: 0.05s; }
+html.ess-display .essd_statgrid .ess_stat:nth-child(3) { animation-delay: 0.1s; }
+html.ess-display .essd_statgrid .ess_stat:nth-child(4) { animation-delay: 0.15s; }
+html.ess-display .essd_statgrid .ess_stat:nth-child(n + 5) { animation-delay: 0.2s; }
+html.ess-display .essd_statgrid .ess_stat b {
+    font-size: clamp(24px, 2.3vw, 44px);
+    line-height: 1.05;
+}
+html.ess-display .essd_statgrid .ess_stat span {
+    font-size: clamp(13px, 0.95vw, 17px);
+    color: var(--essd-soft);
+}
+/* an odd last stat spans the full row */
+html.ess-display .essd_statgrid .ess_stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+@media only screen and (max-width: 1199px), (max-height: 639px) {
+    .essd_statgrid {
+        grid-auto-rows: auto;
+    }
+    html.ess-display .essd_side .ess_media_panel {
+        flex: none;
+        aspect-ratio: 16 / 9;
+    }
+}
+/* the three lead stats: one row, large figures */
+html.ess-display .essd_stattop .ess_stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: clamp(10px, 1.2vw, 20px) clamp(10px, 1vw, 18px);
+}
+html.ess-display .essd_stattop .ess_stat b {
+    font-size: clamp(22px, 2.1vw, 40px);
+    line-height: 1.05;
+}
+html.ess-display .essd_stattop .ess_stat span {
+    font-size: clamp(12px, 0.85vw, 15px);
+    line-height: 1.3;
+}
+html.ess-display .essd_stattop + .essd_statgrid .ess_stat b {
+    font-size: clamp(20px, 1.7vw, 32px);
 }

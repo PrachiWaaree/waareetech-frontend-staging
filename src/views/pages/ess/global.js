@@ -14,7 +14,11 @@ const HUB = [21, 78]; // India
 //        youtube: a YouTube link; on the kiosk screen it plays when the location is selected
 //        regions    "Name | lat | lon | note"            (routes drawn from India)
 //        presence   "Country | manufacturing|network | note"  (highlighted countries)
-//        focus      "Label | north lat | west lon | south lat | east lon" (zoom buttons) }
+//        focus      "Label | north lat | west lon | south lat | east lon | YouTube link" (zoom buttons;
+//                   kiosk: the link plays for an area with no footprint locations, e.g. India) }
+//        area_stats "Area label | value | label"  (kiosk: stats shown with that area button)
+//        kiosk side panel: Global view shows all the stats (first 3 large); an area shows its
+//        own stats, then its locations + video
 export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
     const { title = "", description = "", stats, footprint_title = "", hub_note = "", adv_title = "" } = data;
     const footprint = asList(data?.footprint)
@@ -26,8 +30,16 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
         .filter((r) => r.n && Number.isFinite(r.lat) && Number.isFinite(r.lon));
     const presence = Object.fromEntries(parseLines(data?.presence).map(([country, kind, note]) => [country, { kind, note }]));
     const focus = parseLines(data?.focus)
-        .map(([label, ...nums]) => ({ label, box: parseNumbers(nums.join(" ")) }))
+        .map(([label, n, w, s, e, youtube = ""]) => ({ label, box: parseNumbers([n, w, s, e].join(" ")), youtube }))
         .filter((f) => f.label && f.box.length === 4);
+    // kiosk: stats shown with an area button, "Area label | value | label" per line
+    const areaStats = parseLines(data?.area_stats).filter(([area, value]) => area && value);
+    const statsFor = (label) =>
+        areaStats
+            .filter(([area]) => area.toLowerCase() === String(label).toLowerCase())
+            .map(([, value, text = ""]) => `${value} | ${text}`)
+            .join("\n");
+    const inBox =(f, [north, west, south, east]) => f.lat <= north && f.lat >= south && f.lon >= west && f.lon <= east;
     const advantages = parseLines(data?.advantages);
 
     const sectionRef = useRef(null);
@@ -59,8 +71,14 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
         mapRef.current?.fit({ x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1] }, pad, 7);
     };
 
+    // kiosk side panel: what goes with the map button / location picked
+    const areaSites = footprint.map((_, i) => i).filter((i) => focusIdx < 0 || inBox(footprint[i], focus[focusIdx].box));
+    const sideMode = current >= 0 || (focusIdx >= 0 && areaSites.length) ? "sites" : focusIdx >= 0 ? "area" : "stats";
+    const site = current >= 0 ? current : areaSites[0];
+
     const pickFocus = (i) => {
         setFocusIdx(i);
+        setCurrent(-1);
         if (i < 0) mapRef.current?.animateTo(mapRef.current.W / 2, mapRef.current.H / 2, 1);
         else zoomToBox(focus[i].box);
     };
@@ -68,6 +86,8 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
     const pickSite = (i) => {
         setCurrent(i);
         const f = footprint[i];
+        const area = focus.findIndex((a) => inBox(f, a.box));
+        if (area >= 0) setFocusIdx(area);
         const [x, y] = proj(f.lat, f.lon);
         mapRef.current?.animateTo(x, y, Math.max(4, mapRef.current.z()));
     };
@@ -180,45 +200,68 @@ export const EssGlobal = ({ data = {}, slug = "ess_global" }) => {
                         </div>
                     </div>
 
+                    {/* kiosk side panel follows the map buttons:
+                        Global view -> all the stats, no video;
+                        an area with locations (USA) -> its location cards + the selected location's video;
+                        an area without locations (India + South Asia) -> that area's video */}
                     {display && (
-                        <div className="ess_card essd_side">
-                            {(panel_title || panel_subtitle) && (
-                                <div className="essd_panel_head">
-                                    <div>
-                                        {panel_title && <h3>{panel_title}</h3>}
-                                        {panel_subtitle && <span>{panel_subtitle}</span>}
+                        <div className={`ess_card essd_side essd_side_${sideMode}`}>
+                            {sideMode === "stats" && (
+                                <>
+                                    {(panel_title || panel_subtitle) && (
+                                        <div className="essd_panel_head">
+                                            <div>
+                                                {panel_title && <h3>{panel_title}</h3>}
+                                                {panel_subtitle && <span>{panel_subtitle}</span>}
+                                            </div>
+                                        </div>
+                                    )}
+                                    {/* the first three stats lead, the rest sit below */}
+                                    <StatList text={parseLines(stats).slice(0, 3).map((l) => l.join(" | ")).join("\n")} className="ess_stats essd_statrow essd_stattop" />
+                                    <StatList text={parseLines(stats).slice(3).map((l) => l.join(" | ")).join("\n")} className="ess_stats essd_statgrid" />
+                                </>
+                            )}
+                            {sideMode === "sites" && (
+                                <>
+                                    {focusIdx >= 0 && <StatList text={statsFor(focus[focusIdx].label)} className="ess_stats essd_statrow essd_stattop" />}
+                                    <div className="essd_fp">
+                                        {areaSites.map((i) => {
+                                            const f = footprint[i];
+                                            return (
+                                                <button type="button" key={i} aria-pressed={i === site} onClick={() => pickSite(i)}>
+                                                    <span className="ess_flag">{f.code}</span>
+                                                    <span>
+                                                        <b>{f.name}</b>
+                                                        <span className="ess_big">{f.value}</span>
+                                                        {f.note && <small>{f.note}</small>}
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
                                     </div>
-                                </div>
+                                    <EssMediaPanel
+                                        className="essd_video_only"
+                                        autoPlay
+                                        items={[toMediaItem(`${footprint[site].name}: video`, footprint[site].youtube || footprint[site].video, "play")]}
+                                        emptyText="Video to be added"
+                                    />
+                                </>
                             )}
-                            <StatList text={stats} className="ess_stats essd_statrow" />
-                            {footprint.length > 0 && (
-                                <div className="essd_fp">
-                                    {footprint.map((f, i) => (
-                                        <button type="button" key={i} aria-pressed={i === Math.max(current, 0)} onClick={() => pickSite(i)}>
-                                            <span className="ess_flag">{f.code}</span>
-                                            <span>
-                                                <b>{f.name}</b>
-                                                <span className="ess_big">{f.value}</span>
-                                                {f.note && <small>{f.note}</small>}
-                                            </span>
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                            {/* kiosk: the selected location's video plays under the location cards */}
-                            {footprint.length > 0 && (
-                                <EssMediaPanel
-                                    className="essd_video_only"
-                                autoPlay
-                                    items={[
-                                        toMediaItem(
-                                            `${footprint[Math.max(current, 0)].name}: video`,
-                                            footprint[Math.max(current, 0)].youtube || footprint[Math.max(current, 0)].video,
-                                            "play"
-                                        ),
-                                    ]}
-                                    emptyText="Video to be added"
-                                />
+                            {sideMode === "area" && (
+                                <>
+                                    <div className="essd_panel_head">
+                                        <div>
+                                            <h3>{focus[focusIdx].label}</h3>
+                                        </div>
+                                    </div>
+                                    <StatList text={statsFor(focus[focusIdx].label)} className="ess_stats essd_statrow essd_stattop" />
+                                    <EssMediaPanel
+                                        className="essd_video_only"
+                                        autoPlay
+                                        items={[toMediaItem(focus[focusIdx].label, focus[focusIdx].youtube, "play")]}
+                                        emptyText="Video to be added"
+                                    />
+                                </>
                             )}
                         </div>
                     )}
