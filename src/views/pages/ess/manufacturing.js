@@ -16,7 +16,7 @@ import {
 } from "./map-view";
 import { ESS_ANCHORS, StatList, asList, isYes, parseLines } from "./utils";
 import { useEssDisplay } from "./mode";
-import { EssMediaPanel, toMediaItem } from "./media-panel";
+import { EssMediaPanel, mediaSrc, toMediaItem } from "./media-panel";
 
 const FACTS = [
     ["factory", "Plant type", "type"],
@@ -28,8 +28,8 @@ const FACTS = [
 
 // CMS: { title, description, stats, others_title,
 //        plants: [{ name, state, latitude, longitude, featured, title, type, capacity,
-//                   products, area, year, video, youtube, gallery }] }
-// youtube: a YouTube link; on the kiosk screen it is the only thing shown for the plant
+//                   products, area, year, video, youtube, image, gallery }] }
+// kiosk screen: shows only the plant media, first of youtube link, uploaded video, photo (image)
 // gallery: one per line, "icon | caption | image path"
 export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
     const { title = "", description = "", stats, others_title = "" } = data;
@@ -127,7 +127,8 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
             const [x, y] = proj(p.lat, p.lon);
             return { id: String(i), x, y, label: p.name, feat: p.featured, force: i === current };
         });
-        const groups = clusterPoints(pts, u, 22);
+        // kiosk: one dot per plant, never grouped
+        const groups = clusterPoints(pts, u, display ? 0 : 22);
         const singles = groups.filter((g) => g.items.length === 1).map((g) => g.items[0]);
         const multi = groups.filter((g) => g.items.length > 1);
         const occupied = [
@@ -230,10 +231,12 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
                                 <i className="ess_key" />
                                 Other facility
                             </span>
-                            <span>
-                                <i className="ess_key group" />
-                                Group of plants (select to zoom)
-                            </span>
+                            {!display && (
+                                <span>
+                                    <i className="ess_key group" />
+                                    Group of plants (select to zoom)
+                                </span>
+                            )}
                         </div>
                     </div>
 
@@ -266,12 +269,12 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
                                     </div>
                                 )}
                             </div>
-                            {/* kiosk: just the plant video (YouTube link, or an uploaded video) */}
+                            {/* kiosk: just the plant media (YouTube link, uploaded video, or photo) */}
                             <EssMediaPanel
                                 className="essd_video_only"
                                 autoPlay
-                                items={[toMediaItem(`${placeName(plant)}: plant video`, plant.youtube || plant.video, "play")]}
-                                emptyText="Video to be added"
+                                items={[toMediaItem(placeName(plant), [plant.youtube, plant.video, plant.image].find((v) => mediaSrc(v).trim()), "play")]}
+                                emptyText="Photo or video to be added"
                             />
                         </div>
                     )}
