@@ -1517,3 +1517,51 @@ html.ess-display .essd_stattop .ess_stat span {
 html.ess-display .essd_stattop + .essd_statgrid .ess_stat b {
     font-size: clamp(20px, 1.7vw, 32px);
 }
+
+/* ---------- phones and small tablets ---------- */
+@media only screen and (max-width: 1199px), (max-height: 639px) {
+    /* side panels: the photo/video keeps 16:9 and its thumbnails sit below it, not over the next card */
+    html.ess-display .essd_side .ess_media_panel,
+    html.ess-display .essd_plant .ess_media_panel {
+        flex: none;
+        aspect-ratio: auto;
+    }
+    html.ess-display .essd_side .ess_media,
+    html.ess-display .essd_plant .ess_media {
+        flex: none;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+    /* cell to system: video on top, the part now playing below it */
+    html.ess-display .essd_video_inside {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+    html.ess-display .essd_bess_video .ess_media_panel {
+        flex: none;
+    }
+    html.ess-display .essd_bess_video .ess_media {
+        flex: none;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+    html.ess-display .essd_part_panel {
+        overflow: visible;
+    }
+    html.ess-display .essd_part_list {
+        margin-top: 4px;
+    }
+}
+@media only screen and (max-width: 640px) {
+    /* a slimmer skyline leaves more of the screen for content */
+    .essd_band {
+        height: 54px;
+    }
+    /* the lead stats wrap neatly on a narrow screen */
+    html.ess-display .essd_stattop .ess_stat b {
+        font-size: 20px;
+    }
+    html.ess-display .essd_stattop .ess_stat span {
+        font-size: 11px;
+    }
+}
