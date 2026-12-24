@@ -1275,7 +1275,11 @@ html.ess-display .ess_product_pick[aria-selected="true"] .ess_product_thumb {
     background: rgba(255, 255, 255, 0.18);
 }
 
-/* product photo: scaled to fit the box with the same gap on every side, never cropped */
+/* product photo: scaled to fit the box with the same gap on every side, never cropped.
+   The box holds the photo on every screen size (on phones too, not only the large kiosk layout). */
+html.ess-display .ess_product_visual {
+    position: relative;
+}
 html.ess-display .ess_product_visual > img {
     position: absolute;
     inset: 5%;

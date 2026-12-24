@@ -1798,6 +1798,14 @@ html.ess-app .ess_hero > .custom-container {
     stroke: var(--ess-line);
     vector-effect: non-scaling-stroke;
 }
+.ess_lab line {
+    stroke: var(--ess-line);
+    stroke-width: 1.2;
+    vector-effect: non-scaling-stroke;
+}
+.ess_mk.on .ess_lab line {
+    stroke: var(--theme-primary);
+}
 .ess_lab text {
     fill: var(--ess-ink);
     font-weight: 600;

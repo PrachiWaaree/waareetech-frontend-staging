@@ -75,33 +75,63 @@ export const clusterPoints = (points, u, minPx = 26) => {
     return out;
 };
 
-// place labels right/left/above/below a point without overlapping
-export const placeLabels = (items, u, fsPx, occupied = []) => {
+// place labels right/left/above/below a point without overlapping.
+// spread: when none of those fit (dots very close together), stack the label further out
+// to the right or left and join it to its dot with a thin line, so every dot keeps its name.
+export const placeLabels = (items, u, fsPx, occupied = [], spread = false) => {
     const boxes = [...occupied];
-    return items.map((it) => {
-        const w = (it.label.length * fsPx * 0.58 + 16) / u;
-        const h = (fsPx + 10) / u;
-        const gap = 10 / u;
-        const tries = [
+    const hit = ({ x, y, w, h }) => boxes.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y);
+    const size = (it) => ({ w: (it.label.length * fsPx * 0.58 + 16) / u, h: (fsPx + 10) / u, gap: 10 / u });
+    const near = (it) => {
+        const { w, h, gap } = size(it);
+        return [
             [it.x + gap, it.y - h / 2],
             [it.x - gap - w, it.y - h / 2],
             [it.x - w / 2, it.y - gap - h],
             [it.x - w / 2, it.y + gap],
         ];
-        for (const [x, y] of tries) {
-            const b = { x, y, w, h };
-            if (!boxes.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y)) {
-                boxes.push(b);
-                return { ...it, box: b };
+    };
+    const take = (b) => (hit(b) ? null : (boxes.push(b), b));
+    // pass 1: every label right beside its dot where it fits
+    const out = items.map((it) => {
+        const { w, h } = size(it);
+        for (const [x, y] of near(it)) {
+            const b = take({ x, y, w, h });
+            if (b) return { ...it, box: b };
+        }
+        return { ...it, box: null };
+    });
+    // pass 2 (spread): the rest stack further out, joined to their dot by a line
+    return out.map((it) => {
+        if (it.box) return it;
+        const { w, h, gap } = size(it);
+        if (spread) {
+            for (let k = 0; k <= 8; k++) {
+                for (const dy of k ? [-k, k] : [0]) {
+                    const y = it.y - h / 2 + dy * (h + 4 / u);
+                    for (const x of [it.x + gap * 5, it.x - gap * 5 - w]) {
+                        const b = take({ x, y, w, h, lead: [it.x, it.y] });
+                        if (b) return { ...it, box: b };
+                    }
+                }
             }
         }
-        return { ...it, box: it.force ? { x: tries[0][0], y: tries[0][1], w, h } : null };
+        const [x, y] = near(it)[0];
+        return { ...it, box: it.force ? { x, y, w, h } : null };
     });
 };
 
 export const MapLabel = ({ box, text, u, fsPx = 12 }) =>
     box ? (
         <g className="ess_lab">
+            {box.lead && (
+                <line
+                    x1={box.lead[0]}
+                    y1={box.lead[1]}
+                    x2={box.x < box.lead[0] ? box.x + box.w : box.x}
+                    y2={box.y + box.h / 2}
+                />
+            )}
             <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={box.h / 2} />
             <text x={box.x + 8 / u} y={box.y + box.h / 2} fontSize={fsPx / u}>
                 {text}

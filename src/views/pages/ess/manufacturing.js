@@ -136,7 +136,8 @@ export const EssManufacturing = ({ data = {}, slug = "ess_manufacturing" }) => {
             ...singles.map((p) => ({ x: p.x - 9 / u, y: p.y - 9 / u, w: 18 / u, h: 18 / u })),
         ];
         singles.sort((a, b) => b.force - a.force || b.feat - a.feat);
-        const labelled = placeLabels(singles, u, 12, occupied);
+        // kiosk on a wide screen: every plant keeps its name, even where dots sit close together
+        const labelled = placeLabels(singles, u, 12, occupied, display && typeof window !== "undefined" && window.innerWidth >= 900);
         return (
             <>
                 {multi.map((g) => {
