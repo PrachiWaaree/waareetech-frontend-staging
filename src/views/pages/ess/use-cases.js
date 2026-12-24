@@ -128,6 +128,7 @@ const UseCaseChart = ({ useCase }) => {
                 )}
             </div>
 
+            {useCase.y_label && <p className="ess_chart_unit">{useCase.y_label}</p>}
             <div className="ess_chart_scroll">
                 <svg
                     ref={svgRef}
@@ -137,6 +138,7 @@ const UseCaseChart = ({ useCase }) => {
                     aria-label={`${useCase.name} chart`}
                     onMouseMove={onMove}
                     onMouseLeave={() => setHover(null)}
+                    onTouchStart={(e) => onMove(e.touches[0])}
                     onTouchMove={(e) => onMove(e.touches[0])}
                 >
                     {Number.isFinite(outFrom) && Number.isFinite(outTo) && (
@@ -145,13 +147,13 @@ const UseCaseChart = ({ useCase }) => {
                     {ticks.map((t, i) => (
                         <g key={i}>
                             <line className="ess_grid" x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} />
-                            <text className="ess_axis" x={PAD.l - 10} y={y(t)} textAnchor="end" dominantBaseline="central">
+                            <text className={`ess_axis${i === 0 ? " ess_axis_base" : ""}`} x={PAD.l - 10} y={y(t)} textAnchor="end" dominantBaseline="central">
                                 {formatValue(t)}
                             </text>
                         </g>
                     ))}
                     {HOUR_TICKS.map((h) => (
-                        <text key={h} className="ess_axis" x={x(h)} y={H - 10} textAnchor="middle">
+                        <text key={h} className={`ess_axis${h % 6 ? " ess_axis_minor" : ""}`} x={x(h)} y={H - 10} textAnchor={h === 24 ? "end" : "middle"}>
                             {hourLabel(h)}
                         </text>
                     ))}

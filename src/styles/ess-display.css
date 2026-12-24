@@ -1569,3 +1569,67 @@ html.ess-display .essd_stattop + .essd_statgrid .ess_stat b {
         font-size: 11px;
     }
 }
+
+/* BESS benefits chart: the whole day fits the card (no sideways scroll strip on phones).
+   A finger sliding across the chart reads the hour; up/down still scrolls the page. */
+html.ess-display .ess_chart_scroll {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+}
+/* unit line above the chart: only shown on phones (see below), elsewhere the unit is beside the values */
+.ess_chart_unit {
+    display: none;
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--essd-soft, #8a8a8a);
+}
+html.ess-display .ess_chart_scroll .ess_chart_svg {
+    min-width: 0;
+    width: 100%;
+    touch-action: pan-y;
+}
+@media only screen and (max-width: 640px) {
+    /* the chart is drawn about half size on a phone: larger axis text keeps it readable */
+    html.ess-display .ess_chart_svg .ess_axis {
+        font-size: 22px;
+    }
+    /* the chart is drawn about half size: labels every 6 hours, no lowest value (it met "12 AM"),
+       and the unit goes above the chart instead of rotated beside the values */
+    html.ess-display .ess_chart_svg .ess_axis_minor,
+    html.ess-display .ess_chart_svg .ess_axis_base,
+    html.ess-display .ess_chart_svg .ess_axis[transform] {
+        display: none;
+    }
+    html.ess-display .ess_chart_unit {
+        display: block;
+    }
+    /* the callout pills are sized for desktop text and crowd a phone-width chart */
+    html.ess-display .ess_chart_svg .ess_note {
+        display: none;
+    }
+}
+
+/* BESS benefits on 992-1199px wide screens (e.g. a tablet held sideways): the tabs, chart and impact
+   are stacked there, which cannot all fit one screen with a readable chart. This view scrolls instead,
+   like on a tablet held upright: tabs row, full-size chart, then the impact. */
+@media only screen and (min-width: 992px) and (max-width: 1199px) and (min-height: 640px) {
+    html.ess-display .ess_uc.ess_view_on > .custom-container {
+        flex: none;
+    }
+    html.ess-display .ess_uc_grid {
+        flex: none;
+        grid-template-rows: none;
+    }
+    html.ess-display .ess_uc .ess_chart,
+    html.ess-display .ess_uc .ess_chart_scroll {
+        flex: none;
+    }
+    html.ess-display .ess_uc .ess_chart_svg {
+        height: auto;
+    }
+    html.ess-display .ess_uc_list {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+}
